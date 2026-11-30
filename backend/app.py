@@ -57,13 +57,24 @@ def find_pdf_url():
 
 def download_pdf(url):
     output = "/tmp/school12-timetable.pdf"
-    result = gdown.download(url, output=output, quiet=False, fuzzy=True)
-    if not result or not Path(output).exists():
-        raise RuntimeError("Не удалось скачать PDF из Google Drive.")
-    data = Path(output).read_bytes()
-    if not data.startswith(b"%PDF"):
-        raise RuntimeError("Google Drive не вернул PDF-файл.")
-    return data
+    match = re.search(r"(?:/file/d/|[?&]id=)([A-Za-z0-9_-]+)", url)
+    if not match:
+        raise RuntimeError("Не удалось извлечь ID PDF из ссылки Google Drive.")
+    file_id = match.group(1)
+
+    # Download by file ID rather than the /preview URL: Drive preview may return HTML.
+    for attempt_url in (None, f"https://drive.google.com/uc?id={file_id}&export=download"):
+        Path(output).unlink(missing_ok=True)
+        if attempt_url is None:
+            result = gdown.download(id=file_id, output=output, quiet=False)
+        else:
+            result = gdown.download(attempt_url, output=output, quiet=False, fuzzy=True)
+        if result and Path(output).exists():
+            data = Path(output).read_bytes()
+            if data.startswith(b"%PDF"):
+                return data
+
+    raise RuntimeError("Google Drive не отдал PDF-файл (получен не-PDF ответ).")
 
 
 def parse_schedule(pdf_bytes):
