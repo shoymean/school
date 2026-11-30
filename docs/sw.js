@@ -8,9 +8,26 @@ self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(
-    keys.filter(key => key.startsWith("timetable-9g-v") && key !== CACHE).map(key => caches.delete(key))
-  )).then(() => self.clients.claim()));
+  event.waitUntil((async () => {
+    // Переносим ранее сохранённое успешное расписание из v10 до очистки старого кэша.
+    try {
+      const legacy = await caches.open("timetable-9g-v10");
+      const saved = await legacy.match(SCHEDULE_URL);
+      if (saved) {
+        const data = await saved.clone().json();
+        const updated = Date.parse(data.updatedAt || "");
+        if (data.status === "ok" && Array.isArray(data.days) && data.days.length &&
+            Number.isFinite(updated) && Date.now() - updated <= MAX_AGE_MS) {
+          const good = await caches.open(GOOD_CACHE);
+          await good.put(SCHEDULE_URL, saved);
+        }
+      }
+    } catch {}
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(key => key.startsWith("timetable-9g-v") && key !== CACHE)
+      .map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
 function responseFromData(data, source) {
   return new Response(JSON.stringify(data), {status: 200, headers: {

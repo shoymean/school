@@ -292,9 +292,6 @@ def main():
             "source": SOURCE_DISPLAY, "days": schedule, "status": "ok",
             "warnings": list(dict.fromkeys(warnings)), "message": None,
         }
-        write_json(payload)
-        print(f"OK: published {CLASS_NAME}; days={len(schedule)}; "
-              f"lessons={sum(len(d['lessons']) for d in schedule)}")
     except Exception as exc:
         message = f"Не удалось обновить расписание: {exc}"
         print(message, file=sys.stderr)
@@ -312,7 +309,13 @@ def main():
                 "source": SOURCE_DISPLAY, "days": [], "status": "unavailable",
                 "warnings": [], "message": "Расписание недоступно: нет успешной копии за последние 7 дней.",
             }
-        write_json(payload)
+
+    # Сбой записи не перехватывается: атомарная запись сохраняет предыдущий JSON.
+    write_json(payload)
+    if payload["status"] == "ok":
+        print(f"OK: published {CLASS_NAME}; days={len(payload['days'])}; "
+              f"lessons={sum(len(d['lessons']) for d in payload['days'])}")
+    else:
         print(f"Published fallback state: {payload['status']}", file=sys.stderr)
 
 
