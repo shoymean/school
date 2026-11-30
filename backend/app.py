@@ -149,8 +149,10 @@ def parse_schedule(pdf_bytes):
     if not pdf_bytes.startswith(b"%PDF"):
         raise RuntimeError("Полученный файл не имеет сигнатуру PDF.")
     doc = fitz.open(stream=pdf_bytes, filetype="pdf")
-    if doc.page_count > MAX_PDF_PAGES:
-        doc.close()
+    if len(doc) > MAX_PDF_PAGES:
+        close = getattr(doc, "close", None)
+        if callable(close):
+            close()
         raise RuntimeError(f"PDF содержит больше {MAX_PDF_PAGES} страниц.")
     for page in doc:
         words = sorted(page.get_text("words"), key=lambda item: (item[1], item[0]))
@@ -247,10 +249,14 @@ def parse_schedule(pdf_bytes):
             "warnings": warnings,
             "lessons": lessons,
         }]
-        doc.close()
+        close = getattr(doc, "close", None)
+        if callable(close):
+            close()
         return result
 
-    doc.close()
+    close = getattr(doc, "close", None)
+    if callable(close):
+        close()
     raise RuntimeError(f"В PDF не найдена страница с расписанием {CLASS_NAME}.")
 
 
