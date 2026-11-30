@@ -109,10 +109,20 @@ def parse_schedule(pdf_bytes):
         if lessons:
             result.append({"weekday": day, "lessons": lessons})
     if not result:
-        sample = "\n".join(section[:100])
-        print("DEBUG: extracted 9Г section (first 100 lines):\\n" + sample, file=sys.stderr)
+        print("DEBUG: coordinate-based PDF words by page:", file=sys.stderr)
+        for page_no, page in enumerate(doc):
+            words = page.get_text("words")
+            grouped = {}
+            for x0, y0, x1, y1, word, block, line_no, word_no in words:
+                key = (block, line_no)
+                grouped.setdefault(key, []).append((x0, word))
+            print(f"PAGE {page_no + 1}:", file=sys.stderr)
+            for items in grouped.values():
+                items.sort(key=lambda item: item[0])
+                line_text = " ".join(item[1] for item in items)
+                if re.search(r"9А|9Б|9В|9Г|РАСПИСАНИЕ|Понедельник|Вторник|Среда|Четверг|Пятница", line_text, re.I):
+                    print("  " + " | ".join(f"{x:.1f}:{w}" for x, w in items), file=sys.stderr)
         raise RuntimeError("Заголовок 9Г найден, но строки таблицы не распознаны.")
-    return result
 
 
 def main():
