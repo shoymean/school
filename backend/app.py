@@ -120,15 +120,22 @@ def parse_schedule(pdf_bytes):
         previous_number = -1
         for row in rows:
             row_words = sorted(row["words"], key=lambda w: w[0])
-            subject_parts, room = [], None
+            subject_words, room = [], None
             for w in row_words:
                 token = w[4].strip()
                 if re.fullmatch(r"\d{3,4}[А-ЯA-Z]?", token):
                     room = token
                 else:
-                    subject_parts.append(token)
-            subject = " ".join(subject_parts).strip()
-            subject = re.sub(r"\s+", " ", subject)
+                    subject_words.append(w)
+            subject = ""
+            previous_x1 = None
+            for w in subject_words:
+                token = w[4].strip()
+                if subject and previous_x1 is not None and w[0] - previous_x1 > 4.0:
+                    subject += " "
+                subject += token
+                previous_x1 = w[2]
+            subject = re.sub(r"\s+", " ", subject).strip()
             if not subject or re.fullmatch(r"9Г", subject, re.I):
                 continue
 
