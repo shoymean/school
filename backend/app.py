@@ -3,6 +3,7 @@ import json
 import re
 import sys
 import tempfile
+import time
 from datetime import datetime, timedelta
 from pathlib import Path
 from urllib.parse import urljoin
@@ -12,6 +13,8 @@ import fitz
 import gdown
 import requests
 from bs4 import BeautifulSoup
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 OFFICIAL_PAGE = "https://xn--1274-63d3dhx2g.xn--p1ai/5-11-classes/the-timetable/"
 SOURCE_DISPLAY = OFFICIAL_PAGE
@@ -25,6 +28,7 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; School12Schedule/1.0)"}
 COL_LEFT_PAD = 3
 COL_WIDTH = 58
 NUMBER_X = (30, 60)  # колонка с номерами уроков у левого края
+NUMBER_TOLERANCE = 8.0  # макс. отступ строки от номера урока (подгруппы идут в соседних строках)
 
 MONTHS = {
     "января": 1, "февраля": 2, "марта": 3, "апреля": 4,
@@ -53,6 +57,8 @@ BELL_TIMES = {
 DRIVE_ID_RE = re.compile(r"(?:/file/d/|[?&]id=)([A-Za-z0-9_-]+)")
 SESSION = requests.Session()
 SESSION.headers.update(HEADERS)
+SESSION.mount("https://", HTTPAdapter(max_retries=Retry(
+    total=3, backoff_factor=2, status_forcelist=(429, 500, 502, 503, 504))))
 
 
 def lesson_time(schedule_date, lesson_number):
@@ -165,14 +171,14 @@ def parse_schedule(pdf_bytes):
                 rows.append({"y": word[1], "words": []})
             rows[-1]["words"].append(word)
 
-        lessons = []
+        by_number = {}
         for row in rows:
             row_words = sorted(row["words"], key=lambda w: w[0])
-            subject_words, room = [], None
+            subject_words, rooms = [], []
             for word in row_words:
                 token = word[4].strip()
                 if re.fullmatch(r"\d{2,4}[А-ЯA-Z]?", token):
-                    room = token
+                    rooms.append(token)
                 else:
                     subject_words.append(word)
 
@@ -187,21 +193,26 @@ def parse_schedule(pdf_bytes):
                 continue
 
             nearest = min(number_words, key=lambda w: abs(w[1] - row["y"]), default=None)
-            if not nearest or abs(nearest[1] - row["y"]) > 3.0:
+            if not nearest or abs(nearest[1] - row["y"]) > NUMBER_TOLERANCE:
                 raise RuntimeError(f"Для урока «{subject}» не найден номер в таблице.")
-            number = int(nearest[4])
+            entry = by_number.setdefault(int(nearest[4]), {"subjects": [], "rooms": []})
+            entry["subjects"].append(subject)
+            entry["rooms"].extend(rooms)
 
+        lessons = []
+        for number, entry in by_number.items():
+            # Урок по подгруппам: несколько строк в одной ячейке -> один урок
+            subjects = list(dict.fromkeys(entry["subjects"]))
+            rooms = list(dict.fromkeys(entry["rooms"]))
             start_time, end_time = lesson_time(schedule_date, number)
             lessons.append({
                 "number": number, "start": start_time, "end": end_time,
-                "subject": subject, "room": room,
+                "subject": " / ".join(subjects), "room": "/".join(rooms) or None,
             })
 
         if not lessons:
             raise RuntimeError(f"В ежедневном PDF не найдены уроки {CLASS_NAME}.")
         numbers = [lesson["number"] for lesson in lessons]
-        if len(numbers) != len(set(numbers)):
-            raise RuntimeError(f"В расписании {CLASS_NAME} повторяются номера уроков.")
         if any(number not in range(0, 9) for number in numbers):
             raise RuntimeError(f"В расписании {CLASS_NAME} найден недопустимый номер урока.")
         lessons.sort(key=lambda lesson: lesson["number"])
@@ -211,6 +222,22 @@ def parse_schedule(pdf_bytes):
     if len(result) != 1:
         raise RuntimeError(f"Ожидалась одна страница с расписанием {CLASS_NAME}, найдено: {len(result)}.")
     return result
+
+
+def fetch_pdf(attempts=3, delay=20):
+    """Поиск и скачивание PDF с повторами: Google Drive иногда отвечает сбоем."""
+    last_error = None
+    for number in range(1, attempts + 1):
+        try:
+            pdf_url = find_pdf_url()
+            print(f"Source PDF: {pdf_url}")
+            return download_pdf(pdf_url)
+        except Exception as exc:
+            last_error = exc
+            print(f"Attempt {number}/{attempts} failed: {exc}", file=sys.stderr)
+            if number < attempts:
+                time.sleep(delay)
+    raise last_error
 
 
 def read_previous():
@@ -230,9 +257,7 @@ def write_json(payload):
 def main():
     old = read_previous()
     try:
-        pdf_url = find_pdf_url()
-        print(f"Source PDF: {pdf_url}")
-        schedule = parse_schedule(download_pdf(pdf_url))
+        schedule = parse_schedule(fetch_pdf())
         now = datetime.now(MOSCOW)
         for item in schedule:
             if datetime.fromisoformat(item["date"]).date() < now.date() - timedelta(days=1):
