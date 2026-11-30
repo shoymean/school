@@ -13,6 +13,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: update-9g-schedule
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -33,4 +37,5 @@ jobs:
           git config user.email "schedule-bot@users.noreply.github.com"
           git add docs/schedule.json
           git diff --cached --quiet || git commit -m "Update 9G schedule"
+          git pull --rebase origin main
           git push
