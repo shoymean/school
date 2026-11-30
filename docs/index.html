@@ -30,7 +30,7 @@ main{width:min(100%,620px);margin:auto}.header{text-align:center;margin:0 auto 2
 </main>
 <script>
 const API="./schedule.json";
-const WORKFLOW="https://github.com/shoymean/school/actions/workflows/update-schedule.yml";
+const WORKFLOW="https://github.com/shoymean/school-timetable/actions/workflows/update-schedule.yml";
 let payload=null,selected=0;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
