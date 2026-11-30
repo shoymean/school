@@ -83,6 +83,8 @@ def parse_schedule(pdf_bytes):
     lines = [re.sub(r"\s+", " ", x).strip() for x in text.splitlines() if x.strip()]
     markers = [i for i, line in enumerate(lines) if re.search(r"(?<![А-Яа-яA-Za-z0-9])9\s*Г(?![А-Яа-яA-Za-z0-9])", line, re.I)]
     if not markers:
+        print("DEBUG: PDF extracted text (first 20000 chars):\\n" + text[:20000], file=sys.stderr)
+        print("DEBUG: PDF page count:", len(doc), file=sys.stderr)
         raise RuntimeError("В PDF не найден отдельный заголовок 9Г.")
     start = markers[0]
     end = len(lines)
