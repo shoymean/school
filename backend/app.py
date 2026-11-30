@@ -29,7 +29,7 @@ def drive_urls_from_page(url):
         candidate = urljoin(url, raw)
         if "drive.google.com" in candidate and re.search(r"(?:/file/d/|[?&]id=)([A-Za-z0-9_-]+)", candidate):
             found.append(candidate)
-    for match in re.finditer(r"https?[^\\"'<> ]*drive\.google\.com[^\\"'<> ]+", response.text):
+    for match in re.finditer(r"https?://drive\\.google\\.com/[^\\s\\"<>]+", response.text):
         candidate = match.group(0).replace("&amp;", "&")
         if re.search(r"(?:/file/d/|[?&]id=)([A-Za-z0-9_-]+)", candidate):
             found.append(candidate)
@@ -54,8 +54,6 @@ def find_pdf_url():
             print(f"Could not inspect schedule page {page_url}: {exc}", file=sys.stderr)
     candidates.extend(root_urls)
     if not candidates:
-        # Last-known public document, used only if the school page temporarily omits its embed.
-        candidates.append("https://drive.google.com/file/d/1KbiU_aewyafOpw8I9w944mzQ4qe7aSE_/view")
     # Prefer a file preview URL, which gdown can resolve without a hard-coded file ID.
     return candidates[0]
 
