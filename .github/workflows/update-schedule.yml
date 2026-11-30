@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - "backend/app.py"
+      - "backend/test_app.py"
       - "backend/requirements.txt"
       - ".github/workflows/update-schedule.yml"
   schedule:
@@ -29,7 +30,11 @@ jobs:
 
       - run: pip install -r backend/requirements.txt
 
-      - run: python backend/app.py
+      - name: Run tests
+        run: python -m unittest discover -s backend -p "test_*.py"
+
+      - name: Update schedule
+        run: python backend/app.py
 
       - name: Commit JSON
         run: |
