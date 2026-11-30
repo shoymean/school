@@ -81,7 +81,7 @@ def parse_schedule(pdf_bytes):
 
         page_text = page.get_text("text", sort=True)
         date_match = re.search(
-            r"на\\s+(\\d{1,2})\\s+(января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)\\s+(\\d{4})",
+            r"на\s+(\d{1,2})\s+(января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)\s+(\d{4})",
             page_text,
             re.I
         )
@@ -108,7 +108,7 @@ def parse_schedule(pdf_bytes):
             w for w in words
             if header_y + 8 < w[1] < page.rect.height - 8
             and 38 <= w[0] < 52
-            and re.fullmatch(r"\\d{1,2}", w[4])
+            and re.fullmatch(r"\d{1,2}", w[4])
         ]
 
         rows = []
@@ -124,7 +124,7 @@ def parse_schedule(pdf_bytes):
             subject_words, room = [], None
             for word in row_words:
                 token = word[4].strip()
-                if re.fullmatch(r"\\d{3,4}[А-ЯA-Z]?", token):
+                if re.fullmatch(r"\d{3,4}[А-ЯA-Z]?", token):
                     room = token
                 else:
                     subject_words.append(word)
@@ -137,7 +137,7 @@ def parse_schedule(pdf_bytes):
                     subject += " "
                 subject += token
                 previous_x1 = word[2]
-            subject = re.sub(r"\\s+", " ", subject).strip()
+            subject = re.sub(r"\s+", " ", subject).strip()
             if not subject:
                 continue
 
