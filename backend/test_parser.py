@@ -77,7 +77,7 @@ class ParseScheduleTests(unittest.TestCase):
         result = parse([page])
         self.assertIsNone(result[0]["date"])
         self.assertIn("В PDF не указана дата расписания.", result[0]["warnings"])
-        self.assertIsNone(result[0]["lessons"][0]["start"])
+        self.assertEqual((result[0]["lessons"][0]["start"], result[0]["lessons"][0]["end"]), ("09:35", "10:15"))
 
     def test_multiple_class_pages_use_first_match(self):
         first = FakePage(HEADER + NUMBERS + [w(253.3, 576.7, "Ф-ра")])
