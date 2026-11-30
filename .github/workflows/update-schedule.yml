@@ -2,6 +2,11 @@ name: Update 9G schedule
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - "backend/app.py"
+      - "backend/requirements.txt"
+      - ".github/workflows/update-schedule.yml"
   schedule:
     - cron: "0 17 * * *"
 
