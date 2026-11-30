@@ -1,4 +1,4 @@
-const CACHE = "timetable-9g-v5";
+const CACHE = "timetable-9g-v6";
 const ASSETS = ["./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", event => {
