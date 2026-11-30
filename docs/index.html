@@ -53,7 +53,6 @@ async function load(){
  $("status").textContent=stamp?"Последнее обновление: "+stamp:"Ждём новое расписание";
  }catch(e){$("status").textContent="Нет соединения. Показываем сохранённые данные.";if(!payload)$("schedule").innerHTML='<div class="empty">Расписание временно недоступно.</div>'}
 }
-$("refresh").addEventListener("click",async()=>{const b=$("refresh");b.disabled=true;await load();b.disabled=false});
 $("share").addEventListener("click",async()=>{const data={title:document.title,text:"Расписание 9Г",url:location.href};try{if(navigator.share)await navigator.share(data);else if(navigator.clipboard){await navigator.clipboard.writeText(location.href);$("status").textContent="Ссылка скопирована."}}catch(e){if(e.name!=="AbortError")$("status").textContent="Скопируйте ссылку из адресной строки."}});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});setInterval(()=>{if(!document.hidden)load()},15*60*1000);load();
 if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
