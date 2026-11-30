@@ -13,6 +13,36 @@ SOURCE_DISPLAY = "https://xn--1274-63d3dhx2g.xn--p1ai/5-11-classes/the-timetable
 OUT = Path("docs/schedule.json")
 MOSCOW = ZoneInfo("Europe/Moscow")
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; School12Schedule/1.0)"}
+
+# Bell times supplied by the user. Weekday index: Monday=0 ... Sunday=6.
+BELL_TIMES = {
+    "mon_tue_thu": {
+        0: ("08:00", "08:30"), 1: ("08:40", "09:20"),
+        2: ("09:35", "10:15"), 3: ("10:30", "11:10"),
+        4: ("11:25", "12:05"), 5: ("12:15", "12:55"),
+        6: ("13:00", "13:40"), 7: ("13:50", "14:30"),
+        8: ("14:40", "15:20"),
+    },
+    "wed_fri": {
+        1: ("08:00", "08:40"), 2: ("08:50", "09:30"),
+        3: ("09:45", "10:25"), 4: ("10:35", "11:15"),
+        5: ("11:30", "12:10"), 6: ("12:20", "13:00"),
+        7: ("13:05", "13:45"), 8: ("13:55", "14:35"),
+    },
+}
+
+
+def lesson_time(schedule_date, lesson_number):
+    weekday = schedule_date.weekday()
+    if weekday in (0, 1, 3):
+        table = BELL_TIMES["mon_tue_thu"]
+    elif weekday in (2, 4):
+        table = BELL_TIMES["wed_fri"]
+    else:
+        return None, None
+    return table.get(lesson_number, (None, None))
+
+
 SESSION = requests.Session()
 SESSION.headers.update(HEADERS)
 
@@ -146,10 +176,11 @@ def parse_schedule(pdf_bytes):
                 raise RuntimeError(f"Для урока «{subject}» не найден номер в таблице.")
             number = int(nearest[4])
 
+            start_time, end_time = lesson_time(schedule_date, number)
             lessons.append({
                 "number": number,
-                "start": None,
-                "end": None,
+                "start": start_time,
+                "end": end_time,
                 "subject": subject,
                 "room": room
             })
