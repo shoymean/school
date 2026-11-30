@@ -187,6 +187,16 @@ def parse_schedule(pdf_bytes):
 
         if not lessons:
             raise RuntimeError("В ежедневном PDF не найдены уроки 9Г.")
+
+        numbers = [lesson["number"] for lesson in lessons]
+        if len(numbers) != len(set(numbers)):
+            raise RuntimeError("В расписании 9Г обнаружены повторяющиеся номера уроков.")
+        if any(number not in range(0, 9) for number in numbers):
+            raise RuntimeError("В расписании 9Г найден недопустимый номер урока.")
+        if any(not lesson["start"] or not lesson["end"] for lesson in lessons):
+            raise RuntimeError("Для одного или нескольких уроков не найдено время звонков.")
+        lessons.sort(key=lambda lesson: lesson["number"])
+
         result.append({
             "date": schedule_date.isoformat(),
             "weekday": weekday,
@@ -216,7 +226,9 @@ def main():
         if not days:
             raise RuntimeError("Ежедневный PDF не содержит расписание 9Г.")
         payload = {"class":"9Г","updatedAt":now.isoformat(),"source":SOURCE_DISPLAY,"days":days,"status":"ok","message":None}
-        OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2), "utf-8")
+        temporary = OUT.with_suffix(".json.tmp")
+        temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2), "utf-8")
+        temporary.replace(OUT)
         print(f"OK: published 9Г; days={len(days)}; lessons={sum(len(item['lessons']) for item in days)}")
     except Exception as exc:
         print(f"Update failed: {exc}", file=sys.stderr)
