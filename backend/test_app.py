@@ -6,7 +6,22 @@ from pathlib import Path
 from unittest import mock
 
 import app
-from app import MOSCOW, lesson_time, successful_copy_is_fresh
+from app import MOSCOW, is_drive_url, lesson_time, parse_schedule, successful_copy_is_fresh
+
+
+class SecurityBoundaryTests(unittest.TestCase):
+    def test_drive_url_requires_exact_https_host(self):
+        self.assertTrue(is_drive_url("https://drive.google.com/file/d/abc/view"))
+        self.assertFalse(is_drive_url("http://drive.google.com/file/d/abc/view"))
+        self.assertFalse(is_drive_url("https://drive.google.com.attacker.example/file/d/abc/view"))
+        self.assertFalse(is_drive_url("https://attacker.example/drive.google.com/file/d/abc/view"))
+
+    def test_pdf_parser_rejects_non_pdf_and_oversized_input(self):
+        with self.assertRaisesRegex(RuntimeError, "сигнатуру PDF"):
+            parse_schedule(b"not a pdf")
+        with mock.patch.object(app, "MAX_PDF_BYTES", 3):
+            with self.assertRaisesRegex(RuntimeError, "превышает лимит"):
+                parse_schedule(b"%PDF-test")
 
 
 class BellScheduleTests(unittest.TestCase):
