@@ -82,27 +82,33 @@ def fetch_bell_times():
     response.raise_for_status()
     soup = BeautifulSoup(response.text, "html.parser")
     groups = {}
-    for cell in soup.find_all(["td", "th"]):
-        text = cell.get_text(" ", strip=True).lower()
-        if "понедельник" in text and "вторник" in text and "четверг" in text:
-            group = "mon_tue_thu"
-        elif "среда" in text and "пятница" in text:
-            group = "wed_fri"
-        else:
-            continue
+    pattern = re.compile(
+        r"(?:([0-9]{1,2})\)\s*)?([0-9]{1,2})[.:]([0-9]{2})\s*[-–]\s*([0-9]{1,2})[.:]([0-9]{2})"
+    )
 
-        times = {}
-        pattern = re.compile(
-            r"(?:([0-9]{1,2})\)\s*)?([0-9]{1,2})[.:]([0-9]{2})\s*[-–]\s*([0-9]{1,2})[.:]([0-9]{2})"
-        )
-        for match in pattern.finditer(text):
-            number, sh, sm, eh, em = match.groups()
-            start_minutes = int(sh) * 60 + int(sm)
-            end_minutes = int(eh) * 60 + int(em)
-            if number is None or end_minutes <= start_minutes:
+    # The official table has separate adjacent cells: weekday group, then its bell times.
+    for row in soup.find_all("tr"):
+        cells = row.find_all(["td", "th"])
+        for index in range(len(cells) - 1):
+            label = cells[index].get_text(" ", strip=True).lower()
+            value = cells[index + 1].get_text(" ", strip=True).lower()
+            if "понедельник" in label and "вторник" in label and "четверг" in label:
+                group = "mon_tue_thu"
+            elif "среда" in label and "пятница" in label:
+                group = "wed_fri"
+            else:
                 continue
-            times[int(number)] = (f"{int(sh):02d}:{sm}", f"{int(eh):02d}:{em}")
-        groups[group] = times
+
+            times = {}
+            for match in pattern.finditer(value):
+                number, sh, sm, eh, em = match.groups()
+                start_minutes = int(sh) * 60 + int(sm)
+                end_minutes = int(eh) * 60 + int(em)
+                if number is None or end_minutes <= start_minutes:
+                    continue
+                times[int(number)] = (f"{int(sh):02d}:{sm}", f"{int(eh):02d}:{em}")
+            if len(times) >= 6:
+                groups[group] = times
 
     if not groups.get("mon_tue_thu") or not groups.get("wed_fri"):
         raise RuntimeError("Не удалось прочитать расписание звонков с официального сайта школы.")
@@ -110,7 +116,6 @@ def fetch_bell_times():
     result = {}
     for day in ("Понедельник", "Вторник", "Четверг"):
         result[day] = dict(groups["mon_tue_thu"])
-        # On these days the school publishes a separate 08:00–08:30 class-hour slot.
         result[day][0] = ("08:00", "08:30")
     for day in ("Среда", "Пятница"):
         result[day] = dict(groups["wed_fri"])
