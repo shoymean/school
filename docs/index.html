@@ -9,6 +9,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Расписание 9Г">
 <title>Расписание уроков 9Г</title>
@@ -40,7 +41,7 @@ let payload=null,selected=0;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const SUBJECTS={"рус":"Русский язык","лит":"Литература","алг":"Алгебра","геом":"Геометрия","мат":"Математика","матем":"Математика","физ":"Физика","общ":"Обществознание","биол":"Биология","ист":"История","геог":"География","иняз":"Иностранный язык","инф":"Информатика","изо":"Изобразительное искусство","муз":"Музыка","труд":"Труд (технология)","ф-ра":"Физкультура","клч":"Классный час","обзр":"Основы безопасности и защиты Родины"};
-const fullName=s=>SUBJECTS[String(s??"").toLowerCase().replace(/[\s.]/g,"")]||s;
+const fullName=s=>String(s??"").split(/\s*\/\s*/).map(x=>SUBJECTS[x.toLowerCase().replace(/[\s.]/g,"")]||x).join(" / ");
 const rules=new Intl.PluralRules("ru");
 const plural=(n,[one,few,many])=>({one,few,many}[rules.select(n)]||many);
 const todayMsk=()=>new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Moscow"});
