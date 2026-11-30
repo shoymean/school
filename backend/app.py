@@ -29,10 +29,6 @@ def drive_urls_from_page(url):
         candidate = urljoin(url, raw)
         if "drive.google.com" in candidate and re.search(r"(?:/file/d/|[?&]id=)([A-Za-z0-9_-]+)", candidate):
             found.append(candidate)
-    for match in re.finditer(r"https?://drive\\.google\\.com/[^\\s\\"<>]+", response.text):
-        candidate = match.group(0).replace("&amp;", "&")
-        if re.search(r"(?:/file/d/|[?&]id=)([A-Za-z0-9_-]+)", candidate):
-            found.append(candidate)
     return list(dict.fromkeys(found)), soup
 
 
@@ -54,6 +50,7 @@ def find_pdf_url():
             print(f"Could not inspect schedule page {page_url}: {exc}", file=sys.stderr)
     candidates.extend(root_urls)
     if not candidates:
+        raise RuntimeError("На официальном сайте не найдена ссылка на PDF расписания.")
     # Prefer a file preview URL, which gdown can resolve without a hard-coded file ID.
     return candidates[0]
 
