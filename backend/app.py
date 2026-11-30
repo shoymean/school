@@ -4,7 +4,7 @@ import re
 import sys
 import tempfile
 import time
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import urljoin
 from zoneinfo import ZoneInfo
@@ -21,23 +21,19 @@ SOURCE_DISPLAY = OFFICIAL_PAGE
 CLASS_NAME = "9Г"
 OUT = Path(__file__).resolve().parent.parent / "docs" / "schedule.json"
 MOSCOW = ZoneInfo("Europe/Moscow")
+MAX_STALE_DAYS = 7
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; School12Schedule/1.0)"}
-
-# Геометрия PDF (в pt). Колонка класса отсчитывается от его заголовка,
-# шаг колонок в документе около 61 pt.
 COL_LEFT_PAD = 3
 COL_WIDTH = 58
-NUMBER_X = (30, 60)  # колонка с номерами уроков у левого края
-NUMBER_TOLERANCE = 8.0  # макс. отступ строки от номера урока (подгруппы идут в соседних строках)
-
+NUMBER_X = (30, 60)
+NUMBER_TOLERANCE = 8.0
 MONTHS = {
     "января": 1, "февраля": 2, "марта": 3, "апреля": 4,
     "мая": 5, "июня": 6, "июля": 7, "августа": 8,
     "сентября": 9, "октября": 10, "ноября": 11, "декабря": 12,
 }
 WEEKDAYS = ["Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота", "Воскресенье"]
-
-# Расписание звонков. Понедельник=0 ... Воскресенье=6.
+WEEKDAY_INDEX = {name.lower(): index for index, name in enumerate(WEEKDAYS)}
 BELL_TIMES = {
     "mon_tue_thu": {
         0: ("08:00", "08:30"), 1: ("08:40", "09:20"),
@@ -53,7 +49,6 @@ BELL_TIMES = {
         7: ("13:05", "13:45"), 8: ("13:55", "14:35"),
     },
 }
-
 DRIVE_ID_RE = re.compile(r"(?:/file/d/|[?&]id=)([A-Za-z0-9_-]+)")
 SESSION = requests.Session()
 SESSION.headers.update(HEADERS)
@@ -61,14 +56,21 @@ SESSION.mount("https://", HTTPAdapter(max_retries=Retry(
     total=3, backoff_factor=2, status_forcelist=(429, 500, 502, 503, 504))))
 
 
-def lesson_time(schedule_date, lesson_number):
-    weekday = schedule_date.weekday()
-    if weekday in (0, 1, 3):
-        table = BELL_TIMES["mon_tue_thu"]
-    elif weekday in (2, 4):
-        table = BELL_TIMES["wed_fri"]
-    else:
+def weekday_number(value):
+    if isinstance(value, date):
+        return value.weekday()
+    if isinstance(value, int) and 0 <= value <= 6:
+        return value
+    if isinstance(value, str):
+        return WEEKDAY_INDEX.get(value.lower())
+    return None
+
+
+def lesson_time(schedule_day, lesson_number):
+    weekday = weekday_number(schedule_day)
+    if weekday in (5, 6) or weekday is None:
         return None, None
+    table = BELL_TIMES["mon_tue_thu"] if weekday in (0, 1, 3) else BELL_TIMES["wed_fri"]
     return table.get(lesson_number, (None, None))
 
 
@@ -106,7 +108,6 @@ def download_pdf(url):
     if not match:
         raise RuntimeError("Не удалось извлечь ID PDF из ссылки Google Drive.")
     file_id = match.group(1)
-
     with tempfile.TemporaryDirectory() as tmp:
         output = str(Path(tmp) / "timetable.pdf")
         attempts = (
@@ -119,7 +120,7 @@ def download_pdf(url):
             Path(output).unlink(missing_ok=True)
             try:
                 attempt()
-            except Exception as exc:  # gdown бросает разные исключения
+            except Exception as exc:
                 print(f"gdown: {exc}", file=sys.stderr)
                 continue
             path = Path(output)
@@ -132,8 +133,6 @@ def download_pdf(url):
 
 def parse_schedule(pdf_bytes):
     doc = fitz.open(stream=pdf_bytes, filetype="pdf")
-    result = []
-
     for page in doc:
         words = sorted(page.get_text("words"), key=lambda item: (item[1], item[0]))
         header = next((w for w in words if re.fullmatch(CLASS_NAME, w[4], re.I)), None)
@@ -141,19 +140,27 @@ def parse_schedule(pdf_bytes):
             continue
 
         page_text = page.get_text("text", sort=True)
+        warnings = []
         date_match = re.search(
             r"на\s+(\d{1,2})\s+(" + "|".join(MONTHS) + r")\s+(\d{4})", page_text, re.I)
-        if not date_match:
-            raise RuntimeError("В ежедневном PDF не найдена дата расписания.")
-        day_number, month_name, year = date_match.groups()
-        schedule_date = datetime(int(year), MONTHS[month_name.lower()], int(day_number)).date()
+        schedule_date = None
+        if date_match:
+            day_number, month_name, year = date_match.groups()
+            try:
+                schedule_date = date(int(year), MONTHS[month_name.lower()], int(day_number))
+            except ValueError as exc:
+                raise RuntimeError("В PDF указана некорректная дата расписания.") from exc
+        else:
+            warnings.append("В PDF не указана дата расписания.")
 
         weekday = next((n for n in WEEKDAYS if re.search(n, page_text, re.I)), None)
-        if not weekday:
-            raise RuntimeError("В ежедневном PDF не найден день недели.")
-        if schedule_date.weekday() != WEEKDAYS.index(weekday):
-            raise RuntimeError("Дата и день недели в ежедневном PDF не совпадают.")
+        if weekday and schedule_date and schedule_date.weekday() != WEEKDAY_INDEX[weekday.lower()]:
+            warnings.append("Дата и день недели в PDF не совпадают.")
+        if not weekday and schedule_date:
+            weekday = WEEKDAYS[schedule_date.weekday()]
+            warnings.append("День недели определён по дате, указанной в PDF.")
 
+        schedule_day = weekday if weekday else schedule_date
         header_y = header[1]
         col_x0 = header[0] - COL_LEFT_PAD
         col_x1 = header[0] + COL_WIDTH
@@ -195,33 +202,34 @@ def parse_schedule(pdf_bytes):
             nearest = min(number_words, key=lambda w: abs(w[1] - row["y"]), default=None)
             if not nearest or abs(nearest[1] - row["y"]) > NUMBER_TOLERANCE:
                 raise RuntimeError(f"Для урока «{subject}» не найден номер в таблице.")
-            entry = by_number.setdefault(int(nearest[4]), {"subjects": [], "rooms": []})
+            number = int(nearest[4])
+            entry = by_number.setdefault(number, {"subjects": [], "rooms": []})
             entry["subjects"].append(subject)
             entry["rooms"].extend(rooms)
 
+        if not by_number:
+            raise RuntimeError(f"В ежедневном PDF не найдены уроки {CLASS_NAME}.")
+
         lessons = []
         for number, entry in by_number.items():
-            # Урок по подгруппам: несколько строк в одной ячейке -> один урок
             subjects = list(dict.fromkeys(entry["subjects"]))
             rooms = list(dict.fromkeys(entry["rooms"]))
-            start_time, end_time = lesson_time(schedule_date, number)
+            start_time, end_time = lesson_time(schedule_day, number)
             lessons.append({
                 "number": number, "start": start_time, "end": end_time,
                 "subject": " / ".join(subjects), "room": "/".join(rooms) or None,
             })
-
-        if not lessons:
-            raise RuntimeError(f"В ежедневном PDF не найдены уроки {CLASS_NAME}.")
-        numbers = [lesson["number"] for lesson in lessons]
-        if any(number not in range(0, 9) for number in numbers):
-            raise RuntimeError(f"В расписании {CLASS_NAME} найден недопустимый номер урока.")
         lessons.sort(key=lambda lesson: lesson["number"])
+        weekday_index = weekday_number(weekday)
+        return [{
+            "date": schedule_date.isoformat() if schedule_date else None,
+            "weekday": weekday,
+            "isSchoolDay": weekday_index not in (5, 6),
+            "warnings": warnings,
+            "lessons": lessons,
+        }]
 
-        result.append({"date": schedule_date.isoformat(), "weekday": weekday, "lessons": lessons})
-
-    if len(result) != 1:
-        raise RuntimeError(f"Ожидалась одна страница с расписанием {CLASS_NAME}, найдено: {len(result)}.")
-    return result
+    raise RuntimeError(f"В PDF не найдена страница с расписанием {CLASS_NAME}.")
 
 
 def fetch_pdf(attempts=3, delay=20):
@@ -242,9 +250,12 @@ def fetch_pdf(attempts=3, delay=20):
 
 def read_previous():
     try:
-        return json.loads(OUT.read_text("utf-8")) if OUT.exists() else None
+        payload = json.loads(OUT.read_text("utf-8")) if OUT.exists() else None
+        if isinstance(payload, dict) and isinstance(payload.get("days"), list):
+            return payload
     except (OSError, ValueError):
-        return None
+        pass
+    return None
 
 
 def write_json(payload):
@@ -254,29 +265,55 @@ def write_json(payload):
     temporary.replace(OUT)
 
 
+def successful_copy_is_fresh(payload, now):
+    if not payload or payload.get("status") not in ("ok", "stale") or not payload.get("days"):
+        return False
+    try:
+        updated = datetime.fromisoformat(payload["updatedAt"])
+        if updated.tzinfo is None:
+            updated = updated.replace(tzinfo=MOSCOW)
+        return now - updated.astimezone(MOSCOW) <= timedelta(days=MAX_STALE_DAYS)
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
 def main():
     old = read_previous()
+    now = datetime.now(MOSCOW)
     try:
         schedule = parse_schedule(fetch_pdf())
-        now = datetime.now(MOSCOW)
+        warnings = []
         for item in schedule:
-            if datetime.fromisoformat(item["date"]).date() < now.date() - timedelta(days=1):
-                print(f"WARNING: в PDF устаревшее расписание на {item['date']}", file=sys.stderr)
-        days = [{"date": i["date"], "weekday": i["weekday"], "isSchoolDay": True,
-                 "lessons": i["lessons"]} for i in schedule]
-        write_json({"class": CLASS_NAME, "updatedAt": now.isoformat(), "source": SOURCE_DISPLAY,
-                    "days": days, "status": "ok", "message": None})
-        print(f"OK: published {CLASS_NAME}; days={len(days)}; "
-              f"lessons={sum(len(d['lessons']) for d in days)}")
+            warnings.extend(item.get("warnings", []))
+            if item.get("date") and date.fromisoformat(item["date"]) < now.date():
+                warnings.append(f"В PDF указана прошедшая дата: {item['date']}.")
+        payload = {
+            "class": CLASS_NAME, "updatedAt": now.isoformat(), "lastAttemptAt": now.isoformat(),
+            "source": SOURCE_DISPLAY, "days": schedule, "status": "ok",
+            "warnings": list(dict.fromkeys(warnings)), "message": None,
+        }
+        write_json(payload)
+        print(f"OK: published {CLASS_NAME}; days={len(schedule)}; "
+              f"lessons={sum(len(d['lessons']) for d in schedule)}")
     except Exception as exc:
-        print(f"Update failed: {exc}", file=sys.stderr)
-        if old and old.get("status") == "ok":
-            print("Keeping previous successful schedule.", file=sys.stderr)
+        message = f"Не удалось обновить расписание: {exc}"
+        print(message, file=sys.stderr)
+        if successful_copy_is_fresh(old, now):
+            payload = dict(old)
+            payload["status"] = "stale"
+            payload["lastAttemptAt"] = now.isoformat()
+            payload["message"] = "Обновление не удалось. Показано последнее успешно полученное расписание."
+            payload["warnings"] = list(dict.fromkeys(
+                list(payload.get("warnings") or []) + [payload["message"]]
+            ))
         else:
-            write_json({"class": CLASS_NAME, "updatedAt": None, "source": SOURCE_DISPLAY, "days": [],
-                        "status": "unavailable",
-                        "message": "Расписание временно недоступно или формат документа не распознан."})
-        raise
+            payload = {
+                "class": CLASS_NAME, "updatedAt": None, "lastAttemptAt": now.isoformat(),
+                "source": SOURCE_DISPLAY, "days": [], "status": "unavailable",
+                "warnings": [], "message": "Расписание недоступно: нет успешной копии за последние 7 дней.",
+            }
+        write_json(payload)
+        print(f"Published fallback state: {payload['status']}", file=sys.stderr)
 
 
 if __name__ == "__main__":

@@ -26,7 +26,6 @@ def parse(pages):
         return app.parse_schedule(b"%PDF")
 
 
-# Заголовки колонок: 9Г начинается на x=253.3, соседняя 10А на x=314.5.
 HEADER = [w(70.1, 524.1, "9А"), w(253.3, 524.1, "9Г"), w(314.5, 524.1, "10А")]
 NUMBERS = [w(41.8, y, str(n)) for n, y in
            ((0, 538.3), (1, 552.7), (2, 576.7), (3, 600.7), (4, 624.7), (5, 650.6))]
@@ -37,17 +36,17 @@ class ParseScheduleTests(unittest.TestCase):
         words = HEADER + NUMBERS + [
             w(253.3, 576.7, "Ф-ра"),
             w(253.3, 600.7, "Физ"), w(275.1, 600.7, "307"),
-            w(314.5, 600.7, "Общ"),  # соседняя колонка 10А, не должна попасть
+            w(314.5, 600.7, "Общ"),
             w(253.3, 624.7, "Кл.ч."), w(282.8, 624.7, "302"),
         ]
         result = parse([FakePage(words)])
-        self.assertEqual(len(result), 1)
         self.assertEqual(result[0]["date"], "2026-12-01")
         self.assertEqual(result[0]["weekday"], "Вторник")
         lessons = result[0]["lessons"]
         self.assertEqual([(l["number"], l["subject"], l["room"]) for l in lessons],
                          [(2, "Ф-ра", None), (3, "Физ", "307"), (4, "Кл.ч.", "302")])
         self.assertEqual((lessons[0]["start"], lessons[0]["end"]), ("09:35", "10:15"))
+        self.assertTrue(result[0]["isSchoolDay"])
 
     def test_subgroups_in_one_cell_become_one_lesson(self):
         words = HEADER + NUMBERS + [
@@ -65,16 +64,43 @@ class ParseScheduleTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             parse([FakePage(words)])
 
-    def test_weekday_mismatch_fails(self):
+    def test_weekday_mismatch_is_published_with_warning(self):
         words = HEADER + NUMBERS + [w(253.3, 576.7, "Ф-ра")]
         page = FakePage(words, "РАСПИСАНИЕ на 1 декабря 2026 уч.г. Среда")
-        with self.assertRaises(RuntimeError):
-            parse([page])
+        result = parse([page])
+        self.assertEqual(result[0]["weekday"], "Среда")
+        self.assertIn("Дата и день недели в PDF не совпадают.", result[0]["warnings"])
+
+    def test_missing_date_is_published_with_warning(self):
+        words = HEADER + NUMBERS + [w(253.3, 576.7, "Ф-ра")]
+        page = FakePage(words, "РАСПИСАНИЕ Вторник\n9А 9Б 9В 9Г")
+        result = parse([page])
+        self.assertIsNone(result[0]["date"])
+        self.assertIn("В PDF не указана дата расписания.", result[0]["warnings"])
+        self.assertIsNone(result[0]["lessons"][0]["start"])
+
+    def test_multiple_class_pages_use_first_match(self):
+        first = FakePage(HEADER + NUMBERS + [w(253.3, 576.7, "Ф-ра")])
+        second = FakePage(HEADER + NUMBERS + [w(253.3, 576.7, "Физ")])
+        result = parse([first, second])
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0]["lessons"][0]["subject"], "Ф-ра")
+
+    def test_nonstandard_lesson_number_is_published_without_time(self):
+        words = HEADER + NUMBERS + [w(41.8, 674.7, "9"), w(253.3, 674.7, "Проект")]
+        result = parse([FakePage(words)])
+        lesson = next(item for item in result[0]["lessons"] if item["number"] == 9)
+        self.assertEqual((lesson["start"], lesson["end"]), (None, None))
+
+    def test_weekend_is_marked_as_non_school_day(self):
+        text = "РАСПИСАНИЕ на 5 декабря 2026 уч.г. Суббота\n9А 9Б 9В 9Г"
+        result = parse([FakePage(HEADER + NUMBERS + [w(253.3, 576.7, "Ф-ра")], text)])
+        self.assertFalse(result[0]["isSchoolDay"])
+        self.assertEqual((result[0]["lessons"][0]["start"], result[0]["lessons"][0]["end"]), (None, None))
 
     def test_no_class_header_fails(self):
-        words = [w(70.1, 524.1, "9А")] + NUMBERS
         with self.assertRaises(RuntimeError):
-            parse([FakePage(words)])
+            parse([FakePage([w(70.1, 524.1, "9А")] + NUMBERS)])
 
     def test_no_lessons_for_class_fails(self):
         with self.assertRaises(RuntimeError):
