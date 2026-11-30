@@ -1,6 +1,6 @@
 {
   "class": "9Г",
-  "updatedAt": "2026-11-30T23:33:16.307918+03:00",
+  "updatedAt": "2026-11-30T23:33:56.337698+03:00",
   "source": "https://12школа74.рф/5-11-classes/the-timetable/",
   "days": [
     {
@@ -10,29 +10,29 @@
       "lessons": [
         {
           "number": 0,
-          "start": null,
-          "end": null,
+          "start": "08:00",
+          "end": "08:30",
           "subject": "Кл.ч.",
           "room": "305"
         },
         {
           "number": 2,
-          "start": null,
-          "end": null,
+          "start": "09:35",
+          "end": "10:15",
           "subject": "Ист",
           "room": "403"
         },
         {
           "number": 3,
-          "start": null,
-          "end": null,
+          "start": "10:30",
+          "end": "11:10",
           "subject": "Геом",
           "room": "308"
         },
         {
           "number": 4,
-          "start": null,
-          "end": null,
+          "start": "11:25",
+          "end": "12:05",
           "subject": "Геом",
           "room": "308"
         },
@@ -45,15 +45,15 @@
         },
         {
           "number": 6,
-          "start": null,
-          "end": null,
+          "start": "13:00",
+          "end": "13:40",
           "subject": "Рус",
           "room": "408"
         },
         {
           "number": 7,
-          "start": null,
-          "end": null,
+          "start": "13:50",
+          "end": "14:30",
           "subject": "Лит",
           "room": "408"
         }
@@ -66,43 +66,43 @@
       "lessons": [
         {
           "number": 2,
-          "start": null,
-          "end": null,
+          "start": "08:50",
+          "end": "09:30",
           "subject": "Геог",
           "room": "407"
         },
         {
           "number": 3,
-          "start": null,
-          "end": null,
+          "start": "09:45",
+          "end": "10:25",
           "subject": "Биол",
           "room": "211"
         },
         {
           "number": 4,
-          "start": null,
-          "end": null,
+          "start": "10:35",
+          "end": "11:15",
           "subject": "Ин.яз",
           "room": "309"
         },
         {
           "number": 5,
-          "start": null,
-          "end": null,
+          "start": "11:30",
+          "end": "12:10",
           "subject": "Общ",
           "room": "403"
         },
         {
           "number": 6,
-          "start": null,
-          "end": null,
+          "start": "12:20",
+          "end": "13:00",
           "subject": "Ист.",
           "room": "403"
         },
         {
           "number": 7,
-          "start": null,
-          "end": null,
+          "start": "13:05",
+          "end": "13:45",
           "subject": "Стат",
           "room": "308"
         }
@@ -115,36 +115,36 @@
       "lessons": [
         {
           "number": 0,
-          "start": null,
-          "end": null,
+          "start": "08:00",
+          "end": "08:30",
           "subject": "РМГ",
           "room": "305"
         },
         {
           "number": 1,
-          "start": null,
-          "end": null,
+          "start": "08:40",
+          "end": "09:20",
           "subject": "Инф",
           "room": "302"
         },
         {
           "number": 2,
-          "start": null,
-          "end": null,
+          "start": "09:35",
+          "end": "10:15",
           "subject": "Ин.яз",
           "room": "309"
         },
         {
           "number": 3,
-          "start": null,
-          "end": null,
+          "start": "10:30",
+          "end": "11:10",
           "subject": "Труд",
           "room": null
         },
         {
           "number": 4,
-          "start": null,
-          "end": null,
+          "start": "11:25",
+          "end": "12:05",
           "subject": "ОБЗР",
           "room": "406"
         },
@@ -157,15 +157,15 @@
         },
         {
           "number": 6,
-          "start": null,
-          "end": null,
+          "start": "13:00",
+          "end": "13:40",
           "subject": "Алг",
           "room": "308"
         },
         {
           "number": 7,
-          "start": null,
-          "end": null,
+          "start": "13:50",
+          "end": "14:30",
           "subject": "Ф-ра",
           "room": null
         }
@@ -178,36 +178,36 @@
       "lessons": [
         {
           "number": 3,
-          "start": null,
-          "end": null,
+          "start": "09:45",
+          "end": "10:25",
           "subject": "Физ",
           "room": "307"
         },
         {
           "number": 4,
-          "start": null,
-          "end": null,
+          "start": "10:35",
+          "end": "11:15",
           "subject": "Хим",
           "room": "214"
         },
         {
           "number": 5,
-          "start": null,
-          "end": null,
+          "start": "11:30",
+          "end": "12:10",
           "subject": "Биол",
           "room": "211"
         },
         {
           "number": 6,
-          "start": null,
-          "end": null,
+          "start": "12:20",
+          "end": "13:00",
           "subject": "Рус",
           "room": "408"
         },
         {
           "number": 7,
-          "start": null,
-          "end": null,
+          "start": "13:05",
+          "end": "13:45",
           "subject": "Лит",
           "room": "408"
         }
@@ -220,36 +220,36 @@
       "lessons": [
         {
           "number": 0,
-          "start": null,
-          "end": null,
+          "start": "08:00",
+          "end": "08:30",
           "subject": "РОВ",
           "room": "305"
         },
         {
           "number": 1,
-          "start": null,
-          "end": null,
+          "start": "08:40",
+          "end": "09:20",
           "subject": "Ф-ра",
           "room": null
         },
         {
           "number": 2,
-          "start": null,
-          "end": null,
+          "start": "09:35",
+          "end": "10:15",
           "subject": "Рус",
           "room": "408"
         },
         {
           "number": 3,
-          "start": null,
-          "end": null,
+          "start": "10:30",
+          "end": "11:10",
           "subject": "Алг",
           "room": "308"
         },
         {
           "number": 4,
-          "start": null,
-          "end": null,
+          "start": "11:25",
+          "end": "12:05",
           "subject": "Алг",
           "room": "308"
         },
@@ -269,29 +269,29 @@
       "lessons": [
         {
           "number": 0,
-          "start": null,
-          "end": null,
+          "start": "08:00",
+          "end": "08:30",
           "subject": "Кл.ч.",
           "room": "305"
         },
         {
           "number": 2,
-          "start": null,
-          "end": null,
+          "start": "09:35",
+          "end": "10:15",
           "subject": "Ист",
           "room": "403"
         },
         {
           "number": 3,
-          "start": null,
-          "end": null,
+          "start": "10:30",
+          "end": "11:10",
           "subject": "Геом",
           "room": "308"
         },
         {
           "number": 4,
-          "start": null,
-          "end": null,
+          "start": "11:25",
+          "end": "12:05",
           "subject": "Геом",
           "room": "308"
         },
@@ -304,15 +304,15 @@
         },
         {
           "number": 6,
-          "start": null,
-          "end": null,
+          "start": "13:00",
+          "end": "13:40",
           "subject": "Рус",
           "room": "408"
         },
         {
           "number": 7,
-          "start": null,
-          "end": null,
+          "start": "13:50",
+          "end": "14:30",
           "subject": "Лит",
           "room": "408"
         }
@@ -325,43 +325,43 @@
       "lessons": [
         {
           "number": 2,
-          "start": null,
-          "end": null,
+          "start": "08:50",
+          "end": "09:30",
           "subject": "Геог",
           "room": "407"
         },
         {
           "number": 3,
-          "start": null,
-          "end": null,
+          "start": "09:45",
+          "end": "10:25",
           "subject": "Биол",
           "room": "211"
         },
         {
           "number": 4,
-          "start": null,
-          "end": null,
+          "start": "10:35",
+          "end": "11:15",
           "subject": "Ин.яз",
           "room": "309"
         },
         {
           "number": 5,
-          "start": null,
-          "end": null,
+          "start": "11:30",
+          "end": "12:10",
           "subject": "Общ",
           "room": "403"
         },
         {
           "number": 6,
-          "start": null,
-          "end": null,
+          "start": "12:20",
+          "end": "13:00",
           "subject": "Ист.",
           "room": "403"
         },
         {
           "number": 7,
-          "start": null,
-          "end": null,
+          "start": "13:05",
+          "end": "13:45",
           "subject": "Стат",
           "room": "308"
         }
