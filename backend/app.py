@@ -73,8 +73,8 @@ def download_pdf(url):
 def parse_schedule(pdf_bytes):
     doc = fitz.open(stream=pdf_bytes, filetype="pdf")
     text = "\n".join(page.get_text("text", sort=True) for page in doc)
-    lines = [re.sub(r"\\s+", " ", x).strip() for x in text.splitlines() if x.strip()]
-    markers = [i for i, line in enumerate(lines) if re.search(r"(?<![А-Яа-яA-Za-z0-9])9\\s*Г(?![А-Яа-яA-Za-z0-9])", line, re.I)]
+    lines = [re.sub(r"\s+", " ", x).strip() for x in text.splitlines() if x.strip()]
+    markers = [i for i, line in enumerate(lines) if re.search(r"(?<![А-Яа-яA-Za-z0-9])9\s*Г(?![А-Яа-яA-Za-z0-9])", line, re.I)]
     if not markers:
         raise RuntimeError("В PDF не найден отдельный заголовок 9Г.")
     start = markers[0]
@@ -87,10 +87,10 @@ def parse_schedule(pdf_bytes):
     section = lines[start:end]
     week = {"понедельник":"Понедельник","вторник":"Вторник","среда":"Среда","четверг":"Четверг","пятница":"Пятница","суббота":"Суббота","воскресенье":"Воскресенье"}
     days, current = {}, None
-    row = re.compile(r"^(?:(Понедельник|Вторник|Среда|Четверг|Пятница|Суббота|Воскресенье)\\s+)?(\\d{1,2})\\s+(\\d{1,2}:\\d{2})\\s*[-–—]\\s*(\\d{1,2}:\\d{2})\\s+(.+?)(?:\\s+(\\d{1,4}[А-ЯA-Z]?(?:/\\d{1,4}[А-ЯA-Z]?)?))?$", re.I)
+    row = re.compile(r"^(?:(Понедельник|Вторник|Среда|Четверг|Пятница|Суббота|Воскресенье)\s+)?(\d{1,2})\s+(\d{1,2}:\d{2})\s*[-–—]\s*(\d{1,2}:\d{2})\s+(.+?)(?:\s+(\d{1,4}[А-ЯA-Z]?(?:/\d{1,4}[А-ЯA-Z]?)?))?$", re.I)
     for line in section:
         for k, v in week.items():
-            if re.search(rf"\\b{k}\\b", line.lower()):
+            if re.search(rf"\b{k}\b", line.lower()):
                 current = v
         match = row.match(line)
         if not match:
@@ -105,7 +105,7 @@ def parse_schedule(pdf_bytes):
         if lessons:
             result.append({"weekday": day, "lessons": lessons})
     if not result:
-        sample = "\\n".join(section[:100])
+        sample = "\n".join(section[:100])
         print("DEBUG: extracted 9Г section (first 100 lines):\\n" + sample, file=sys.stderr)
         raise RuntimeError("Заголовок 9Г найден, но строки таблицы не распознаны.")
     return result
