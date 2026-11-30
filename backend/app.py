@@ -93,7 +93,7 @@ def fetch_bell_times():
 
         times = {}
         pattern = re.compile(
-            r"(?:([0-9]{1,2})\\)\\s*)?([0-9]{1,2})[.:]([0-9]{2})\\s*[-–]\\s*([0-9]{1,2})[.:]([0-9]{2})"
+            r"(?:([0-9]{1,2})\)\s*)?([0-9]{1,2})[.:]([0-9]{2})\s*[-–]\s*([0-9]{1,2})[.:]([0-9]{2})"
         )
         for match in pattern.finditer(text):
             number, sh, sm, eh, em = match.groups()
