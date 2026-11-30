@@ -36,3 +36,4 @@ jobs:
           PY
           node --check /tmp/frontend.js
           node --check docs/sw.js
+          node --test tests/*.test.js
