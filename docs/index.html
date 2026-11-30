@@ -8,6 +8,9 @@
 <meta name="description" content="Актуальное расписание уроков 9Г. Предметы, кабинеты и время занятий.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Расписание 9Г">
 <title>Расписание уроков 9Г</title>
 <style>
 :root{color-scheme:light;--bg:#f5f5f2;--paper:#fff;--ink:#20211f;--muted:#858780;--line:#e9eae5;--accent:#344d3c;--soft:#edf2ed;--warn:#8a5a00;--warnbg:#fff4d6;--shadow:0 18px 55px #25291f0b}
@@ -36,6 +39,8 @@ const DAYS_SHORT={"Понедельник":"ПН","Вторник":"ВТ","Ср�
 let payload=null,selected=0;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SUBJECTS={"рус":"Русский язык","лит":"Литература","алг":"Алгебра","геом":"Геометрия","мат":"Математика","матем":"Математика","физ":"Физика","общ":"Обществознание","биол":"Биология","ист":"История","геог":"География","иняз":"Иностранный язык","инф":"Информатика","изо":"Изобразительное искусство","муз":"Музыка","труд":"Труд (технология)","ф-ра":"Физкультура","клч":"Классный час","обзр":"Основы безопасности и защиты Родины"};
+const fullName=s=>SUBJECTS[String(s??"").toLowerCase().replace(/[\s.]/g,"")]||s;
 const rules=new Intl.PluralRules("ru");
 const plural=(n,[one,few,many])=>({one,few,many}[rules.select(n)]||many);
 const todayMsk=()=>new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Moscow"});
@@ -47,7 +52,7 @@ function render(){
  const day=payload.days[selected]||payload.days[0],lessons=day.lessons||[];
  let html='<div class="daytop"><div class="date">'+esc(day.weekday)+' · '+fmtDate(day.date)+'</div><div class="daytitle">'+(day.isSchoolDay===false?"Выходной":"Учебный день")+'</div><div class="count">'+(lessons.length?lessons.length+" "+plural(lessons.length,["урок","урока","уроков"]):"Занятий нет")+'</div></div>';
  if(day.date<todayMsk())html+='<div class="note">Это расписание на прошедшую дату. Новое ещё не опубликовано школой.</div>';
- if(lessons.length){html+='<div class="lesson-list">'+lessons.map((l,i)=>'<div class="lesson '+(i===0?"first":"")+'"><span class="number">'+esc(l.number)+'</span><span class="subject">'+esc(l.subject)+'</span><span class="meta"><span class="time">'+(l.start&&l.end?esc(l.start)+"–"+esc(l.end):"—")+'</span><br><span class="room">'+esc(l.room||"—")+'</span></span></div>').join("")+'</div>'}
+ if(lessons.length){html+='<div class="lesson-list">'+lessons.map((l,i)=>'<div class="lesson '+(i===0?"first":"")+'"><span class="number">'+esc(l.number)+'</span><span class="subject">'+esc(fullName(l.subject))+'</span><span class="meta"><span class="time">'+(l.start&&l.end?esc(l.start)+"–"+esc(l.end):"—")+'</span><br><span class="room">'+esc(l.room||"—")+'</span></span></div>').join("")+'</div>'}
  else html+='<div class="empty">Уроки на этот день не опубликованы.</div>';
  box.innerHTML=html;
 }
