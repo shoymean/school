@@ -9,7 +9,7 @@ import gdown
 from bs4 import BeautifulSoup
 
 OFFICIAL_PAGE = "https://xn--1274-63d3dhx2g.xn--p1ai/5-11-classes/the-timetable/"
-SOURCE_DISPLAY = "https://12школа74.рф/5-11-classes/the-timetable/"
+SOURCE_DISPLAY = "https://xn--1274-63d3dhx2g.xn--p1ai/5-11-classes/the-timetable/"
 OUT = Path("docs/schedule.json")
 MOSCOW = ZoneInfo("Europe/Moscow")
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; School12Schedule/1.0)"}
