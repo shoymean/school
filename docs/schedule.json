@@ -1,8 +1,373 @@
 {
   "class": "9Г",
-  "updatedAt": null,
+  "updatedAt": "2026-11-30T23:20:42.334603+03:00",
   "source": "https://12школа74.рф/5-11-classes/the-timetable/",
-  "days": [],
-  "status": "unavailable",
-  "message": "Расписание временно недоступно или формат документа не распознан."
+  "days": [
+    {
+      "date": "2026-12-01",
+      "weekday": "Вторник",
+      "isSchoolDay": true,
+      "lessons": [
+        {
+          "number": 0,
+          "start": null,
+          "end": null,
+          "subject": "К л.ч.",
+          "room": "305"
+        },
+        {
+          "number": 2,
+          "start": null,
+          "end": null,
+          "subject": "И ст",
+          "room": "403"
+        },
+        {
+          "number": 3,
+          "start": null,
+          "end": null,
+          "subject": "Геом",
+          "room": "308"
+        },
+        {
+          "number": 4,
+          "start": null,
+          "end": null,
+          "subject": "Геом",
+          "room": "308"
+        },
+        {
+          "number": 5,
+          "start": null,
+          "end": null,
+          "subject": "Х и м",
+          "room": "214"
+        },
+        {
+          "number": 6,
+          "start": null,
+          "end": null,
+          "subject": "Р ус",
+          "room": "408"
+        },
+        {
+          "number": 7,
+          "start": null,
+          "end": null,
+          "subject": "Л и т",
+          "room": "408"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "weekday": "Среда",
+      "isSchoolDay": true,
+      "lessons": [
+        {
+          "number": 2,
+          "start": null,
+          "end": null,
+          "subject": "Геог",
+          "room": "407"
+        },
+        {
+          "number": 3,
+          "start": null,
+          "end": null,
+          "subject": "Б иол",
+          "room": "211"
+        },
+        {
+          "number": 4,
+          "start": null,
+          "end": null,
+          "subject": "И н .яз",
+          "room": "309"
+        },
+        {
+          "number": 5,
+          "start": null,
+          "end": null,
+          "subject": "О бщ",
+          "room": "403"
+        },
+        {
+          "number": 6,
+          "start": null,
+          "end": null,
+          "subject": "Ист.",
+          "room": "403"
+        },
+        {
+          "number": 7,
+          "start": null,
+          "end": null,
+          "subject": "С тат",
+          "room": "308"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "weekday": "Четверг",
+      "isSchoolDay": true,
+      "lessons": [
+        {
+          "number": 0,
+          "start": null,
+          "end": null,
+          "subject": "Р М Г",
+          "room": "305"
+        },
+        {
+          "number": 1,
+          "start": null,
+          "end": null,
+          "subject": "И н ф",
+          "room": "302"
+        },
+        {
+          "number": 2,
+          "start": null,
+          "end": null,
+          "subject": "И н .яз",
+          "room": "309"
+        },
+        {
+          "number": 3,
+          "start": null,
+          "end": null,
+          "subject": "Труд",
+          "room": null
+        },
+        {
+          "number": 4,
+          "start": null,
+          "end": null,
+          "subject": "О БЗР",
+          "room": "406"
+        },
+        {
+          "number": 5,
+          "start": null,
+          "end": null,
+          "subject": "А лг",
+          "room": "308"
+        },
+        {
+          "number": 6,
+          "start": null,
+          "end": null,
+          "subject": "А лг",
+          "room": "308"
+        },
+        {
+          "number": 7,
+          "start": null,
+          "end": null,
+          "subject": "Ф -ра",
+          "room": null
+        }
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "weekday": "Пятница",
+      "isSchoolDay": true,
+      "lessons": [
+        {
+          "number": 3,
+          "start": null,
+          "end": null,
+          "subject": "Ф из",
+          "room": "307"
+        },
+        {
+          "number": 4,
+          "start": null,
+          "end": null,
+          "subject": "Х и м",
+          "room": "214"
+        },
+        {
+          "number": 5,
+          "start": null,
+          "end": null,
+          "subject": "Б иол",
+          "room": "211"
+        },
+        {
+          "number": 6,
+          "start": null,
+          "end": null,
+          "subject": "Р ус",
+          "room": "408"
+        },
+        {
+          "number": 7,
+          "start": null,
+          "end": null,
+          "subject": "Л и т",
+          "room": "408"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "weekday": "Понедельник",
+      "isSchoolDay": true,
+      "lessons": [
+        {
+          "number": 0,
+          "start": null,
+          "end": null,
+          "subject": "РО В",
+          "room": "305"
+        },
+        {
+          "number": 1,
+          "start": null,
+          "end": null,
+          "subject": "Ф -ра",
+          "room": null
+        },
+        {
+          "number": 2,
+          "start": null,
+          "end": null,
+          "subject": "Р ус",
+          "room": "408"
+        },
+        {
+          "number": 3,
+          "start": null,
+          "end": null,
+          "subject": "А лг",
+          "room": "308"
+        },
+        {
+          "number": 4,
+          "start": null,
+          "end": null,
+          "subject": "А лг",
+          "room": "308"
+        },
+        {
+          "number": 5,
+          "start": null,
+          "end": null,
+          "subject": "Ф из",
+          "room": "307"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "weekday": "Вторник",
+      "isSchoolDay": true,
+      "lessons": [
+        {
+          "number": 0,
+          "start": null,
+          "end": null,
+          "subject": "К л.ч.",
+          "room": "305"
+        },
+        {
+          "number": 2,
+          "start": null,
+          "end": null,
+          "subject": "И ст",
+          "room": "403"
+        },
+        {
+          "number": 3,
+          "start": null,
+          "end": null,
+          "subject": "Геом",
+          "room": "308"
+        },
+        {
+          "number": 4,
+          "start": null,
+          "end": null,
+          "subject": "Геом",
+          "room": "308"
+        },
+        {
+          "number": 5,
+          "start": null,
+          "end": null,
+          "subject": "Х и м",
+          "room": "214"
+        },
+        {
+          "number": 6,
+          "start": null,
+          "end": null,
+          "subject": "Р ус",
+          "room": "408"
+        },
+        {
+          "number": 7,
+          "start": null,
+          "end": null,
+          "subject": "Л и т",
+          "room": "408"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "weekday": "Среда",
+      "isSchoolDay": true,
+      "lessons": [
+        {
+          "number": 2,
+          "start": null,
+          "end": null,
+          "subject": "Геог",
+          "room": "407"
+        },
+        {
+          "number": 3,
+          "start": null,
+          "end": null,
+          "subject": "Б иол",
+          "room": "211"
+        },
+        {
+          "number": 4,
+          "start": null,
+          "end": null,
+          "subject": "И н .яз",
+          "room": "309"
+        },
+        {
+          "number": 5,
+          "start": null,
+          "end": null,
+          "subject": "О бщ",
+          "room": "403"
+        },
+        {
+          "number": 6,
+          "start": null,
+          "end": null,
+          "subject": "Ист.",
+          "room": "403"
+        },
+        {
+          "number": 7,
+          "start": null,
+          "end": null,
+          "subject": "С тат",
+          "room": "308"
+        }
+      ]
+    }
+  ],
+  "status": "ok",
+  "message": null
 }
