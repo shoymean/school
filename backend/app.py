@@ -109,15 +109,14 @@ def parse_schedule(pdf_bytes):
         if lessons:
             result.append({"weekday": day, "lessons": lessons})
     if not result:
-        print("DEBUG: all word coordinates in class columns (first two pages):", file=sys.stderr)
+        print("DEBUG: full coordinates around 9Г section:", file=sys.stderr)
         for page_no, page in enumerate(doc):
-            if page_no > 1:
-                break
             words = sorted(page.get_text("words"), key=lambda item: (item[1], item[0]))
-            print(f"PAGE {page_no + 1}:", file=sys.stderr)
-            for x0, y0, x1, y1, word, block, line_no, word_no in words:
-                if 215 <= x0 <= 310:
-                    print(f"  y={y0:.1f}-{y1:.1f} x={x0:.1f}-{x1:.1f} {word}", file=sys.stderr)
+            headers = [(x0, y0, word) for x0,y0,x1,y1,word,*rest in words if re.fullmatch(r"9Г", word)]
+            print(f"PAGE {page_no+1} headers={headers}", file=sys.stderr)
+            for x0,y0,x1,y1,word,block,line_no,word_no in words:
+                if any(hy <= y0 <= hy + 170 for hx,hy,_ in headers):
+                    print(f"  y={y0:.1f} x={x0:.1f}-{x1:.1f} {word}", file=sys.stderr)
         raise RuntimeError("Заголовок 9Г найден, но строки таблицы не распознаны.")
 
 
