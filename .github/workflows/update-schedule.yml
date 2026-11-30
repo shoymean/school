@@ -1,4 +1,4 @@
-name: Update 9G schedule
+name: Update timetable
 
 on:
   workflow_dispatch:
@@ -9,13 +9,13 @@ on:
       - "backend/requirements.txt"
       - ".github/workflows/update-schedule.yml"
   schedule:
-    - cron: "0 17 * * *"
+    - cron: "0 15 * * *"
 
 permissions:
   contents: write
 
 concurrency:
-  group: update-9g-schedule
+  group: update-timetable
   cancel-in-progress: false
 
 jobs:
@@ -33,14 +33,14 @@ jobs:
       - name: Run tests
         run: python -m unittest discover -s backend -p "test_*.py"
 
-      - name: Update schedule
+      - name: Download and parse official PDF
         run: python backend/app.py
 
-      - name: Commit JSON
+      - name: Publish JSON
         run: |
           git config user.name "schedule-bot"
           git config user.email "schedule-bot@users.noreply.github.com"
           git add docs/schedule.json
-          git diff --cached --quiet || git commit -m "Update 9G schedule"
+          git diff --cached --quiet || git commit -m "Update timetable data"
           git pull --rebase origin main
           git push
