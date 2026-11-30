@@ -35,20 +35,15 @@ def drive_urls_from_page(url):
 def find_pdf_url():
     # The current school page links to a separate academic-year page containing the Drive iframe.
     root_urls, root_soup = drive_urls_from_page(OFFICIAL_PAGE)
-    pages = []
-    for link in root_soup.find_all("a", href=True):
-        label = " ".join(link.get_text(" ", strip=True).lower().split())
-        href = urljoin(OFFICIAL_PAGE, link["href"])
-        if "расписан" in label or "schedule" in href.lower():
-            pages.append(href)
+    # Only inspect the academic-year page for grades 5-11. Other links containing
+    # the word "расписание" may lead to extracurricular schedules.
+    target_page = urljoin(
+        OFFICIAL_PAGE,
+        "https://xn--1274-63d3dhx2g.xn--p1ai/5-11-classes/the-schedule-for-the-2018-2019-academic-year/"
+    )
     candidates = []
-    for page_url in list(dict.fromkeys(pages)):
-        try:
-            urls, _ = drive_urls_from_page(page_url)
-            candidates.extend(urls)
-        except requests.RequestException as exc:
-            print(f"Could not inspect schedule page {page_url}: {exc}", file=sys.stderr)
-    candidates.extend(root_urls)
+    urls, _ = drive_urls_from_page(target_page)
+    candidates.extend(urls)
     if not candidates:
         raise RuntimeError("На официальном сайте не найдена ссылка на PDF расписания.")
     # Prefer a file preview URL, which gdown can resolve without a hard-coded file ID.
