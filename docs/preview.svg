@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="980" viewBox="0 0 1280 980" role="img" aria-labelledby="title desc">
 <title id="title">Тёмное расписание уроков 9Г</title><desc id="desc">Чёрный интерфейс приложения: крупный заголовок, выбор дня и уроки по центру.</desc>
 <defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#191919"/><stop offset="1" stop-color="#050505"/></linearGradient><linearGradient id="card" x2="1" y2="1"><stop stop-color="#171717"/><stop offset="1" stop-color="#0c0c0c"/></linearGradient></defs>
-<rect width="1280" height="980" fill="url(#bg)"/><g font-family="Arial,sans-serif" fill="#f5f5f5" text-anchor="middle">
+<rect width="1280" height="980" fill="url(#bg)"/><g font-family="Inter, SF Pro Display, Segoe UI, sans-serif" fill="#f5f5f5" text-anchor="middle">
 <text x="640" y="105" font-size="17" font-weight="700" letter-spacing="5" fill="#999">ШКОЛА №12 · 9Г</text><text x="640" y="205" font-size="86" font-weight="800" letter-spacing="-4">Учебный день</text><text x="640" y="248" font-size="21" fill="#888">Всё расписание — в одном месте</text>
 <rect x="425" y="290" width="245" height="58" rx="29" fill="#f2f2f2"/><text x="547" y="327" font-size="17" font-weight="700" fill="#080808">Проверить обновления</text><rect x="690" y="290" width="165" height="58" rx="29" fill="#171717" stroke="#333"/><text x="772" y="327" font-size="17" font-weight="700">Поделиться</text>
 <rect x="260" y="395" width="760" height="510" rx="30" fill="url(#card)" stroke="#292929"/>
