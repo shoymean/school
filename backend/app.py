@@ -81,8 +81,8 @@ def parse_schedule(pdf_bytes):
     start = markers[0]
     end = len(lines)
     for i in range(start + 1, len(lines)):
-        if re.search(r"(?<![А-Яа-яA-Za-z0-9])(?:9\\s*[А-Я]|10\\s*[А-Я]|11\\s*[А-Я])(?![А-Яа-яA-Za-z0-9])", lines[i], re.I):
-            if not re.search(r"(?<![А-Яа-яA-Za-z0-9])9\\s*Г(?![А-Яа-яA-Za-z0-9])", lines[i], re.I):
+        if re.search(r"(?<![А-Яа-яA-Za-z0-9])(?:9\s*[А-Я]|10\s*[А-Я]|11\s*[А-Я])(?![А-Яа-яA-Za-z0-9])", lines[i], re.I):
+            if not re.search(r"(?<![А-Яа-яA-Za-z0-9])9\s*Г(?![А-Яа-яA-Za-z0-9])", lines[i], re.I):
                 end = i
                 break
     section = lines[start:end]
