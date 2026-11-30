@@ -2,17 +2,11 @@ name: Update timetable
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - "backend/app.py"
-      - "backend/test_app.py"
-      - "backend/requirements.txt"
-      - ".github/workflows/update-schedule.yml"
   schedule:
     - cron: "0 15 * * *"
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: update-timetable
@@ -21,6 +15,9 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -28,7 +25,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install -r backend/requirements.txt
+      - name: Install dependencies
+        run: pip install -r backend/requirements.txt
 
       - name: Run tests
         run: python -m unittest discover -s backend -p "test_*.py"
