@@ -74,50 +74,87 @@ def download_pdf(url):
 
 def parse_schedule(pdf_bytes):
     doc = fitz.open(stream=pdf_bytes, filetype="pdf")
-    text = "\n".join(page.get_text("text", sort=True) for page in doc)
-    lines = [re.sub(r"\s+", " ", x).strip() for x in text.splitlines() if x.strip()]
-    markers = [i for i, line in enumerate(lines) if re.search(r"(?<![А-Яа-яA-Za-z0-9])9\s*Г(?![А-Яа-яA-Za-z0-9])", line, re.I)]
-    if not markers:
-        print("DEBUG: PDF extracted text (first 20000 chars):\\n" + text[:20000], file=sys.stderr)
-        print("DEBUG: PDF page count:", len(doc), file=sys.stderr)
-        raise RuntimeError("В PDF не найден отдельный заголовок 9Г.")
-    start = markers[0]
-    end = len(lines)
-    for i in range(start + 1, len(lines)):
-        if re.search(r"(?<![А-Яа-яA-Za-z0-9])(?:9\s*[А-Я]|10\s*[А-Я]|11\s*[А-Я])(?![А-Яа-яA-Za-z0-9])", lines[i], re.I):
-            if not re.search(r"(?<![А-Яа-яA-Za-z0-9])9\s*Г(?![А-Яа-яA-Za-z0-9])", lines[i], re.I):
-                end = i
-                break
-    section = lines[start:end]
-    week = {"понедельник":"Понедельник","вторник":"Вторник","среда":"Среда","четверг":"Четверг","пятница":"Пятница","суббота":"Суббота","воскресенье":"Воскресенье"}
-    days, current = {}, None
-    row = re.compile(r"^(?:(Понедельник|Вторник|Среда|Четверг|Пятница|Суббота|Воскресенье)\s+)?(\d{1,2})\s+(\d{1,2}:\d{2})\s*[-–—]\s*(\d{1,2}:\d{2})\s+(.+?)(?:\s+(\d{1,4}[А-ЯA-Z]?(?:/\d{1,4}[А-ЯA-Z]?)?))?$", re.I)
-    for line in section:
-        for k, v in week.items():
-            if re.search(rf"\b{k}\b", line.lower()):
-                current = v
-        match = row.match(line)
-        if not match:
-            continue
-        day_in, num, t1, t2, subject, room = match.groups()
-        day = week.get(day_in.lower()) if day_in else current
-        if day:
-            days.setdefault(day, []).append({"number": int(num), "start": t1, "end": t2, "subject": subject.strip(), "room": room})
+    weekday_names = ["Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота", "Воскресенье"]
     result = []
-    for day, lessons in days.items():
-        lessons.sort(key=lambda item: item["number"])
-        if lessons:
-            result.append({"weekday": day, "lessons": lessons})
-    if not result:
-        print("DEBUG: full coordinates around 9Г section:", file=sys.stderr)
-        for page_no, page in enumerate(doc):
-            words = sorted(page.get_text("words"), key=lambda item: (item[1], item[0]))
-            headers = [(x0, y0, word) for x0,y0,x1,y1,word,*rest in words if re.fullmatch(r"9Г", word)]
-            print(f"PAGE {page_no+1} headers={headers}", file=sys.stderr)
-            for x0,y0,x1,y1,word,block,line_no,word_no in words:
-                if any(hy <= y0 <= hy + 170 for hx,hy,_ in headers):
-                    print(f"  y={y0:.1f} x={x0:.1f}-{x1:.1f} {word}", file=sys.stderr)
-        raise RuntimeError("Заголовок 9Г найден, но строки таблицы не распознаны.")
+
+    for page_no, page in enumerate(doc):
+        words = sorted(page.get_text("words"), key=lambda item: (item[1], item[0]))
+        header = next(
+            (w for w in words if re.fullmatch(r"9Г", w[4], re.I)),
+            None
+        )
+        if not header:
+            continue
+
+        header_y = header[1]
+        page_text = page.get_text("text", sort=True)
+        day = next((name for name in weekday_names if re.search(name, page_text, re.I)), None)
+        if not day:
+            day = weekday_names[page_no] if page_no < len(weekday_names) else None
+        if not day:
+            continue
+
+        # The PDF is a timetable grid: each class occupies a fixed x-coordinate column.
+        # The 9Г column starts near x=253 pt; lesson numbers are in the far-left column.
+        lesson_words = [
+            w for w in words
+            if header_y + 8 < w[1] < page.rect.height - 8
+            and 250 <= w[0] < 305
+        ]
+        number_words = [
+            w for w in words
+            if header_y + 8 < w[1] < page.rect.height - 8
+            and 38 <= w[0] < 52
+            and re.fullmatch(r"\d{1,2}", w[4])
+        ]
+
+        # Merge text fragments sharing the same baseline (e.g. "Ф" + "из" -> "Физ").
+        rows = []
+        for word in lesson_words:
+            y = word[1]
+            if not rows or abs(rows[-1]["y"] - y) > 2.0:
+                rows.append({"y": y, "words": []})
+            rows[-1]["words"].append(word)
+
+        lessons = []
+        previous_number = -1
+        for row in rows:
+            row_words = sorted(row["words"], key=lambda w: w[0])
+            subject_parts, room = [], None
+            for w in row_words:
+                token = w[4].strip()
+                if re.fullmatch(r"\d{3,4}[А-ЯA-Z]?", token):
+                    room = token
+                else:
+                    subject_parts.append(token)
+            subject = " ".join(subject_parts).strip()
+            subject = re.sub(r"\s+", " ", subject)
+            if not subject or re.fullmatch(r"9Г", subject, re.I):
+                continue
+
+            nearest = min(number_words, key=lambda w: abs(w[1] - row["y"]), default=None)
+            if nearest and abs(nearest[1] - row["y"]) <= 3.0:
+                number = int(nearest[4])
+            else:
+                number = previous_number + 1
+            previous_number = max(previous_number, number)
+
+            lessons.append({
+                "number": number,
+                "start": None,
+                "end": None,
+                "subject": subject,
+                "room": room
+            })
+
+        # Do not publish a partial/incorrect parse as a successful schedule.
+        if len(lessons) < 2:
+            raise RuntimeError(f"На странице {page_no + 1} не удалось извлечь уроки 9Г.")
+        result.append({"weekday": day, "lessons": lessons})
+
+    if len(result) < 5:
+        raise RuntimeError(f"Из PDF извлечено только {len(result)} учебных дней вместо пяти.")
+    return result
 
 
 def main():
