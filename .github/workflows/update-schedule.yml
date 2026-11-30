@@ -21,6 +21,8 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: main
 
       - uses: actions/setup-python@v6
         with:
@@ -34,14 +36,13 @@ jobs:
       - name: Run tests
         run: python -m unittest discover -s backend -p "test_*.py"
 
-      - name: Download and parse official PDF
+      - name: Download, parse and prepare status
         run: python backend/app.py
 
       - name: Publish JSON
         run: |
           git config user.name "schedule-bot"
           git config user.email "schedule-bot@users.noreply.github.com"
-          git status --short
           git add docs/schedule.json
           if git diff --cached --quiet; then
             echo "No changes"
@@ -50,7 +51,7 @@ jobs:
           git commit -m "Update timetable data"
           for attempt in 1 2 3; do
             git push && exit 0
-            git pull --rebase --autostash origin main || true
+            git pull --rebase --autostash origin main
             sleep 5
           done
           exit 1

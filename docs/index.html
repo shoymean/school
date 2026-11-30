@@ -35,25 +35,65 @@ const SUBJECTS={"рус":"Русский язык","лит":"Литератур�
 const fullName=s=>String(s??"").split(/\s*\/\s*/).map(x=>SUBJECTS[x.toLowerCase().replace(/[\s.]/g,"")]||x).join(" / ");
 const rules=new Intl.PluralRules("ru"),plural=(n,[one,few,many])=>({one,few,many}[rules.select(n)]||many);
 const todayMsk=()=>new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Moscow"});
-function fmtDate(s){return new Intl.DateTimeFormat("ru-RU",{day:"numeric",month:"long"}).format(new Date(s+"T12:00:00"))}
+function validPayload(data){
+ return !!data&&typeof data==="object"&&["ok","stale","unavailable"].includes(data.status)&&
+  Array.isArray(data.days)&&data.days.every(day=>day&&Array.isArray(day.lessons)&&
+   day.lessons.every(lesson=>lesson&&Number.isFinite(Number(lesson.number))&&typeof lesson.subject==="string"));
+}
+function fmtDate(s){if(!s)return "Дата не указана";const d=new Date(s+"T12:00:00");return Number.isNaN(d.getTime())?"Дата не указана":new Intl.DateTimeFormat("ru-RU",{day:"numeric",month:"long"}).format(d)}
 function render(){
  const nav=$("days"),box=$("schedule");nav.innerHTML="";
- if(!payload||payload.status!=="ok"||!payload.days?.length){box.innerHTML='<div class="empty">'+esc(payload?.message||"Расписание пока недоступно.")+'</div>';return}
- payload.days.forEach((d,i)=>{const b=document.createElement("button");b.className=i===selected?"active":"";b.textContent=(DAYS_SHORT[d.weekday]||d.weekday.slice(0,2).toUpperCase())+" · "+fmtDate(d.date);b.setAttribute("aria-pressed",String(i===selected));b.onclick=()=>{selected=i;render()};nav.append(b)});
+ if(!payload||!["ok","stale"].includes(payload.status)||!payload.days?.length){
+  box.innerHTML='<div class="empty">'+esc(payload?.message||"Расписание пока недоступно.")+'</div>';return;
+ }
+ payload.days.forEach((d,i)=>{
+  const b=document.createElement("button");b.className=i===selected?"active":"";
+  const short=DAYS_SHORT[d.weekday]||(d.weekday?d.weekday.slice(0,2).toUpperCase():"ДЕНЬ");
+  b.textContent=short+" · "+fmtDate(d.date);b.setAttribute("aria-pressed",String(i===selected));
+  b.onclick=()=>{selected=i;render()};nav.append(b);
+ });
  const day=payload.days[selected]||payload.days[0],lessons=day.lessons||[];
- let html='<div class="daytop"><div class="date">'+esc(day.weekday)+' · '+fmtDate(day.date)+'</div><div class="daytitle">'+(day.isSchoolDay===false?"Выходной":"Учебный день")+'</div><div class="count">'+(lessons.length?lessons.length+" "+plural(lessons.length,["урок","урока","уроков"]):"Занятий нет")+'</div></div>';
- if(day.date<todayMsk())html+='<div class="note">Это расписание на прошедшую дату. Новое ещё не опубликовано.</div>';
- if(lessons.length){html+='<div class="lesson-list">'+lessons.map((l,i)=>'<div class="lesson '+(i===0?"first":"")+'"><span class="number">УРОК '+esc(l.number)+'</span><span class="subject">'+esc(fullName(l.subject))+'</span><span class="meta"><span class="time">'+(l.start&&l.end?esc(l.start)+"–"+esc(l.end):"Время уточняется")+'</span><span class="room">· '+esc(l.room||"Кабинет не указан")+'</span></span></div>').join("")+'</div>'}else html+='<div class="empty">Уроки на этот день не опубликованы.</div>';
+ const isWeekend=day.isSchoolDay===false||["Суббота","Воскресенье"].includes(day.weekday);
+ let html='<div class="daytop"><div class="date">'+esc(day.weekday||"День не указан")+' · '+esc(fmtDate(day.date))+'</div><div class="daytitle">'+(isWeekend?"Расписание на выходной":"Учебный день")+'</div><div class="count">'+(lessons.length?lessons.length+" "+plural(lessons.length,["урок","урока","уроков"]):"Занятий нет")+'</div></div>';
+ const notices=[];
+ if(payload.status==="stale")notices.push(payload.message||"Показано последнее успешное расписание.");
+ if(Array.isArray(payload.warnings))notices.push(...payload.warnings);
+ if(Array.isArray(day.warnings))notices.push(...day.warnings);
+ if(day.date&&day.date<todayMsk())notices.push("В PDF указана прошедшая дата расписания.");
+ [...new Set(notices)].forEach(note=>html+='<div class="note">'+esc(note)+'</div>');
+ if(lessons.length){
+  html+='<div class="lesson-list">'+lessons.map((l,i)=>{
+   const time=isWeekend?"":(l.start&&l.end?esc(l.start)+"–"+esc(l.end):"Время уточняется");
+   return '<div class="lesson '+(i===0?"first":"")+'"><span class="number">УРОК '+esc(l.number)+'</span><span class="subject">'+esc(fullName(l.subject))+'</span><span class="meta">'+(time?'<span class="time">'+time+'</span>':'')+'<span class="room">· '+esc(l.room||"Кабинет не указан")+'</span></span></div>';
+  }).join("")+'</div>';
+ }else html+='<div class="empty">Уроки на этот день не опубликованы.</div>';
  box.innerHTML=html;
 }
 async function load(){
  $("status").textContent="Обновляем расписание…";
- try{const r=await fetch(API+"?v="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);payload=await r.json();selected=Math.min(selected,Math.max(0,(payload.days||[]).length-1));render();
- const updated=payload.updatedAt?new Date(payload.updatedAt):null,stamp=updated&&!Number.isNaN(updated.getTime())?updated.toLocaleString("ru-RU",{timeZone:"Europe/Moscow"}):null;
- $("status").textContent=stamp?"Последнее обновление: "+stamp:"Ждём новое расписание";
- }catch(e){$("status").textContent="Нет соединения. Показываем сохранённые данные.";if(!payload)$("schedule").innerHTML='<div class="empty">Расписание временно недоступно.</div>'}
+ try{
+  const r=await fetch(API+"?v="+Date.now(),{cache:"no-store"});
+  if(!r.ok)throw Error("HTTP "+r.status);
+  const next=await r.json();
+  if(!validPayload(next))throw Error("Некорректная структура расписания");
+  payload=next;selected=Math.min(selected,Math.max(0,payload.days.length-1));render();
+  const source=r.headers.get("X-Schedule-Source");
+  if(source==="offline-cache")$("status").textContent="Нет подключения. Показаны сохранённые данные.";
+  else if(payload.status==="stale")$("status").textContent=payload.message||"Показаны устаревшие данные.";
+  else if(payload.status==="unavailable")$("status").textContent=payload.message||"Расписание недоступно.";
+  else{
+   const updated=payload.updatedAt?new Date(payload.updatedAt):null;
+   const stamp=updated&&!Number.isNaN(updated.getTime())?updated.toLocaleString("ru-RU",{timeZone:"Europe/Moscow"}):null;
+   $("status").textContent=stamp?"Последнее обновление: "+stamp:"Расписание загружено.";
+  }
+ }catch(e){
+  $("status").textContent="Не удалось получить корректное расписание.";
+  if(!payload)$("schedule").innerHTML='<div class="empty">Расписание временно недоступно.</div>';
+ }
 }
 $("share").addEventListener("click",async()=>{const data={title:document.title,text:"Расписание 9Г",url:location.href};try{if(navigator.share)await navigator.share(data);else if(navigator.clipboard){await navigator.clipboard.writeText(location.href);$("status").textContent="Ссылка скопирована."}}catch(e){if(e.name!=="AbortError")$("status").textContent="Скопируйте ссылку из адресной строки."}});
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});setInterval(()=>{if(!document.hidden)load()},15*60*1000);load();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
+window.addEventListener("online",()=>load());
+setInterval(()=>{if(!document.hidden)load()},5*60*1000);load();
 if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
 </script></body></html>

@@ -1,7 +1,12 @@
+import json
+import tempfile
 import unittest
-from datetime import date
+from datetime import date, datetime, timedelta
+from pathlib import Path
+from unittest import mock
 
-from app import lesson_time
+import app
+from app import MOSCOW, lesson_time, successful_copy_is_fresh
 
 
 class BellScheduleTests(unittest.TestCase):
@@ -25,9 +30,71 @@ class BellScheduleTests(unittest.TestCase):
         self.assertEqual(lesson_time(date(2026, 12, 1), 8), ("14:40", "15:20"))
         self.assertEqual(lesson_time(date(2026, 12, 2), 8), ("13:55", "14:35"))
 
+    def test_unknown_lesson_has_no_bell_time(self):
+        self.assertEqual(lesson_time(date(2026, 12, 1), 9), (None, None))
+
     def test_weekends_have_no_bell_times(self):
         self.assertEqual(lesson_time(date(2026, 12, 5), 1), (None, None))
         self.assertEqual(lesson_time(date(2026, 12, 6), 1), (None, None))
+
+    def test_weekday_name_can_be_used_without_date(self):
+        self.assertEqual(lesson_time("Вторник", 2), ("09:35", "10:15"))
+
+    def test_successful_copy_expiry_is_seven_days(self):
+        now = datetime(2026, 12, 1, 12, tzinfo=MOSCOW)
+        fresh = {"status": "ok", "updatedAt": (now - timedelta(days=6)).isoformat(), "days": [{}]}
+        expired = {"status": "ok", "updatedAt": (now - timedelta(days=8)).isoformat(), "days": [{}]}
+        self.assertTrue(successful_copy_is_fresh(fresh, now))
+        self.assertFalse(successful_copy_is_fresh(expired, now))
+
+
+class FallbackStateTests(unittest.TestCase):
+    def test_failed_refresh_publishes_fresh_previous_copy_as_stale(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "schedule.json"
+            old = {
+                "class": "9Г", "updatedAt": datetime.now(MOSCOW).isoformat(),
+                "days": [{"date": "2026-12-01", "lessons": [{"number": 1, "subject": "Физ"}]}],
+                "status": "ok", "warnings": []
+            }
+            output.write_text(json.dumps(old), encoding="utf-8")
+            with mock.patch.object(app, "OUT", output), mock.patch.object(
+                app, "fetch_pdf", side_effect=RuntimeError("network down")
+            ):
+                app.main()
+            result = json.loads(output.read_text(encoding="utf-8"))
+            self.assertEqual(result["status"], "stale")
+            self.assertEqual(result["days"], old["days"])
+            self.assertIsNotNone(result["lastAttemptAt"])
+
+    def test_expired_previous_copy_becomes_unavailable(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "schedule.json"
+            old = {
+                "class": "9Г",
+                "updatedAt": (datetime.now(MOSCOW) - timedelta(days=8)).isoformat(),
+                "days": [{"date": "2026-11-23", "lessons": [{"number": 1, "subject": "Физ"}]}],
+                "status": "ok"
+            }
+            output.write_text(json.dumps(old), encoding="utf-8")
+            with mock.patch.object(app, "OUT", output), mock.patch.object(
+                app, "fetch_pdf", side_effect=RuntimeError("network down")
+            ):
+                app.main()
+            result = json.loads(output.read_text(encoding="utf-8"))
+            self.assertEqual(result["status"], "unavailable")
+            self.assertEqual(result["days"], [])
+
+    def test_write_failure_is_not_retried_as_fallback_write(self):
+        with mock.patch.object(app, "fetch_pdf", return_value=b"%PDF"), mock.patch.object(
+            app, "parse_schedule", return_value=[{
+                "date": "2026-12-01", "weekday": "Вторник", "isSchoolDay": True,
+                "warnings": [], "lessons": [{"number": 1, "subject": "Физ"}]
+            }]
+        ), mock.patch.object(app, "write_json", side_effect=OSError("disk full")) as writer:
+            with self.assertRaises(OSError):
+                app.main()
+            self.assertEqual(writer.call_count, 1)
 
 
 if __name__ == "__main__":
