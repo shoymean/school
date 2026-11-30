@@ -175,11 +175,6 @@ def main():
         print(f"Source PDF: {pdf_url}")
         pdf = download_pdf(pdf_url)
         schedule = parse_schedule(pdf)
-        try:
-            add_lesson_times(schedule, fetch_bell_times())
-            print('Official bell times loaded from school website.')
-        except Exception as bell_error:
-            print(f'Bell times unavailable; publishing lesson subjects without times: {bell_error}', file=sys.stderr)
         now = datetime.now(MOSCOW)
         days = [{
             "date": item["date"],
