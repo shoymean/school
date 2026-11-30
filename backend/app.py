@@ -66,32 +66,39 @@ def download_pdf(url):
 
 def parse_schedule(pdf_bytes):
     doc = fitz.open(stream=pdf_bytes, filetype="pdf")
-    print("DEBUG PDF metadata:", doc.metadata)
-    weekday_names = ["Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота", "Воскресенье"]
+    month_numbers = {
+        "января": 1, "февраля": 2, "марта": 3, "апреля": 4,
+        "мая": 5, "июня": 6, "июля": 7, "августа": 8,
+        "сентября": 9, "октября": 10, "ноября": 11, "декабря": 12
+    }
     result = []
 
     for page_no, page in enumerate(doc):
         words = sorted(page.get_text("words"), key=lambda item: (item[1], item[0]))
-        header = next(
-            (w for w in words if re.fullmatch(r"9Г", w[4], re.I)),
-            None
-        )
+        header = next((w for w in words if re.fullmatch(r"9Г", w[4], re.I)), None)
         if not header:
             continue
 
-        header_y = header[1]
         page_text = page.get_text("text", sort=True)
-        day = next((name for name in weekday_names if re.search(name, page_text, re.I)), None)
-        if not day:
-            day = weekday_names[page_no] if page_no < len(weekday_names) else None
-        if not day:
-            continue
+        date_match = re.search(
+            r"на\\s+(\\d{1,2})\\s+(января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)\\s+(\\d{4})",
+            page_text,
+            re.I
+        )
+        if not date_match:
+            raise RuntimeError("В ежедневном PDF не найдена дата расписания.")
+        day_number, month_name, year = date_match.groups()
+        schedule_date = datetime(int(year), month_numbers[month_name.lower()], int(day_number)).date()
 
-        if page_no == 0:
-            print("DEBUG right-side PDF words:", [(round(w[0],1), round(w[1],1), w[4]) for w in words if w[0] >= 250][:500])
-        
-        # The PDF is a timetable grid: each class occupies a fixed x-coordinate column.
-        # The 9Г column starts near x=253 pt; lesson numbers are in the far-left column.
+        weekday_names = ["Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота", "Воскресенье"]
+        weekday = next((name for name in weekday_names if re.search(name, page_text, re.I)), None)
+        if not weekday:
+            raise RuntimeError("В ежедневном PDF не найден день недели.")
+        if schedule_date.weekday() != weekday_names.index(weekday):
+            raise RuntimeError("Дата и день недели в ежедневном PDF не совпадают.")
+
+        header_y = header[1]
+        # 9Г occupies its own fixed column in the daily PDF.
         lesson_words = [
             w for w in words
             if header_y + 8 < w[1] < page.rect.height - 8
@@ -101,10 +108,9 @@ def parse_schedule(pdf_bytes):
             w for w in words
             if header_y + 8 < w[1] < page.rect.height - 8
             and 38 <= w[0] < 52
-            and re.fullmatch(r"\d{1,2}", w[4])
+            and re.fullmatch(r"\\d{1,2}", w[4])
         ]
 
-        # Merge text fragments sharing the same baseline (e.g. "Ф" + "из" -> "Физ").
         rows = []
         for word in lesson_words:
             y = word[1]
@@ -113,34 +119,32 @@ def parse_schedule(pdf_bytes):
             rows[-1]["words"].append(word)
 
         lessons = []
-        previous_number = -1
         for row in rows:
             row_words = sorted(row["words"], key=lambda w: w[0])
             subject_words, room = [], None
-            for w in row_words:
-                token = w[4].strip()
-                if re.fullmatch(r"\d{3,4}[А-ЯA-Z]?", token):
+            for word in row_words:
+                token = word[4].strip()
+                if re.fullmatch(r"\\d{3,4}[А-ЯA-Z]?", token):
                     room = token
                 else:
-                    subject_words.append(w)
+                    subject_words.append(word)
+
             subject = ""
             previous_x1 = None
-            for w in subject_words:
-                token = w[4].strip()
-                if subject and previous_x1 is not None and w[0] - previous_x1 > 4.0:
+            for word in subject_words:
+                token = word[4].strip()
+                if subject and previous_x1 is not None and word[0] - previous_x1 > 4.0:
                     subject += " "
                 subject += token
-                previous_x1 = w[2]
-            subject = re.sub(r"\s+", " ", subject).strip()
-            if not subject or re.fullmatch(r"9Г", subject, re.I):
+                previous_x1 = word[2]
+            subject = re.sub(r"\\s+", " ", subject).strip()
+            if not subject:
                 continue
 
-            nearest = min(number_words, key=lambda w: abs(w[1] - row["y"]), default=None)
-            if nearest and abs(nearest[1] - row["y"]) <= 3.0:
-                number = int(nearest[4])
-            else:
-                number = previous_number + 1
-            previous_number = max(previous_number, number)
+            nearest = min(number_words, key=lambda word: abs(word[1] - row["y"]), default=None)
+            if not nearest or abs(nearest[1] - row["y"]) > 3.0:
+                raise RuntimeError(f"Для урока «{subject}» не найден номер в таблице.")
+            number = int(nearest[4])
 
             lessons.append({
                 "number": number,
@@ -150,13 +154,16 @@ def parse_schedule(pdf_bytes):
                 "room": room
             })
 
-        # Do not publish a partial/incorrect parse as a successful schedule.
-        if len(lessons) < 2:
-            raise RuntimeError(f"На странице {page_no + 1} не удалось извлечь уроки 9Г.")
-        result.append({"weekday": day, "lessons": lessons})
+        if not lessons:
+            raise RuntimeError("В ежедневном PDF не найдены уроки 9Г.")
+        result.append({
+            "date": schedule_date.isoformat(),
+            "weekday": weekday,
+            "lessons": lessons
+        })
 
-    if len(result) < 5:
-        raise RuntimeError(f"Из PDF извлечено только {len(result)} учебных дней вместо пяти.")
+    if len(result) != 1:
+        raise RuntimeError(f"Ожидалась одна страница с расписанием 9Г, найдено: {len(result)}.")
     return result
 
 
@@ -174,18 +181,14 @@ def main():
         except Exception as bell_error:
             print(f'Bell times unavailable; publishing lesson subjects without times: {bell_error}', file=sys.stderr)
         now = datetime.now(MOSCOW)
-        weekdays = ["Понедельник","Вторник","Среда","Четверг","Пятница","Суббота","Воскресенье"]
-        by_day = {item["weekday"]: item["lessons"] for item in schedule}
-        days = []
-        for offset in range(1, 15):
-            date = now.date() + timedelta(days=offset)
-            name = weekdays[date.weekday()]
-            if name in by_day:
-                days.append({"date": date.isoformat(), "weekday": name, "isSchoolDay": bool(by_day[name]), "lessons": by_day[name]})
-            if len(days) >= 7:
-                break
+        days = [{
+            "date": item["date"],
+            "weekday": item["weekday"],
+            "isSchoolDay": True,
+            "lessons": item["lessons"]
+        } for item in schedule]
         if not days:
-            raise RuntimeError("Не удалось построить список ближайших учебных дней.")
+            raise RuntimeError("Ежедневный PDF не содержит расписание 9Г.")
         payload = {"class":"9Г","updatedAt":now.isoformat(),"source":SOURCE_DISPLAY,"days":days,"status":"ok","message":None}
         OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2), "utf-8")
         print(f"OK: published 9Г; days={len(days)}; lessons={sum(len(item['lessons']) for item in days)}")
