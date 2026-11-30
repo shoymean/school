@@ -33,20 +33,11 @@ def drive_urls_from_page(url):
 
 
 def find_pdf_url():
-    # The current school page links to a separate academic-year page containing the Drive iframe.
-    root_urls, root_soup = drive_urls_from_page(OFFICIAL_PAGE)
-    # Only inspect the academic-year page for grades 5-11. Other links containing
-    # the word "расписание" may lead to extracurricular schedules.
-    target_page = urljoin(
-        OFFICIAL_PAGE,
-        "https://xn--1274-63d3dhx2g.xn--p1ai/5-11-classes/the-schedule-for-the-2018-2019-academic-year/"
-    )
-    candidates = []
-    urls, _ = drive_urls_from_page(target_page)
-    candidates.extend(urls)
+    # The user-specified page is the sole source. Its iframe is replaced with
+    # the current daily PDF for grades 5-11.
+    candidates, _ = drive_urls_from_page(OFFICIAL_PAGE)
     if not candidates:
-        raise RuntimeError("На официальном сайте не найдена ссылка на PDF расписания.")
-    # Prefer a file preview URL, which gdown can resolve without a hard-coded file ID.
+        raise RuntimeError("На ежедневной странице расписания не найдена ссылка на PDF.")
     return candidates[0]
 
 
@@ -73,64 +64,6 @@ def download_pdf(url):
 
 
 
-BELL_SCHEDULE_URL = "https://xn--1274-63d3dhx2g.xn--p1ai/5-11-classes/the-schedule-calls/"
-
-
-def fetch_bell_times():
-    """Read lesson times from the school's current official bell-schedule page."""
-    response = SESSION.get(BELL_SCHEDULE_URL, timeout=30)
-    response.raise_for_status()
-    soup = BeautifulSoup(response.text, "html.parser")
-    groups = {}
-    pattern = re.compile(
-        r"(?:([0-9]{1,2})\)\s*)?([0-9]{1,2})[.:]([0-9]{2})\s*[-–]\s*([0-9]{1,2})[.:]([0-9]{2})"
-    )
-
-    # The official table has separate adjacent cells: weekday group, then its bell times.
-    for row in soup.find_all("tr"):
-        cells = row.find_all(["td", "th"])
-        for index in range(len(cells) - 1):
-            label = cells[index].get_text(" ", strip=True).lower()
-            value = cells[index + 1].get_text(" ", strip=True).lower()
-            if "понедельник" in label and "вторник" in label and "четверг" in label:
-                group = "mon_tue_thu"
-            elif "среда" in label and "пятница" in label:
-                group = "wed_fri"
-            else:
-                continue
-
-            times = {}
-            for match in pattern.finditer(value):
-                number, sh, sm, eh, em = match.groups()
-                start_minutes = int(sh) * 60 + int(sm)
-                end_minutes = int(eh) * 60 + int(em)
-                if number is None or end_minutes <= start_minutes:
-                    continue
-                times[int(number)] = (f"{int(sh):02d}:{sm}", f"{int(eh):02d}:{em}")
-            if len(times) >= 6:
-                groups[group] = times
-
-    if not groups.get("mon_tue_thu") or not groups.get("wed_fri"):
-        raise RuntimeError("Не удалось прочитать расписание звонков с официального сайта школы.")
-
-    result = {}
-    for day in ("Понедельник", "Вторник", "Четверг"):
-        result[day] = dict(groups["mon_tue_thu"])
-        result[day][0] = ("08:00", "08:30")
-    for day in ("Среда", "Пятница"):
-        result[day] = dict(groups["wed_fri"])
-    return result
-
-
-def add_lesson_times(schedule, bell_times):
-    for day in schedule:
-        times = bell_times.get(day["weekday"], {})
-        for lesson in day["lessons"]:
-            interval = times.get(lesson["number"])
-            if interval:
-                lesson["start"], lesson["end"] = interval
-
-
 def parse_schedule(pdf_bytes):
     doc = fitz.open(stream=pdf_bytes, filetype="pdf")
     weekday_names = ["Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота", "Воскресенье"]
@@ -153,6 +86,9 @@ def parse_schedule(pdf_bytes):
         if not day:
             continue
 
+        if page_no == 0:
+            print("DEBUG left-side PDF words:", [(round(w[0],1), round(w[1],1), w[4]) for w in words if w[0] < 250][:500])
+        
         # The PDF is a timetable grid: each class occupies a fixed x-coordinate column.
         # The 9Г column starts near x=253 pt; lesson numbers are in the far-left column.
         lesson_words = [
