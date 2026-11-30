@@ -1,4 +1,4 @@
-"""Загрузка официального PDF с расписанием и разбор колонки 9Г."""
+""""Загрузка официального PDF с расписанием и разбор колонки 9Г."""
 import json
 import re
 import sys
@@ -6,10 +6,10 @@ import tempfile
 import time
 from datetime import date, datetime, timedelta
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 from zoneinfo import ZoneInfo
 
-import fitz
+import pymupdf as fitz
 import gdown
 import requests
 from bs4 import BeautifulSoup
@@ -22,6 +22,8 @@ CLASS_NAME = "9Г"
 OUT = Path(__file__).resolve().parent.parent / "docs" / "schedule.json"
 MOSCOW = ZoneInfo("Europe/Moscow")
 MAX_STALE_DAYS = 7
+MAX_PDF_BYTES = 25 * 1024 * 1024
+MAX_PDF_PAGES = 100
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; School12Schedule/1.0)"}
 COL_LEFT_PAD = 3
 COL_WIDTH = 58
@@ -56,6 +58,12 @@ SESSION.mount("https://", HTTPAdapter(max_retries=Retry(
     total=3, backoff_factor=2, status_forcelist=(429, 500, 502, 503, 504))))
 
 
+def is_drive_url(url):
+    """Разрешаем только HTTPS-ссылки с точным доменом Google Drive."""
+    parsed = urlsplit(url)
+    return parsed.scheme == "https" and parsed.hostname == "drive.google.com"
+
+
 def weekday_number(value):
     if isinstance(value, date):
         return value.weekday()
@@ -87,7 +95,7 @@ def drive_urls_from_page(url):
             if not raw:
                 continue
             candidate = urljoin(url, raw)
-            if "drive.google.com" in candidate and DRIVE_ID_RE.search(candidate):
+            if is_drive_url(candidate) and DRIVE_ID_RE.search(candidate):
                 found.append(candidate)
         return found
 
@@ -104,6 +112,8 @@ def find_pdf_url():
 
 
 def download_pdf(url):
+    if not is_drive_url(url):
+        raise RuntimeError("Разрешены только HTTPS-ссылки с домена drive.google.com.")
     match = DRIVE_ID_RE.search(url)
     if not match:
         raise RuntimeError("Не удалось извлечь ID PDF из ссылки Google Drive.")
@@ -125,6 +135,8 @@ def download_pdf(url):
                 continue
             path = Path(output)
             if path.exists():
+                if path.stat().st_size > MAX_PDF_BYTES:
+                    raise RuntimeError(f"PDF превышает лимит {MAX_PDF_BYTES // (1024 * 1024)} МБ.")
                 data = path.read_bytes()
                 if data.startswith(b"%PDF"):
                     return data
@@ -132,7 +144,14 @@ def download_pdf(url):
 
 
 def parse_schedule(pdf_bytes):
+    if len(pdf_bytes) > MAX_PDF_BYTES:
+        raise RuntimeError(f"PDF превышает лимит {MAX_PDF_BYTES // (1024 * 1024)} МБ.")
+    if not pdf_bytes.startswith(b"%PDF"):
+        raise RuntimeError("Полученный файл не имеет сигнатуру PDF.")
     doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+    if doc.page_count > MAX_PDF_PAGES:
+        doc.close()
+        raise RuntimeError(f"PDF содержит больше {MAX_PDF_PAGES} страниц.")
     for page in doc:
         words = sorted(page.get_text("words"), key=lambda item: (item[1], item[0]))
         header = next((w for w in words if re.fullmatch(CLASS_NAME, w[4], re.I)), None)
@@ -221,14 +240,17 @@ def parse_schedule(pdf_bytes):
             })
         lessons.sort(key=lambda lesson: lesson["number"])
         weekday_index = weekday_number(weekday)
-        return [{
+        result = [{
             "date": schedule_date.isoformat() if schedule_date else None,
             "weekday": weekday,
             "isSchoolDay": weekday_index not in (5, 6),
             "warnings": warnings,
             "lessons": lessons,
         }]
+        doc.close()
+        return result
 
+    doc.close()
     raise RuntimeError(f"В PDF не найдена страница с расписанием {CLASS_NAME}.")
 
 
