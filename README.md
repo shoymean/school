@@ -1,6 +1,6 @@
 # Расписание уроков 9Г
 
-[Открыть расписание](https://shoymean.github.io/school/) · [Официальный источник](https://xn--1274-63d3dhx2g.xn--p1ai/5-11-classes/the-timetable/)
+[Открыть расписание](https://shoymean.github.io/school-timetable/) · [Официальный источник](https://xn--1274-63d3dhx2g.xn--p1ai/5-11-classes/the-timetable/)
 
 Получает ежедневный PDF с сайта школы, извлекает расписание 9Г и публикует предметы, кабинеты и время уроков.
 
