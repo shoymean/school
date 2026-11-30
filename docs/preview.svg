@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1080" viewBox="0 0 1280 1080" role="img" aria-labelledby="title desc">
+<title id="title">Расписание уроков 9Г — интерфейс приложения</title>
+<desc id="desc">Светлая версия веб-приложения: выбор дня недели и список уроков с временем и кабинетами.</desc>
+<defs>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#25291f" flood-opacity=".07"/></filter>
+</defs>
+<rect width="1280" height="1080" fill="#f5f5f2"/>
+<g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" fill="#20211f">
+  <text x="640" y="115" text-anchor="middle" font-size="15" font-weight="750" letter-spacing="3.2" fill="#858780">ШКОЛА №12 · 9Г</text>
+  <text x="640" y="184" text-anchor="middle" font-size="58" font-weight="760" letter-spacing="-2.8">Расписание уроков</text>
+  <text x="640" y="224" text-anchor="middle" font-size="19" fill="#858780">Актуальные занятия на ближайший учебный день</text>
+  <rect x="492" y="267" width="145" height="54" rx="27" fill="#344d3c"/>
+  <text x="564" y="301" text-anchor="middle" font-size="17" font-weight="650" fill="#fff">Обновить ↻</text>
+  <rect x="650" y="267" width="145" height="54" rx="27" fill="#fff" stroke="#e9eae5"/>
+  <text x="722" y="301" text-anchor="middle" font-size="17" font-weight="650">Поделиться</text>
+  <rect x="300" y="365" width="680" height="625" rx="28" fill="#fff" stroke="#e9eae5" filter="url(#shadow)"/>
+  <g font-size="15" font-weight="650">
+    <rect x="335" y="400" width="75" height="38" rx="19" fill="#edf2ed"/><text x="372" y="424" text-anchor="middle" fill="#344d3c">ПН · 30</text>
+    <rect x="419" y="400" width="75" height="38" rx="19" fill="#edf2ed"/><text x="456" y="424" text-anchor="middle" fill="#344d3c">ВТ · 1</text>
+    <rect x="503" y="400" width="75" height="38" rx="19" fill="none" stroke="#e9eae5"/><text x="540" y="424" text-anchor="middle" fill="#858780">СР · 2</text>
+    <rect x="587" y="400" width="75" height="38" rx="19" fill="none" stroke="#e9eae5"/><text x="624" y="424" text-anchor="middle" fill="#858780">ЧТ · 3</text>
+    <rect x="671" y="400" width="75" height="38" rx="19" fill="none" stroke="#e9eae5"/><text x="708" y="424" text-anchor="middle" fill="#858780">ПТ · 4</text>
+    <rect x="755" y="400" width="75" height="38" rx="19" fill="none" stroke="#e9eae5"/><text x="792" y="424" text-anchor="middle" fill="#858780">СБ · 5</text>
+  </g>
+  <text x="640" y="500" text-anchor="middle" font-size="14" font-weight="750" letter-spacing="2" fill="#858780">ВТОРНИК · 1 ДЕКАБРЯ</text>
+  <text x="640" y="540" text-anchor="middle" font-size="30" font-weight="730" letter-spacing="-1">Учебный день</text>
+  <text x="640" y="570" text-anchor="middle" font-size="16" fill="#858780">6 уроков</text>
+  <g font-size="17">
+    <rect x="335" y="600" width="610" height="57" rx="13" fill="#edf2ed"/>
+    <text x="360" y="635" fill="#858780" font-size="15">2</text><text x="410" y="635" font-weight="650">Физкультура</text><text x="915" y="628" text-anchor="end" font-size="15">09:35–10:15</text><text x="915" y="646" text-anchor="end" font-size="13" fill="#858780">—</text>
+    <rect x="335" y="667" width="610" height="57" rx="13" fill="#fff" stroke="#e9eae5"/>
+    <text x="360" y="702" fill="#858780" font-size="15">3</text><text x="410" y="702" font-weight="650">Физика</text><text x="915" y="695" text-anchor="end" font-size="15">10:30–11:10</text><text x="915" y="713" text-anchor="end" font-size="13" fill="#858780">307</text>
+    <rect x="335" y="734" width="610" height="57" rx="13" fill="#fff" stroke="#e9eae5"/>
+    <text x="360" y="769" fill="#858780" font-size="15">4</text><text x="410" y="769" font-weight="650">Геометрия</text><text x="915" y="762" text-anchor="end" font-size="15">11:25–12:05</text><text x="915" y="780" text-anchor="end" font-size="13" fill="#858780">308</text>
+    <rect x="335" y="801" width="610" height="57" rx="13" fill="#fff" stroke="#e9eae5"/>
+    <text x="360" y="836" fill="#858780" font-size="15">5</text><text x="410" y="836" font-weight="650">Геометрия</text><text x="915" y="829" text-anchor="end" font-size="15">12:15–12:55</text><text x="915" y="847" text-anchor="end" font-size="13" fill="#858780">308</text>
+    <rect x="335" y="868" width="610" height="57" rx="13" fill="#fff" stroke="#e9eae5"/>
+    <text x="360" y="903" fill="#858780" font-size="15">6</text><text x="410" y="903" font-weight="650">Обществознание</text><text x="915" y="896" text-anchor="end" font-size="15">13:00–13:40</text><text x="915" y="914" text-anchor="end" font-size="13" fill="#858780">403</text>
+    <rect x="335" y="935" width="610" height="40" rx="12" fill="#fff" stroke="#e9eae5"/>
+    <text x="360" y="960" fill="#858780" font-size="15">7</text><text x="410" y="960" font-weight="650">Классный час</text><text x="915" y="960" text-anchor="end" font-size="15">13:50–14:30 · 302</text>
+  </g>
+  <text x="640" y="1032" text-anchor="middle" font-size="14" fill="#858780">Актуальные данные · Автоматическое обновление</text>
+</g>
+</svg>
