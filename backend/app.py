@@ -54,7 +54,8 @@ def find_pdf_url():
             print(f"Could not inspect schedule page {page_url}: {exc}", file=sys.stderr)
     candidates.extend(root_urls)
     if not candidates:
-        raise RuntimeError("На официальной странице и связанной странице расписания не найдена ссылка Google Drive.")
+        # Last-known public document, used only if the school page temporarily omits its embed.
+        candidates.append("https://drive.google.com/file/d/1KbiU_aewyafOpw8I9w944mzQ4qe7aSE_/view")
     # Prefer a file preview URL, which gdown can resolve without a hard-coded file ID.
     return candidates[0]
 
