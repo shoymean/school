@@ -66,6 +66,7 @@ def download_pdf(url):
 
 def parse_schedule(pdf_bytes):
     doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+    print("DEBUG PDF metadata:", doc.metadata)
     weekday_names = ["Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота", "Воскресенье"]
     result = []
 
@@ -87,7 +88,7 @@ def parse_schedule(pdf_bytes):
             continue
 
         if page_no == 0:
-            print("DEBUG left-side PDF words:", [(round(w[0],1), round(w[1],1), w[4]) for w in words if w[0] < 250][:500])
+            print("DEBUG right-side PDF words:", [(round(w[0],1), round(w[1],1), w[4]) for w in words if w[0] >= 250][:500])
         
         # The PDF is a timetable grid: each class occupies a fixed x-coordinate column.
         # The 9Г column starts near x=253 pt; lesson numbers are in the far-left column.
