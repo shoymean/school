@@ -606,6 +606,7 @@ function scheduleSnapshot(data){
  return JSON.stringify((data.days||[]).map(day=>({date:day.date,lessons:(day.lessons||[]).map(l=>[l.number,l.start,l.end,l.subject,l.room])})));
 }
 function checkScheduleChanges(data){
+ if(!data||data.status!=="ok"||!Array.isArray(data.days)||!data.days.length)return;
  try{
   const next=scheduleSnapshot(data),previous=localStorage.getItem(NOTIFY_KEY);
   if(previous&&previous!==next&&"Notification"in window&&Notification.permission==="granted"){
