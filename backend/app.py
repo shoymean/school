@@ -315,9 +315,36 @@ def main():
             warnings.extend(item.get("warnings", []))
             if item.get("date") and date.fromisoformat(item["date"]) < now.date():
                 warnings.append(f"В PDF указана прошедшая дата: {item['date']}.")
+
+        # Сохраняем опубликованные дни, чтобы календарь мог открывать предыдущие недели.
+        history_start = now.date() - timedelta(days=35)
+        history_end = now.date() + timedelta(days=35)
+        days_by_date = {}
+        if old:
+            for previous_day in old.get("days", []):
+                raw_date = previous_day.get("date") if isinstance(previous_day, dict) else None
+                try:
+                    previous_date = date.fromisoformat(raw_date)
+                except (TypeError, ValueError):
+                    continue
+                if history_start <= previous_date <= history_end:
+                    days_by_date[raw_date] = previous_day
+
+        undated_days = []
+        for item in schedule:
+            raw_date = item.get("date")
+            try:
+                parsed_date = date.fromisoformat(raw_date)
+            except (TypeError, ValueError):
+                undated_days.append(item)
+                continue
+            if history_start <= parsed_date <= history_end:
+                days_by_date[raw_date] = item
+        history = [days_by_date[key] for key in sorted(days_by_date)] + undated_days
+
         payload = {
             "class": CLASS_NAME, "updatedAt": now.isoformat(), "lastAttemptAt": now.isoformat(),
-            "source": SOURCE_DISPLAY, "days": schedule, "status": "ok",
+            "source": SOURCE_DISPLAY, "days": history, "status": "ok",
             "warnings": list(dict.fromkeys(warnings)), "message": None,
         }
     except Exception as exc:
