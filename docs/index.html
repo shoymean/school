@@ -354,11 +354,10 @@ body{overscroll-behavior-y:none}
 .calendar-info{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
 .calendar-info strong{font-size:12px;letter-spacing:-.02em}
 .calendar-info span{font:9px var(--mono);color:var(--muted-2)}
-.calendar-arrow,.notify-toggle{min-height:36px;border:1px solid #2b3b4d;border-radius:9px;background:#101722;color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.calendar-arrow{min-height:36px;border:1px solid #2b3b4d;border-radius:9px;background:#101722;color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
 .calendar-arrow{font-size:23px;line-height:1}
-.calendar-arrow:hover:not(:disabled),.notify-toggle:hover{border-color:#829db8;background:#1a2939}
+.calendar-arrow:hover:not(:disabled){border-color:#829db8;background:#1a2939}
 .calendar-arrow:disabled{opacity:.28;cursor:not-allowed}
-.notify-toggle{padding:0 12px;color:#b9cadb;font:9px var(--mono);white-space:nowrap}
 .daynav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;overflow:visible}
 .daynav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:58px;padding:7px 4px}
 .daynav button span{font:10px var(--mono)}
@@ -381,8 +380,7 @@ body{overscroll-behavior-y:none}
 @media(max-width:620px){
  .calendar-bar{grid-template-columns:34px minmax(0,1fr) 34px;gap:7px;padding:12px 10px 4px}
  .calendar-arrow{min-height:34px}
- .notify-toggle{grid-column:1/-1;justify-self:center;min-height:34px}
- .daynav{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:12px 8px}
+  .daynav{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:12px 8px}
  .daynav button{min-height:53px;padding:6px 2px}
  .daynav button span{font-size:8px}.daynav button small{font-size:11px}
  .skeleton-row{grid-template-columns:38px minmax(0,1fr) 65px;gap:9px}
@@ -468,8 +466,7 @@ body{overscroll-behavior-y:none}
  display:grid;
  grid-template-columns:42px minmax(0,1fr) 42px;
  grid-template-areas:
-  "prev info next"
-  "notify notify notify";
+  "prev info next";
  align-items:center;
  justify-items:stretch;
  gap:10px 12px;
@@ -505,15 +502,6 @@ body{overscroll-behavior-y:none}
  width:100%;
  font:10px/1.5 var(--mono);
  color:var(--muted-2);
- text-align:center;
-}
-.notify-toggle{
- grid-area:notify;
- justify-self:center;
- min-height:38px;
- max-width:100%;
- padding:0 16px;
- white-space:normal;
  text-align:center;
 }
 .daynav{
@@ -577,8 +565,7 @@ body{overscroll-behavior-y:none}
  .calendar-info strong{font-size:12px}
  .calendar-info span{font-size:8px;line-height:1.5}
  .calendar-arrow{min-height:36px}
- .notify-toggle{min-height:36px;padding:0 12px;font-size:9px}
- .daynav{gap:5px;padding:12px 10px 14px}
+  .daynav{gap:5px;padding:12px 10px 14px}
  .daynav button{min-height:56px;padding:7px 1px}
  .daynav button span{font-size:8px}
  .daynav button small{font-size:12px}
@@ -642,7 +629,6 @@ body{overscroll-behavior-y:none}
    <button class="calendar-arrow" id="week-prev" type="button" aria-label="Предыдущая неделя" disabled>‹</button>
    <div class="calendar-info"><strong id="week-label">Календарь недели</strong><span id="week-hint">Загружаем доступные даты…</span></div>
    <button class="calendar-arrow" id="week-next" type="button" aria-label="Следующая неделя" disabled>›</button>
-   <button class="notify-toggle" id="notify-toggle" type="button">Включить уведомления</button>
   </div>
   <nav class="daynav" id="days" aria-label="Календарь расписания на неделю"></nav>
   <div id="schedule" aria-live="polite">
@@ -756,7 +742,6 @@ async function load(){
   const next=await r.json();
   if(!validPayload(next))throw Error("Некорректная структура расписания");
   payload=next;
-  checkScheduleChanges(payload);
   if(payload.days.length&&!window.__scheduleInitialized){
    const today=todayMsk(),todayValue=Date.parse(today+"T00:00:00Z");
    const dated=payload.days.map((day,index)=>({index,date:day.date,distance:Math.abs(Date.parse((day.date||"") +"T00:00:00Z")-todayValue)}))
@@ -788,7 +773,7 @@ function moscowClock(){
  return get("hour")+":"+get("minute");
 }
 function timeToMinutes(value){
- const match=String(value||"").match(/^(\\d{1,2}):(\\d{2})$/);
+ const match=String(value||"").match(/^(\d{1,2}):(\d{2})$/);
  if(!match)return null;
  const hours=Number(match[1]),minutes=Number(match[2]);
  return hours<=23&&minutes<=59?hours*60+minutes:null;
@@ -809,37 +794,6 @@ function updateCurrentLesson(){
   if(!active&&badge)badge.remove();
  });
 }
-const NOTIFY_KEY="schedule-9g-notification-snapshot-v1";
-function scheduleSnapshot(data){
- return JSON.stringify((data.days||[]).map(day=>({date:day.date,lessons:(day.lessons||[]).map(l=>[l.number,l.start,l.end,l.subject,l.room])})));
-}
-function checkScheduleChanges(data){
- if(!data||data.status!=="ok"||!Array.isArray(data.days)||!data.days.length)return;
- try{
-  const next=scheduleSnapshot(data),previous=localStorage.getItem(NOTIFY_KEY);
-  if(previous&&previous!==next&&"Notification"in window&&Notification.permission==="granted"){
-   new Notification("Расписание 9Г изменилось",{body:"Проверьте обновлённые уроки и кабинеты.",icon:"./icon.svg"});
-  }
-  localStorage.setItem(NOTIFY_KEY,next);
- }catch{}
-}
-function updateNotificationButton(){
- const button=$("notify-toggle");
- if(!button)return;
- if(!("Notification"in window)){button.textContent="Уведомления недоступны";button.disabled=true;return}
- button.textContent=Notification.permission==="granted"?"Уведомления включены":Notification.permission==="denied"?"Уведомления заблокированы":"Включить уведомления";
- button.disabled=Notification.permission==="granted"||Notification.permission==="denied";
-}
-async function requestNotifications(){
- if(!("Notification"in window)){updateNotificationButton();return}
- try{
-  const permission=await Notification.requestPermission();
-  updateNotificationButton();
-  if(permission==="granted")$("status").textContent="УВЕДОМЛЕНИЯ ВКЛЮЧЕНЫ · ОБ ИЗМЕНЕНИЯХ СООБЩИМ ПРИ ОТКРЫТОМ САЙТЕ";
- }catch{$("status").textContent="НЕ УДАЛОСЬ ВКЛЮЧИТЬ УВЕДОМЛЕНИЯ";}
-}
-$("notify-toggle").addEventListener("click",requestNotifications);
-updateNotificationButton();
 function animateScheduleContent(){
  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
  const box=$("schedule");
