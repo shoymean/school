@@ -10,6 +10,15 @@ def w(x0, y0, text):
     return (x0, y0, x0 + 6 * len(text), y0 + 9, text, 0, 0, 0)
 
 
+class FakeDocument(list):
+    def __init__(self, pages):
+        super().__init__(pages)
+        self.closed = False
+
+    def close(self):
+        self.closed = True
+
+
 class FakePage:
     class rect:
         height = 842.0
@@ -105,6 +114,17 @@ class ParseScheduleTests(unittest.TestCase):
     def test_no_lessons_for_class_fails(self):
         with self.assertRaises(RuntimeError):
             parse([FakePage(HEADER + NUMBERS)])
+
+    def test_pdf_document_is_closed_when_parsing_fails(self):
+        page = FakePage(
+            HEADER + NUMBERS + [w(253.3, 576.7, "Ф-ра")],
+            "РАСПИСАНИЕ на 32 декабря 2026 уч.г. Вторник"
+        )
+        document = FakeDocument([page])
+        with mock.patch.object(app.fitz, "open", return_value=document):
+            with self.assertRaisesRegex(RuntimeError, "некорректная дата"):
+                app.parse_schedule(b"%PDF")
+        self.assertTrue(document.closed)
 
 
 if __name__ == "__main__":
