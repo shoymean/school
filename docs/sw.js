@@ -1,4 +1,4 @@
-const CACHE = "timetable-9g-v12";
+const CACHE = "timetable-9g-v13";
 const GOOD_CACHE = "timetable-9g-last-good-v1";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./hero.svg", "./preview.svg"];
 const SCHEDULE_URL = new URL("./schedule.json", self.registration.scope).href;
@@ -88,7 +88,7 @@ self.addEventListener("fetch", event => {
   }
   event.respondWith((async () => {
     try {
-      const response = await fetch(request);
+      const response = await fetch(request, {cache: "no-store"});
       if (response.ok) {
         const cache = await caches.open(CACHE);
         await cache.put(request, response.clone());
