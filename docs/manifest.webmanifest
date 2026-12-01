@@ -1,25 +1,19 @@
 {
-  "name": "9Г — School Timetable",
+  "name": "Расписание 9Г",
   "short_name": "9Г",
-  "description": "Расписание уроков 9Г: предметы, время и кабинеты. Автообновление и офлайн-доступ.",
+  "description": "Расписание уроков 9Г на неделю. Автоматическое обновление и офлайн-доступ.",
   "lang": "ru",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#090c0b",
-  "theme_color": "#090c0b",
+  "background_color": "#050609",
+  "theme_color": "#050609",
   "icons": [
     {
       "src": "icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any"
-    },
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "maskable"
+      "purpose": "any maskable"
     }
   ]
 }
