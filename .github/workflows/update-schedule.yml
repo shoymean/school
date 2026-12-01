@@ -50,8 +50,35 @@ jobs:
           fi
           git commit -m "Update timetable data"
           for attempt in 1 2 3; do
-            git push && exit 0
-            git pull --rebase --autostash origin main
-            sleep 5
+            if git push; then
+              exit 0
+            fi
+            if ! git pull --rebase --autostash origin main; then
+              git rebase --abort || true
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              sleep 5
+            fi
           done
+          echo "Unable to publish schedule after 3 attempts." >&2
           exit 1
+
+      - name: Verify refresh result
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          data = json.loads(Path("docs/schedule.json").read_text(encoding="utf-8"))
+          if data.get("status") != "ok":
+              raise SystemExit(
+                  f"Refresh did not produce current data: status={data.get('status')!r}; "
+                  f"message={data.get('message')!r}"
+              )
+          if not data.get("days") or not any(day.get("lessons") for day in data["days"]):
+              raise SystemExit("Refresh completed without any lessons.")
+          print(
+              f"Verified {len(data['days'])} day(s), "
+              f"{sum(len(day.get('lessons', [])) for day in data['days'])} lesson(s)."
+          )
+          PY
