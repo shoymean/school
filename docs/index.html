@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#050609">
-<meta name="description" content="Расписание 9Г на неделю: предметы, время и кабинеты. Автоматическое обновление и доступ с любого устройства.">
+<meta name="description" content="Учебная неделя 9Г: расписание уроков, время и кабинеты. Актуальные данные обновляются каждый день.">
 <meta property="og:title" content="9Г — расписание">
-<meta property="og:description" content="Расписание на неделю. Всё по порядку.">
+<meta property="og:description" content="Уроки, время и кабинеты на одной странице.">
 <meta property="og:image" content="./preview.svg">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -143,6 +143,112 @@ h2{margin:8px 0 0;font-size:clamp(28px,4vw,42px);line-height:1.05;letter-spacing
 @keyframes schedule-arrive{from{opacity:.65;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 .schedule-section:target .schedule-panel{animation:schedule-arrive .65s ease-out both}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Layout repair, unified steel-blue palette and motion */
+:root{
+ --bg:#050609;--surface:#0a0e14;--surface-2:#101722;--surface-3:#151f2b;
+ --ink:#edf2f7;--muted:#b0bac6;--muted-2:#8290a0;--line:#263342;
+ --accent:#a9bfd5;--accent-strong:#829db8;--accent-dim:#a9bfd51c;
+ --good:#a9bfd5;--warn:#d0b991;--warn-bg:#151922;
+}
+body{color:var(--ink);background-color:var(--bg)}
+.topbar{justify-content:center;gap:22px}
+.brand{flex:0 0 auto}
+.nav{justify-content:center;flex-wrap:wrap}
+.hero{grid-template-columns:minmax(0,1fr) minmax(0,.92fr);align-items:center;gap:clamp(28px,5vw,64px);text-align:center}
+.hero>div:first-child{width:100%;align-items:center}
+h1{font-size:clamp(48px,6vw,72px);line-height:1.04;letter-spacing:-.065em}
+.hero-copy{max-width:540px;font-size:clamp(15px,1.4vw,17px);line-height:1.85}
+.hero-actions{width:100%;justify-content:center;align-items:center}
+.btn{min-height:49px;padding:0 20px;font-size:13px}
+.metrics{gap:12px}
+.metric{background:linear-gradient(145deg,#101722,#0a0e14);border-color:#2a394a}
+.metric-label{font-size:10px}
+.metric-value{font-size:clamp(16px,1.6vw,19px);line-height:1.35}
+.section-head{align-items:center;text-align:center}
+.section-head>div{display:flex;flex-direction:column;align-items:center}
+h2{font-size:clamp(32px,4.2vw,46px);line-height:1.12}
+.section-caption{font-size:13px;color:var(--muted)}
+.schedule-panel{
+ border:1px solid #34465a;
+ background:linear-gradient(145deg,#111a26 0%,#0c121b 55%,#0a0e15 100%);
+ box-shadow:0 24px 75px #0008,0 0 0 1px #a9bfd50b inset;
+}
+.panel-top{border-color:#29394b}
+.panel-mark{background:var(--accent);color:#080d13}
+.daynav{justify-content:center;align-items:center;gap:9px}
+.daynav button{min-height:42px;border-color:#263545;background:#101722;color:#aab8c7;font:11px var(--mono)}
+.daynav button:hover{border-color:#718ba5;background:#172333;color:#edf2f7}
+.daynav button.active{border-color:#8fa9c4;background:#26384b;color:#e7f0f8;box-shadow:0 0 0 1px #a9bfd51a inset}
+.day-summary{justify-content:center}
+.day-date{font-size:10px;color:#9eacbb}
+.day-title{font-size:23px}
+.lesson-list{padding:0 14px 16px}
+.lesson{border-color:#263545;min-height:72px}
+.lesson:hover{background:#a9bfd50b}
+.lesson.first{background:linear-gradient(90deg,#a9bfd51a,transparent 85%);border-left:2px solid #91aac3}
+.lesson-no{color:#b6c9dc;font-size:11px}
+.subject{font-size:15px;color:#edf2f7}
+.time,.room{font-size:11px;color:#b0bdca}
+.room{color:#9cabbc}
+.notice{border-color:#65748a55;background:#151b25;color:#c5d0dc;font-size:12px}
+.statusline{font-size:10px;color:#a0adbb}
+.statusline.ok:before{background:#a9bfd5;box-shadow:0 0 9px #a9bfd588}
+.footer{font-size:10px}
+.footer-links{justify-content:center;flex-wrap:wrap}
+.art-day{background:#111a25;border-color:#2a3949}
+.art-day.active{background:#26384b;border-color:#829db8}
+.art-day.active b,.art-day.active strong{color:#c5d7e8}
+.art-status{color:#b9cadb}
+.art-status:before{background:#a9bfd5;box-shadow:0 0 9px #a9bfd588}
+a,button{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:2px solid #b5cce2;outline-offset:3px}
+.btn,.daynav button,.lesson,.nav a{transition:transform .22s ease,background-color .22s ease,border-color .22s ease,color .22s ease,box-shadow .22s ease}
+.btn:hover{transform:translateY(-3px);box-shadow:0 9px 24px #0005}
+.daynav button:active,.btn:active{transform:translateY(1px)}
+@keyframes page-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes soft-fade{from{opacity:0}to{opacity:1}}
+@keyframes art-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes lesson-enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.topbar{animation:soft-fade .55s ease both}
+.hero>div:first-child{animation:page-rise .7s .05s ease both}
+.hero-art{animation:page-rise .8s .15s ease both}
+.hero-art-frame{animation:art-float 7s 1s ease-in-out infinite}
+.metrics{animation:page-rise .7s .2s ease both}
+.section-head{animation:page-rise .65s .1s ease both}
+.schedule-panel{animation:page-rise .75s .18s ease both}
+.footer{animation:soft-fade .8s .25s ease both}
+.lesson{animation:lesson-enter .35s ease both}
+.lesson:nth-child(2){animation-delay:.04s}.lesson:nth-child(3){animation-delay:.08s}
+.lesson:nth-child(4){animation-delay:.12s}.lesson:nth-child(5){animation-delay:.16s}
+.lesson:nth-child(6){animation-delay:.2s}.lesson:nth-child(7){animation-delay:.24s}
+@media(max-width:800px){
+ .hero{grid-template-columns:minmax(0,1fr);gap:34px}
+ .hero>div:first-child{max-width:660px;margin:0 auto}
+ .hero-art{width:min(610px,100%);margin:0 auto}
+}
+@media(max-width:620px){
+ .topbar{justify-content:center}
+ .nav{justify-content:center}
+ .hero{padding:46px 0 42px}
+ h1{font-size:clamp(43px,11vw,61px)}
+ .hero-copy{font-size:15px;line-height:1.75}
+ .hero-actions{gap:10px}
+ .btn{min-height:47px;padding:0 15px;font-size:12px}
+ .metrics{grid-template-columns:1fr 1fr}
+ .metric:last-child{grid-column:1/-1}
+ .metric-value{font-size:16px}
+ .daynav{justify-content:flex-start}
+ .daynav button{min-width:82px}
+ .lesson{grid-template-columns:54px minmax(0,1fr);gap:6px 11px}
+ .subject{font-size:14px}
+ .time,.room{font-size:11px}
+ .footer{gap:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
 </style>
 </head>
 <body>
@@ -160,19 +266,19 @@ h2{margin:8px 0 0;font-size:clamp(28px,4vw,42px);line-height:1.05;letter-spacing
 <section class="hero">
  <div>
   <div class="eyebrow">РАСПИСАНИЕ / 9Г</div>
-  <h1>Расписание на неделю.<br><span>Всё по порядку.</span></h1>
-  <p class="hero-copy">Предметы, время начала и кабинеты собраны на одной странице. Актуальная версия расписания загружается автоматически.</p>
+  <h1>Учебная неделя.<br><span>План каждого дня.</span></h1>
+  <p class="hero-copy">Всё необходимое для учебной недели — в одном месте. Выберите день, чтобы посмотреть уроки, время занятий и номера кабинетов. Расписание обновляется автоматически.</p>
   <div class="hero-actions">
-   <a class="btn btn-primary" href="#schedule-section">Посмотреть расписание <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-   <a class="btn" href="https://github.com/shoymean/school-timetable" target="_blank" rel="noopener noreferrer">Репозиторий проекта ↗</a>
+   <a class="btn btn-primary" href="#schedule-section">К расписанию <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+   <a class="btn" href="https://github.com/shoymean/school-timetable" target="_blank" rel="noopener noreferrer">О проекте ↗</a>
   </div>
  </div>
  <div class="hero-art" aria-hidden="true">
   <div class="hero-art-frame">
    <div class="art-top"><span class="art-lights"><i></i><i></i><i></i></span><span>НЕДЕЛЯ / КЛАСС 9Г</span><span>01—05</span></div>
    <div class="art-content">
-    <div class="art-label">РАСПИСАНИЕ НА НЕДЕЛЮ</div>
-    <div class="art-title">Учебная <span>неделя.</span></div>
+    <div class="art-label">ПЛАН УЧЕБНОЙ НЕДЕЛИ</div>
+    <div class="art-title">Время для <span>учёбы.</span></div>
     <div class="art-week">
      <div class="art-day active"><b>ПН</b><strong>01</strong></div>
      <div class="art-day"><b>ВТ</b><strong>02</strong></div>
@@ -180,25 +286,25 @@ h2{margin:8px 0 0;font-size:clamp(28px,4vw,42px);line-height:1.05;letter-spacing
      <div class="art-day"><b>ЧТ</b><strong>04</strong></div>
      <div class="art-day"><b>ПТ</b><strong>05</strong></div>
     </div>
-    <div class="art-bottom"><span>КЛАСС / 9Г</span><span class="art-status">СИНХРОНИЗАЦИЯ</span></div>
+    <div class="art-bottom"><span>КЛАСС / 9Г</span><span class="art-status">ДАННЫЕ АКТУАЛЬНЫ</span></div>
    </div>
   </div>
  </div>
 </section>
 <section class="metrics" aria-label="О проекте">
- <div class="metric"><div class="metric-label">Период</div><div class="metric-value">Пять учебных дней</div></div>
- <div class="metric"><div class="metric-label">Доступ</div><div class="metric-value">В любое время</div></div>
- <div class="metric"><div class="metric-label">Актуальность</div><div class="metric-value">Каждый день в 16:30 МСК</div></div>
+ <div class="metric"><div class="metric-label">Учебная неделя</div><div class="metric-value">Понедельник — пятница</div></div>
+ <div class="metric"><div class="metric-label">Доступ к плану</div><div class="metric-value">Круглосуточно</div></div>
+ <div class="metric"><div class="metric-label">Автообновление</div><div class="metric-value">Ежедневно · 16:30 МСК</div></div>
 </section>
 <section class="schedule-section" id="schedule-section">
  <div class="section-head">
-  <div><div class="section-kicker">01 / РАСПИСАНИЕ</div><h2>Расписание уроков</h2></div>
-  <p class="section-caption">Выберите день недели — список занятий обновится автоматически.</p>
+  <div><div class="section-kicker">УЧЕБНАЯ НЕДЕЛЯ / 01</div><h2>План занятий</h2></div>
+  <p class="section-caption">Нажмите на день недели, чтобы открыть список уроков и кабинетов.</p>
  </div>
  <div class="schedule-panel">
   <div class="panel-top">
-   <div class="panel-name"><span class="panel-mark">9Г</span> Расписание класса</div>
-   <div class="panel-code">РАСПИСАНИЕ / АКТУАЛЬНЫЕ ДАННЫЕ</div>
+   <div class="panel-name"><span class="panel-mark">9Г</span> Учебный план класса</div>
+   <div class="panel-code">9Г / ДАННЫЕ НЕДЕЛИ</div>
   </div>
   <nav class="daynav" id="days" aria-label="Дни расписания"></nav>
   <div id="schedule"><div class="empty">Получаем актуальное расписание…</div></div>
@@ -207,10 +313,10 @@ h2{margin:8px 0 0;font-size:clamp(28px,4vw,42px);line-height:1.05;letter-spacing
 </section>
 </main>
 <footer class="footer">
- <span>© 9Г · РАСПИСАНИЕ УРОКОВ</span>
+ <span>9Г · УЧЕБНАЯ НЕДЕЛЯ</span>
  <div class="footer-links">
   <a href="https://github.com/shoymean/school-timetable" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
-  <a href="https://github.com/shoymean/school-timetable/actions/workflows/update-schedule.yml" target="_blank" rel="noopener noreferrer">УПРАВЛЕНИЕ / ОБНОВЛЕНИЕ ↗</a>
+  <a href="https://github.com/shoymean/school-timetable/actions/workflows/update-schedule.yml" target="_blank" rel="noopener noreferrer">ОБНОВЛЕНИЕ ДАННЫХ ↗</a>
  </div>
 </footer>
 </div>
@@ -259,7 +365,7 @@ function render(){
  if(day.date&&day.date<todayMsk())notices.push("В источнике указана прошедшая дата расписания.");
  [...new Set(notices)].forEach(note=>html+='<div class="notice">'+esc(note)+'</div>');
  if(lessons.length){
-  html+='<div class="table-head"><span>№</span><span>Предмет</span><span>Время</span><span>Кабинет</span></div><div class="lesson-list">'+lessons.map((l,i)=>{
+  html+='<div class="table-head"><span>УРОК</span><span>ДИСЦИПЛИНА</span><span>НАЧАЛО / КОНЕЦ</span><span>АУДИТОРИЯ</span></div><div class="lesson-list">'+lessons.map((l,i)=>{
    const time=isWeekend?"":(l.start&&l.end?esc(l.start)+" — "+esc(l.end):"Время не указано");
    return '<article class="lesson '+(i===0?"first":"")+'"><span class="lesson-no">0'+esc(l.number)+'</span><span class="subject">'+esc(fullName(l.subject))+'</span><span class="time">'+(time||"—")+'</span><span class="room">'+esc(l.room||"Не указан")+'</span></article>';
   }).join("")+'</div>';
@@ -293,7 +399,7 @@ async function load(){
   }
  }catch(e){
   $("status").textContent="НЕ УДАЛОСЬ ЗАГРУЗИТЬ ДАННЫЕ";
-  if(!payload)$("schedule").innerHTML='<div class="empty">Не удалось загрузить расписание. Проверьте подключение и повторите попытку.</div>';
+  if(!payload)$("schedule").innerHTML='<div class="empty">Не получилось получить расписание. Проверьте интернет-соединение и обновите страницу.</div>';
  }
 }
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
