@@ -61,14 +61,14 @@ test("published schedule follows the frontend data contract", () => {
 
   for (const day of data.days) {
     assert.ok(day && typeof day === "object");
-    assert.ok(day.date === null || /^\\d{4}-\\d{2}-\\d{2}$/.test(day.date));
+    assert.ok(day.date === null || /^\d{4}-\d{2}-\d{2}$/.test(day.date));
     assert.ok(Array.isArray(day.lessons));
     for (const lesson of day.lessons) {
       assert.ok(Number.isInteger(lesson.number) && lesson.number > 0);
       assert.ok(typeof lesson.subject === "string" && lesson.subject.trim().length > 0);
       for (const key of ["start", "end"]) {
         assert.ok(
-          lesson[key] === null || lesson[key] === undefined || /^\\d{2}:\\d{2}$/.test(lesson[key]),
+          lesson[key] === null || lesson[key] === undefined || /^\d{2}:\d{2}$/.test(lesson[key]),
           `Invalid lesson ${key}: ${lesson[key]}`
         );
       }
