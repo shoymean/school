@@ -1,6 +1,6 @@
 const CACHE = "timetable-9g-v14";
 const GOOD_CACHE = "timetable-9g-last-good-v1";
-const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./hero.svg", "./preview.svg"];
+const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./hero.svg", "./preview.svg"];
 const SCHEDULE_URL = new URL("./schedule.json", self.registration.scope).href;
 const MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 
