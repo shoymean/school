@@ -607,7 +607,7 @@ function render(){
  if(lessons.length){
   html+='<div class="table-head"><span>УРОК</span><span>ДИСЦИПЛИНА</span><span>НАЧАЛО / КОНЕЦ</span><span>АУДИТОРИЯ</span></div><div class="lesson-list">'+lessons.map((l,i)=>{
    const time=isWeekend?"":(l.start&&l.end?esc(l.start)+" — "+esc(l.end):"Время не указано");
-   return '<article class="lesson '+""+'" data-start="'+esc(l.start||"")+'" data-end="'+esc(l.end||"")+'"><span class="lesson-no">0'+esc(l.number)+'</span><span class="subject-wrap"><span class="subject">'+esc(fullName(l.subject))+'</span></span><span class="time">'+(time||"—")+'</span><span class="room">'+esc(l.room||"Не указан")+'</span></article>';
+   return '<article class="lesson" data-start="'+esc(l.start||"")+'" data-end="'+esc(l.end||"")+'"><span class="lesson-no">0'+esc(l.number)+'</span><span class="subject-wrap"><span class="subject">'+esc(fullName(l.subject))+'</span></span><span class="time">'+(time||"—")+'</span><span class="room">'+esc(l.room||"Не указан")+'</span></article>';
   }).join("")+'</div>';
  }else html+='<div class="empty">На выбранный день занятий нет.</div>';
  box.innerHTML=html;
