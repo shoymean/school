@@ -29,7 +29,6 @@ self.addEventListener("activate", event => {
       const saved = await legacy.match(SCHEDULE_URL);
       if (saved) {
         const data = await saved.clone().json();
-        const updated = Date.parse(data.updatedAt || "");
         if (data.status === "ok" && hasScheduleShape(data) && isFreshTimestamp(data.updatedAt)) {
           const good = await caches.open(GOOD_CACHE);
           await good.put(SCHEDULE_URL, saved);
