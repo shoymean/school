@@ -29,7 +29,7 @@ h1{font-size:clamp(32px,7vw,44px);line-height:1.05;letter-spacing:-.065em;margin
 .subtitle{margin:0;color:var(--muted);font-size:13px}
 .headline{margin-bottom:24px}
 .days{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 14px;scrollbar-width:thin}
-.days button{flex:0 0 auto;min-width:76px;padding:10px 12px;border:1px solid var(--line);border-radius:13px;background:#ffffff05;color:var(--muted);font:700 11px/1.35 inherit;cursor:pointer}
+.days button{flex:0 0 auto;min-width:76px;padding:10px 12px;border:1px solid var(--line);border-radius:13px;background:#ffffff05;color:var(--muted);font-family:inherit;font-size:11px;line-height:1.35;font-weight:700;cursor:pointer}
 .days button span{display:block;font-size:13px;color:inherit;margin-top:3px}
 .days button.active{background:linear-gradient(130deg,#a78bfa,#7545d5);border-color:transparent;color:#fff;box-shadow:0 6px 18px #7545d533}
 .card{border:1px solid #a78bfa30;border-radius:20px;background:linear-gradient(145deg,#1b1528,#15101f);padding:20px;box-shadow:0 18px 55px #0005}
@@ -96,8 +96,8 @@ function render(){
 }
 async function load(){
  $("status").textContent="Обновляем расписание…";
- try{const r=await fetch(API+"?v="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);const next=await r.json();if(!validPayload(next))throw Error("Некорректная структура расписания");payload=next;
- const today=payload.days.findIndex(d=>d.date===todayMsk());selected=today>=0?today:Math.min(selected,Math.max(0,payload.days.length-1));render();
+ try{const r=await fetch(API+"?v="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);const next=await r.json();if(!validPayload(next))throw Error("Некорректная структура расписания");const selectedDate=payload?.days?.[selected]?.date;payload=next;
+ const keep=selectedDate?payload.days.findIndex(d=>d.date===selectedDate):-1;const today=payload.days.findIndex(d=>d.date===todayMsk());selected=keep>=0?keep:today>=0?today:Math.min(selected,Math.max(0,payload.days.length-1));render();
  const source=r.headers.get("X-Schedule-Source");if(source==="offline-cache")$("status").textContent="Офлайн · сохранённое расписание";else if(payload.status==="stale")$("status").textContent=payload.message||"Показаны сохранённые данные";else{const updated=payload.updatedAt?new Date(payload.updatedAt):null;const stamp=updated&&!Number.isNaN(updated.getTime())?updated.toLocaleString("ru-RU",{timeZone:"Europe/Moscow"}):null;$("status").textContent=stamp?"Обновлено: "+stamp:"Расписание загружено"}
  }catch(e){$("status").textContent="Не удалось обновить расписание";if(!payload)$("schedule").innerHTML='<div class="empty">Расписание временно недоступно</div>'}
 }
