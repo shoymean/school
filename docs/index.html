@@ -680,7 +680,7 @@ body{overscroll-behavior-y:none}
 <script>
 const API="./schedule.json";
 const DAYS_SHORT={"Понедельник":"ПН","Вторник":"ВТ","Среда":"СР","Четверг":"ЧТ","Пятница":"ПТ","Суббота":"СБ","Воскресенье":"ВС"};
-let payload=null,selected=0,weekIndex=0;
+let payload=null,selected=0,weekIndex=0,loadSequence=0,activeLoadController=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"-").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const SUBJECTS={"рус":"Русский язык","лит":"Литература","алг":"Алгебра","геом":"Геометрия","мат":"Математика","матем":"Математика","физ":"Физика","общ":"Обществознание","биол":"Биология","ист":"История","геог":"География","иняз":"Иностранный язык","инф":"Информатика","изо":"Изобразительное искусство","муз":"Музыка","труд":"Труд (технология)","ф-ра":"Физкультура","клч":"Классный час","обзр":"Основы безопасности и защиты Родины"};
@@ -761,12 +761,17 @@ function render(){
  updateCurrentLesson();
 }
 async function load(){
+ const requestId=++loadSequence;
+ if(activeLoadController)activeLoadController.abort();
+ const controller=new AbortController();
+ activeLoadController=controller;
  $("status").textContent="ОБНОВЛЯЕМ ДАННЫЕ…";
  $("status").classList.remove("ok");
  try{
-  const r=await fetch(API+"?v="+Date.now(),{cache:"no-store"});
+  const r=await fetch(API+"?v="+Date.now(),{cache:"no-store",signal:controller.signal});
   if(!r.ok)throw Error("HTTP "+r.status);
   const next=await r.json();
+  if(requestId!==loadSequence)return;
   if(!validPayload(next))throw Error("Некорректная структура расписания");
   payload=next;
   if(payload.days.length&&!window.__scheduleInitialized){
@@ -790,15 +795,12 @@ async function load(){
    $("status").classList.add("ok");
   }
  }catch(e){
+  if(controller.signal.aborted||requestId!==loadSequence)return;
   $("status").textContent="НЕ УДАЛОСЬ ЗАГРУЗИТЬ ДАННЫЕ";
   if(!payload)$("schedule").innerHTML='<div class="empty">Не получилось получить расписание. Проверьте интернет-соединение и обновите страницу.</div>';
+ }finally{
+  if(activeLoadController===controller)activeLoadController=null;
  }
-}
-function moscowClock(){
- const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Moscow",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
- const get=type=>parts.find(part=>part.type===type)?.value||"00";
- return get("hour")+":"+get("minute");
-}
 function timeToMinutes(value){
  const match=String(value||"").match(/^(\d{1,2}):(\d{2})$/);
  if(!match)return null;
@@ -851,7 +853,6 @@ function initMotion(){
   },{threshold:.12,rootMargin:"0px 0px -45px 0px"});
   revealTargets.forEach(el=>observer.observe(el));
  }else revealTargets.forEach(el=>el.classList.add("is-visible"));
- const progress=document.querySelector(".scroll-progress");
  let ticking=false;
  const updateProgress=()=>{
   const max=document.documentElement.scrollHeight-window.innerHeight;
