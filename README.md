@@ -33,7 +33,7 @@
 
 ## Как устроено
 
-\`\`\`text
+```text
 Школьный PDF
     ↓
 GitHub Actions
@@ -45,7 +45,7 @@ docs/schedule.json
 GitHub Pages
     ↓
 Веб-приложение / PWA
-\`\`\`
+```
 
 ## Технологии
 
@@ -63,22 +63,22 @@ GitHub Pages
 
 | Путь | Назначение |
 |---|---|
-| \`backend/app.py\` | Получение PDF и формирование JSON |
-| \`backend/test_app.py\` | Тесты backend |
-| \`docs/index.html\` | Интерфейс приложения |
-| \`docs/schedule.json\` | Опубликованные данные расписания |
-| \`docs/sw.js\` | Кэширование и offline fallback |
-| \`docs/manifest.webmanifest\` | Настройки PWA |
-| \`docs/icon.svg\` | Основная иконка приложения |
-| \`docs/preview.svg\` | Превью проекта |
-| \`tests/\` | Тесты frontend-инфраструктуры |
-| \`.github/workflows/\` | Автоматизация и CI |
+| `backend/app.py` | Получение PDF и формирование JSON |
+| `backend/test_app.py` | Тесты backend |
+| `docs/index.html` | Интерфейс приложения |
+| `docs/schedule.json` | Опубликованные данные расписания |
+| `docs/sw.js` | Кэширование и offline fallback |
+| `docs/manifest.webmanifest` | Настройки PWA |
+| `docs/icon.svg` | Основная иконка приложения |
+| `docs/preview.svg` | Превью проекта |
+| `tests/` | Тесты frontend-инфраструктуры |
+| `.github/workflows/` | Автоматизация и CI |
 
 ## Автоматизация
 
 - Обновление расписания запускается ежедневно в 18:00 по Москве.
 - Ручной запуск: [Update timetable](https://github.com/shoymean/school-timetable/actions/workflows/update-schedule.yml).
-- CI запускается при каждом push в \`main\`, Pull Request и вручную.
+- CI запускается при каждом push в `main`, Pull Request и вручную.
 
 ## Ссылки
 
