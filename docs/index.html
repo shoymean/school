@@ -251,7 +251,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
 window.addEventListener("online",()=>load());
 setInterval(()=>{if(!document.hidden)load()},5*60*1000);
 load();
-if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
+if("serviceWorker"in navigator){navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{});}
 </script>
 </body>
 </html>
