@@ -338,8 +338,7 @@ def main():
             except (TypeError, ValueError):
                 undated_days.append(item)
                 continue
-            if history_start <= parsed_date <= history_end:
-                days_by_date[raw_date] = item
+            days_by_date[raw_date] = item
         history = [days_by_date[key] for key in sorted(days_by_date)] + undated_days
 
         payload = {
