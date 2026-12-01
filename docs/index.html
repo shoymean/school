@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#050609">
 <meta name="description" content="Учебная неделя 9Г: расписание уроков, время и кабинеты. Актуальные данные обновляются каждый день.">
-<meta property="og:title" content="9Г — расписание">
+<meta property="og:title" content="9Г - расписание">
 <meta property="og:description" content="Уроки, время и кабинеты на одной странице.">
 <meta property="og:image" content="./preview.svg">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -17,7 +17,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="9Г">
-<title>9Г — расписание</title>
+<title>9Г - расписание</title>
 <style>
 :root{
  color-scheme:dark;
@@ -55,7 +55,6 @@ button{font:inherit}
 .nav .nav-cta:hover{border-color:var(--accent);color:var(--accent)}
 .hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:45px;padding:78px 0 68px;text-align:center}.hero>div:first-child{display:flex;flex-direction:column;align-items:center}.eyebrow{justify-content:center}
 .eyebrow{display:flex;align-items:center;gap:10px;color:var(--accent);font:10px/1.4 var(--mono);letter-spacing:.18em;text-transform:uppercase}
-.eyebrow:before{content:"";width:22px;height:1px;background:var(--accent)}
 h1{max-width:650px;margin:22px 0 18px;font-size:clamp(44px,5.2vw,64px);line-height:.98;letter-spacing:-.075em;font-weight:850}
 h1 span{color:var(--accent)}
 .hero-copy{max-width:440px;margin:0;color:var(--muted);font-size:15px;line-height:1.8}
@@ -598,7 +597,7 @@ body{overscroll-behavior-y:none}
 <div class="scroll-progress" aria-hidden="true"></div>
 <div class="shell">
 <header class="topbar">
- <a class="brand" href="./" aria-label="Расписание 9Г — главная">
+ <a class="brand" href="./" aria-label="Расписание 9Г - главная">
   <span class="brand-mark">9Г</span>
   <span class="brand-name">Расписание уроков<span class="brand-sub">УЧЕБНАЯ НЕДЕЛЯ / 9Г</span></span>
  </a>
@@ -608,7 +607,7 @@ body{overscroll-behavior-y:none}
  <div>
   <div class="eyebrow">РАСПИСАНИЕ / 9Г</div>
   <h1>Учебная неделя.<br><span>План каждого дня.</span></h1>
-  <p class="hero-copy">Всё необходимое для учебной недели — в одном месте. Выберите день, чтобы посмотреть уроки, время занятий и номера кабинетов. Расписание обновляется автоматически.</p>
+  <p class="hero-copy">Всё необходимое для учебной недели - в одном месте. Выберите день, чтобы посмотреть уроки, время занятий и номера кабинетов. Расписание обновляется автоматически.</p>
   <div class="hero-actions">
    <a class="btn btn-primary" href="#schedule-section">К расписанию <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
    <a class="btn" href="https://github.com/shoymean/school-timetable" target="_blank" rel="noopener noreferrer">О проекте ↗</a>
@@ -616,7 +615,7 @@ body{overscroll-behavior-y:none}
  </div>
  <div class="hero-art" aria-hidden="true">
   <div class="hero-art-frame">
-   <div class="art-top"><span class="art-lights"><i></i><i></i><i></i></span><span>НЕДЕЛЯ / КЛАСС 9Г</span><span>01—05</span></div>
+   <div class="art-top"><span class="art-lights"><i></i><i></i><i></i></span><span>НЕДЕЛЯ / КЛАСС 9Г</span><span>01-05</span></div>
    <div class="art-content">
     <div class="art-label">ПЛАН УЧЕБНОЙ НЕДЕЛИ</div>
     <div class="art-title">Время для <span>учёбы.</span></div>
@@ -633,7 +632,7 @@ body{overscroll-behavior-y:none}
  </div>
 </section>
 <section class="metrics" aria-label="О проекте">
- <div class="metric"><div class="metric-label">Учебная неделя</div><div class="metric-value">Понедельник — пятница</div></div>
+ <div class="metric"><div class="metric-label">Учебная неделя</div><div class="metric-value">Понедельник - пятница</div></div>
  <div class="metric"><div class="metric-label">Автообновление</div><div class="metric-value">Ежедневно · 18:30</div></div>
 </section>
 <section class="schedule-section" id="schedule-section">
@@ -683,7 +682,7 @@ const API="./schedule.json";
 const DAYS_SHORT={"Понедельник":"ПН","Вторник":"ВТ","Среда":"СР","Четверг":"ЧТ","Пятница":"ПТ","Суббота":"СБ","Воскресенье":"ВС"};
 let payload=null,selected=0,weekIndex=0;
 const $=id=>document.getElementById(id);
-const esc=s=>String(s??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc=s=>String(s??"-").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const SUBJECTS={"рус":"Русский язык","лит":"Литература","алг":"Алгебра","геом":"Геометрия","мат":"Математика","матем":"Математика","физ":"Физика","общ":"Обществознание","биол":"Биология","ист":"История","геог":"География","иняз":"Иностранный язык","инф":"Информатика","изо":"Изобразительное искусство","муз":"Музыка","труд":"Труд (технология)","ф-ра":"Физкультура","клч":"Классный час","обзр":"Основы безопасности и защиты Родины"};
 const fullName=s=>String(s??"").split(/\s*\/\s*/).map(x=>SUBJECTS[x.toLowerCase().replace(/[\s.]/g,"")]||x).join(" / ");
 const rules=new Intl.PluralRules("ru");
@@ -717,7 +716,7 @@ function renderCalendar(){
  const start=weeks[weekIndex],startDate=new Date(start+"T00:00:00Z");
  const endDate=new Date(startDate);endDate.setUTCDate(endDate.getUTCDate()+6);
  const fmt=d=>new Intl.DateTimeFormat("ru-RU",{day:"numeric",month:"long",timeZone:"UTC"}).format(d);
- $("week-label").textContent=fmt(startDate)+" — "+fmt(endDate);
+ $("week-label").textContent=fmt(startDate)+" - "+fmt(endDate);
  const daysInWeek=payload.days.filter(day=>weekStart(day.date)===start).length;
  $("week-hint").textContent=daysInWeek+" "+plural(daysInWeek,["день с расписанием","дня с расписанием","дней с расписанием"])+" · доступны только опубликованные даты";
  $("week-prev").disabled=weekIndex===0;
@@ -753,8 +752,8 @@ function render(){
  [...new Set(notices)].forEach(note=>html+='<div class="notice">'+esc(note)+'</div>');
  if(lessons.length){
   html+='<div class="table-head"><span>УРОК</span><span>ДИСЦИПЛИНА</span><span>НАЧАЛО / КОНЕЦ</span><span>АУДИТОРИЯ</span></div><div class="lesson-list">'+lessons.map((l,i)=>{
-   const time=isWeekend?"":(l.start&&l.end?esc(l.start)+" — "+esc(l.end):"Время не указано");
-   return '<article class="lesson" data-start="'+esc(l.start||"")+'" data-end="'+esc(l.end||"")+'"><span class="lesson-no">0'+esc(l.number)+'</span><span class="subject-wrap"><span class="subject">'+esc(fullName(l.subject))+'</span></span><span class="time">'+(time||"—")+'</span><span class="room">'+esc(l.room||"Не указан")+'</span></article>';
+   const time=isWeekend?"":(l.start&&l.end?esc(l.start)+" - "+esc(l.end):"Время не указано");
+   return '<article class="lesson" data-start="'+esc(l.start||"")+'" data-end="'+esc(l.end||"")+'"><span class="lesson-no">0'+esc(l.number)+'</span><span class="subject-wrap"><span class="subject">'+esc(fullName(l.subject))+'</span></span><span class="time">'+(time||"-")+'</span><span class="room">'+esc(l.room||"Не указан")+'</span></article>';
   }).join("")+'</div>';
  }else html+='<div class="empty">На выбранный день занятий нет.</div>';
  box.innerHTML=html;
