@@ -293,7 +293,6 @@ async function load(){
   if(!payload)$("schedule").innerHTML='<div class="empty">Расписание временно недоступно.</div>';
  }
 }
-$("refresh")?.addEventListener("click",load);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
 window.addEventListener("online",load);
 setInterval(()=>{if(!document.hidden)load()},5*60*1000);
