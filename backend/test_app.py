@@ -62,6 +62,11 @@ class BellScheduleTests(unittest.TestCase):
         self.assertTrue(successful_copy_is_fresh(fresh, now))
         self.assertFalse(successful_copy_is_fresh(expired, now))
 
+    def test_future_timestamp_is_not_accepted_as_fresh(self):
+        now = datetime(2026, 12, 1, 12, tzinfo=MOSCOW)
+        future = {"status": "ok", "updatedAt": (now + timedelta(days=1)).isoformat(), "days": [{}]}
+        self.assertFalse(successful_copy_is_fresh(future, now))
+
 
 class FallbackStateTests(unittest.TestCase):
     def test_failed_refresh_publishes_fresh_previous_copy_as_stale(self):
