@@ -93,6 +93,40 @@ h2{font-size:clamp(27px,4vw,38px);letter-spacing:-.055em;line-height:1.1;margin:
 @media(max-width:800px){.hero{grid-template-columns:1fr;gap:8px;padding:58px 0 35px}.hero-copy{max-width:580px}.hero-art{max-width:650px;margin:0 auto}.features{margin-bottom:58px}.hero-art img{max-height:370px;object-fit:contain}}
 @media(max-width:620px){body{padding:0 14px 32px}.topbar{height:70px}.hero{padding:49px 0 27px}h1{font-size:clamp(44px,12vw,66px)}.hero-copy{font-size:14px}.features{grid-template-columns:1fr;gap:9px;margin-bottom:49px}.feature{padding:14px}.feature-icon{flex-basis:34px;height:34px}.section-heading{display:block}.section-description{text-align:left;margin-top:9px}.panel{padding:16px;border-radius:20px}.panel-head{margin-bottom:17px}.daynav{gap:6px}.daynav button{padding:9px 10px}.daytop{align-items:flex-start}.daytitle{font-size:18px}.lesson{grid-template-columns:62px minmax(0,1fr);gap:6px 10px;padding:13px}.number{grid-row:1/3;align-self:center}.subject{font-size:13px}.meta{grid-column:2;justify-content:flex-start;gap:9px}.footer{display:block;text-align:center}.footer-links{justify-content:center;margin-top:10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Centered, low-contrast dark presentation */
+:root{
+ --bg:#05040a;--surface:#0b0912;--surface-2:#100d19;--surface-3:#171222;
+ --ink:#f4f1fa;--muted:#a19aac;--muted-2:#706a7c;--line:#282333;
+ --violet:#9275d6;--violet-2:#7050b8;--violet-3:#51358f;
+ --shadow:0 28px 90px #000000aa;
+}
+body{background:radial-gradient(ellipse at 50% 0%,#151020 0,transparent 42%),var(--bg)}
+.shell{width:min(900px,100%)}
+.topbar{justify-content:center}
+.brand{justify-content:center;text-align:center}
+.brand-mark{background:linear-gradient(145deg,#8065bd,#493276);box-shadow:0 8px 24px #49327633}
+.schedule-section{padding-top:38px}
+.section-heading{justify-content:center;text-align:center}
+.section-description{max-width:none;text-align:center;margin:10px 0 0}
+.panel{background:linear-gradient(145deg,#100d18,#090710);border-color:#292235}
+.panel-head{justify-content:center}
+.daynav{justify-content:center}
+.daytop{flex-direction:column;text-align:center;padding-bottom:18px}
+.count{align-self:center}
+.lesson{grid-template-columns:1fr;justify-items:center;text-align:center;gap:6px}
+.number{font-size:10px}
+.meta{justify-content:center;flex-wrap:wrap}
+.lesson:hover{transform:translateY(-1px)}
+.daynav button.active{background:linear-gradient(120deg,#8065bd,#59408f);box-shadow:0 5px 16px #49327633}
+.footer{justify-content:center;text-align:center}
+@media(max-width:620px){
+ .section-heading{display:flex}
+ .section-description{text-align:center}
+ .lesson{grid-template-columns:1fr}
+ .meta{grid-column:auto;justify-content:center}
+ .footer{display:flex}
+}
 </style>
 </head>
 <body>
@@ -102,7 +136,7 @@ h2{font-size:clamp(27px,4vw,38px);letter-spacing:-.055em;line-height:1.1;margin:
 </header>
 <main>
 <section class="schedule-section" id="schedule-section">
- <div class="section-heading"><div><h2>Расписание уроков</h2></div></div>
+ <div class="section-heading"><div><h2>Расписание уроков</h2><p class="section-description">План занятий на неделю</p></div></div>
  <div class="panel">
   <div class="panel-head"><div class="panel-label"><span class="live-dot"></span> Расписание 9Г</div></div>
   <nav class="daynav" id="days" aria-label="Дни расписания"></nav>
