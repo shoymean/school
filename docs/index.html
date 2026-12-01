@@ -127,6 +127,37 @@ body{background:radial-gradient(ellipse at 50% 0%,#151020 0,transparent 42%),var
  .meta{grid-column:auto;justify-content:center}
  .footer{display:flex}
 }
+
+/* Strictly centered layout across the entire page */
+body,.shell,.shell *{text-align:center}
+.topbar,.brand,.panel-head,.panel-label,.section-heading,.daytop,.footer,
+.footer-links,.meta,.status{justify-content:center;align-items:center}
+.topbar{display:flex}
+.brand{display:flex;flex-direction:column;gap:7px}
+.brand>span:last-child{display:flex;flex-direction:column;align-items:center}
+.schedule-section{margin-inline:auto}
+.section-heading>div{width:100%}
+.panel{margin-inline:auto}
+.panel-head{display:flex}
+.panel-label{width:100%}
+.daynav{justify-content:center;align-items:center}
+.daytop{display:flex;flex-direction:column}
+.daytop>div{width:100%}
+.count{align-self:center}
+.lesson-list{width:100%;margin-inline:auto}
+.lesson{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.lesson .meta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;width:100%}
+.lesson .subject,.lesson .number,.lesson .time,.lesson .room{width:100%;text-align:center}
+.empty,.note,.status,.footer{margin-left:auto;margin-right:auto;text-align:center}
+.note{justify-content:center}
+.footer{display:flex;flex-direction:column}
+.footer-links{display:flex;flex-wrap:wrap}
+@media(max-width:620px){
+ .topbar{justify-content:center}
+ .footer{display:flex;flex-direction:column}
+ .lesson{display:flex;flex-direction:column}
+ .lesson .meta{grid-column:auto}
+}
 </style>
 </head>
 <body>
