@@ -149,116 +149,112 @@ def parse_schedule(pdf_bytes):
     if not pdf_bytes.startswith(b"%PDF"):
         raise RuntimeError("Полученный файл не имеет сигнатуру PDF.")
     doc = fitz.open(stream=pdf_bytes, filetype="pdf")
-    if len(doc) > MAX_PDF_PAGES:
-        close = getattr(doc, "close", None)
-        if callable(close):
-            close()
-        raise RuntimeError(f"PDF содержит больше {MAX_PDF_PAGES} страниц.")
-    for page in doc:
-        words = sorted(page.get_text("words"), key=lambda item: (item[1], item[0]))
-        header = next((w for w in words if re.fullmatch(CLASS_NAME, w[4], re.I)), None)
-        if not header:
-            continue
-
-        page_text = page.get_text("text", sort=True)
-        warnings = []
-        date_match = re.search(
-            r"на\s+(\d{1,2})\s+(" + "|".join(MONTHS) + r")\s+(\d{4})", page_text, re.I)
-        schedule_date = None
-        if date_match:
-            day_number, month_name, year = date_match.groups()
-            try:
-                schedule_date = date(int(year), MONTHS[month_name.lower()], int(day_number))
-            except ValueError as exc:
-                raise RuntimeError("В PDF указана некорректная дата расписания.") from exc
-        else:
-            warnings.append("В PDF не указана дата расписания.")
-
-        weekday = next((n for n in WEEKDAYS if re.search(n, page_text, re.I)), None)
-        if weekday and schedule_date and schedule_date.weekday() != WEEKDAY_INDEX[weekday.lower()]:
-            warnings.append("Дата и день недели в PDF не совпадают.")
-        if not weekday and schedule_date:
-            weekday = WEEKDAYS[schedule_date.weekday()]
-            warnings.append("День недели определён по дате, указанной в PDF.")
-
-        schedule_day = weekday if weekday else schedule_date
-        header_y = header[1]
-        col_x0 = header[0] - COL_LEFT_PAD
-        col_x1 = header[0] + COL_WIDTH
-        in_table = lambda w: header_y + 8 < w[1] < page.rect.height - 8
-        lesson_words = [w for w in words if in_table(w) and col_x0 <= w[0] < col_x1]
-        number_words = [
-            w for w in words
-            if in_table(w) and NUMBER_X[0] <= w[0] < NUMBER_X[1]
-            and re.fullmatch(r"\d{1,2}", w[4])
-        ]
-
-        rows = []
-        for word in lesson_words:
-            if not rows or abs(rows[-1]["y"] - word[1]) > 2.0:
-                rows.append({"y": word[1], "words": []})
-            rows[-1]["words"].append(word)
-
-        by_number = {}
-        for row in rows:
-            row_words = sorted(row["words"], key=lambda w: w[0])
-            subject_words, rooms = [], []
-            for word in row_words:
-                token = word[4].strip()
-                if re.fullmatch(r"\d{2,4}[А-ЯA-Z]?", token):
-                    rooms.append(token)
-                else:
-                    subject_words.append(word)
-
-            subject, previous_x1 = "", None
-            for word in subject_words:
-                if subject and previous_x1 is not None and word[0] - previous_x1 > 4.0:
-                    subject += " "
-                subject += word[4].strip()
-                previous_x1 = word[2]
-            subject = re.sub(r"\s+", " ", subject).strip()
-            if not subject:
+    try:
+        if len(doc) > MAX_PDF_PAGES:
+            raise RuntimeError(f"PDF содержит больше {MAX_PDF_PAGES} страниц.")
+        for page in doc:
+            words = sorted(page.get_text("words"), key=lambda item: (item[1], item[0]))
+            header = next((w for w in words if re.fullmatch(CLASS_NAME, w[4], re.I)), None)
+            if not header:
                 continue
 
-            nearest = min(number_words, key=lambda w: abs(w[1] - row["y"]), default=None)
-            if not nearest or abs(nearest[1] - row["y"]) > NUMBER_TOLERANCE:
-                raise RuntimeError(f"Для урока «{subject}» не найден номер в таблице.")
-            number = int(nearest[4])
-            entry = by_number.setdefault(number, {"subjects": [], "rooms": []})
-            entry["subjects"].append(subject)
-            entry["rooms"].extend(rooms)
+            page_text = page.get_text("text", sort=True)
+            warnings = []
+            date_match = re.search(
+                r"на\s+(\d{1,2})\s+(" + "|".join(MONTHS) + r")\s+(\d{4})", page_text, re.I)
+            schedule_date = None
+            if date_match:
+                day_number, month_name, year = date_match.groups()
+                try:
+                    schedule_date = date(int(year), MONTHS[month_name.lower()], int(day_number))
+                except ValueError as exc:
+                    raise RuntimeError("В PDF указана некорректная дата расписания.") from exc
+            else:
+                warnings.append("В PDF не указана дата расписания.")
 
-        if not by_number:
-            raise RuntimeError(f"В ежедневном PDF не найдены уроки {CLASS_NAME}.")
+            weekday = next((n for n in WEEKDAYS if re.search(n, page_text, re.I)), None)
+            if weekday and schedule_date and schedule_date.weekday() != WEEKDAY_INDEX[weekday.lower()]:
+                warnings.append("Дата и день недели в PDF не совпадают.")
+            if not weekday and schedule_date:
+                weekday = WEEKDAYS[schedule_date.weekday()]
+                warnings.append("День недели определён по дате, указанной в PDF.")
 
-        lessons = []
-        for number, entry in by_number.items():
-            subjects = list(dict.fromkeys(entry["subjects"]))
-            rooms = list(dict.fromkeys(entry["rooms"]))
-            start_time, end_time = lesson_time(schedule_day, number)
-            lessons.append({
-                "number": number, "start": start_time, "end": end_time,
-                "subject": " / ".join(subjects), "room": "/".join(rooms) or None,
-            })
-        lessons.sort(key=lambda lesson: lesson["number"])
-        weekday_index = weekday_number(weekday)
-        result = [{
-            "date": schedule_date.isoformat() if schedule_date else None,
-            "weekday": weekday,
-            "isSchoolDay": weekday_index not in (5, 6),
-            "warnings": warnings,
-            "lessons": lessons,
-        }]
+            schedule_day = weekday if weekday else schedule_date
+            header_y = header[1]
+            col_x0 = header[0] - COL_LEFT_PAD
+            col_x1 = header[0] + COL_WIDTH
+            in_table = lambda w: header_y + 8 < w[1] < page.rect.height - 8
+            lesson_words = [w for w in words if in_table(w) and col_x0 <= w[0] < col_x1]
+            number_words = [
+                w for w in words
+                if in_table(w) and NUMBER_X[0] <= w[0] < NUMBER_X[1]
+                and re.fullmatch(r"\d{1,2}", w[4])
+            ]
+
+            rows = []
+            for word in lesson_words:
+                if not rows or abs(rows[-1]["y"] - word[1]) > 2.0:
+                    rows.append({"y": word[1], "words": []})
+                rows[-1]["words"].append(word)
+
+            by_number = {}
+            for row in rows:
+                row_words = sorted(row["words"], key=lambda w: w[0])
+                subject_words, rooms = [], []
+                for word in row_words:
+                    token = word[4].strip()
+                    if re.fullmatch(r"\d{2,4}[А-ЯA-Z]?", token):
+                        rooms.append(token)
+                    else:
+                        subject_words.append(word)
+
+                subject, previous_x1 = "", None
+                for word in subject_words:
+                    if subject and previous_x1 is not None and word[0] - previous_x1 > 4.0:
+                        subject += " "
+                    subject += word[4].strip()
+                    previous_x1 = word[2]
+                subject = re.sub(r"\s+", " ", subject).strip()
+                if not subject:
+                    continue
+
+                nearest = min(number_words, key=lambda w: abs(w[1] - row["y"]), default=None)
+                if not nearest or abs(nearest[1] - row["y"]) > NUMBER_TOLERANCE:
+                    raise RuntimeError(f"Для урока «{subject}» не найден номер в таблице.")
+                number = int(nearest[4])
+                entry = by_number.setdefault(number, {"subjects": [], "rooms": []})
+                entry["subjects"].append(subject)
+                entry["rooms"].extend(rooms)
+
+            if not by_number:
+                raise RuntimeError(f"В ежедневном PDF не найдены уроки {CLASS_NAME}.")
+
+            lessons = []
+            for number, entry in by_number.items():
+                subjects = list(dict.fromkeys(entry["subjects"]))
+                rooms = list(dict.fromkeys(entry["rooms"]))
+                start_time, end_time = lesson_time(schedule_day, number)
+                lessons.append({
+                    "number": number, "start": start_time, "end": end_time,
+                    "subject": " / ".join(subjects), "room": "/".join(rooms) or None,
+                })
+            lessons.sort(key=lambda lesson: lesson["number"])
+            weekday_index = weekday_number(weekday)
+            result = [{
+                "date": schedule_date.isoformat() if schedule_date else None,
+                "weekday": weekday,
+                "isSchoolDay": weekday_index not in (5, 6),
+                "warnings": warnings,
+                "lessons": lessons,
+            }]
+            return result
+
+        raise RuntimeError(f"В PDF не найдена страница с расписанием {CLASS_NAME}.")
+
+    finally:
         close = getattr(doc, "close", None)
         if callable(close):
             close()
-        return result
-
-    close = getattr(doc, "close", None)
-    if callable(close):
-        close()
-    raise RuntimeError(f"В PDF не найдена страница с расписанием {CLASS_NAME}.")
-
 
 def fetch_pdf(attempts=3, delay=20):
     """Поиск и скачивание PDF с повторами: Google Drive иногда отвечает сбоем."""
@@ -300,7 +296,8 @@ def successful_copy_is_fresh(payload, now):
         updated = datetime.fromisoformat(payload["updatedAt"])
         if updated.tzinfo is None:
             updated = updated.replace(tzinfo=MOSCOW)
-        return now - updated.astimezone(MOSCOW) <= timedelta(days=MAX_STALE_DAYS)
+        age = now - updated.astimezone(MOSCOW)
+        return timedelta(0) <= age <= timedelta(days=MAX_STALE_DAYS)
     except (KeyError, TypeError, ValueError):
         return False
 
