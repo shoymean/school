@@ -512,7 +512,7 @@ function renderCalendar(){
  const fmt=d=>new Intl.DateTimeFormat("ru-RU",{day:"numeric",month:"long",timeZone:"UTC"}).format(d);
  $("week-label").textContent=fmt(startDate)+" — "+fmt(endDate);
  const daysInWeek=payload.days.filter(day=>weekStart(day.date)===start).length;
- $("week-hint").textContent=daysInWeek+" "+plural(daysInWeek,["день с расписанием","дня с расписанием","дней с расписанием"])+" · остальные даты пока не опубликованы";
+ $("week-hint").textContent=daysInWeek+" "+plural(daysInWeek,["день с расписанием","дня с расписанием","дней с расписанием"])+" · доступны только опубликованные даты";
  $("week-prev").disabled=weekIndex===0;
  $("week-next").disabled=weekIndex===weeks.length-1;
  $("week-prev").onclick=()=>{if(weekIndex>0){const target=weeks[weekIndex-1];selected=payload.days.findIndex(day=>weekStart(day.date)===target);render()}};
