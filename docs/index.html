@@ -249,6 +249,25 @@ button:focus-visible,a:focus-visible{outline:2px solid #b5cce2;outline-offset:3p
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 
+
+/* Финальное выравнивание блока расписания */
+.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+.section-head,.section-head>div{width:100%;align-items:center;text-align:center}
+.section-head h2,.section-caption{text-align:center}
+.panel-top{flex-direction:column;justify-content:center;align-items:center;gap:7px;text-align:center}
+.panel-name{justify-content:center;text-align:center}
+.panel-code{text-align:center}
+.daynav{justify-content:center;flex-wrap:wrap;overflow:visible}
+.day-summary{justify-content:center;text-align:center}
+.day-summary>div,.day-title,.day-date{text-align:center}
+@media(max-width:620px){
+ .metrics{grid-template-columns:1fr}
+ .metric:last-child{grid-column:auto}
+ .panel-top{padding:17px 12px}
+ .daynav{justify-content:center;gap:7px;padding-left:10px;padding-right:10px}
+ .daynav button{min-width:76px}
+}
+
 </style>
 </head>
 <body>
@@ -290,8 +309,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #b5cce2;outline-offset:3p
 </section>
 <section class="metrics" aria-label="О проекте">
  <div class="metric"><div class="metric-label">Учебная неделя</div><div class="metric-value">Понедельник — пятница</div></div>
- <div class="metric"><div class="metric-label">Доступ к плану</div><div class="metric-value">Круглосуточно</div></div>
- <div class="metric"><div class="metric-label">Автообновление</div><div class="metric-value">Ежедневно · 16:30 МСК</div></div>
+ <div class="metric"><div class="metric-label">Автообновление</div><div class="metric-value">Ежедневно · 18:30</div></div>
 </section>
 <section class="schedule-section" id="schedule-section">
  <div class="section-head">
