@@ -565,8 +565,12 @@ async function load(){
   payload=next;
   checkScheduleChanges(payload);
   if(payload.days.length&&!window.__scheduleInitialized){
-   const today=payload.days.findIndex(day=>day.date===todayMsk());
-   selected=today>=0?today:0;
+   const today=todayMsk(),todayValue=Date.parse(today+"T00:00:00Z");
+   const dated=payload.days.map((day,index)=>({index,date:day.date,distance:Math.abs(Date.parse((day.date||"") +"T00:00:00Z")-todayValue)}))
+    .filter(item=>item.date&&Number.isFinite(item.distance));
+   const nearest=dated.sort((a,b)=>a.distance-b.distance)[0];
+   selected=payload.days.findIndex(day=>day.date===today);
+   if(selected<0)selected=nearest?.index??0;
    window.__scheduleInitialized=true;
   }else selected=Math.min(selected,Math.max(0,payload.days.length-1));
   render();
