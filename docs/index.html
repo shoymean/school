@@ -435,6 +435,24 @@ body{overscroll-behavior-y:none}
  .daynav button small{font-size:12px}
 }
 
+
+/* Центрируем диапазон недели и подпись независимо от ширины соседних кнопок */
+.calendar-bar{position:relative}
+.calendar-info{
+ position:absolute;
+ left:50%;
+ top:50%;
+ transform:translate(-50%,-50%);
+ width:max-content;
+ max-width:calc(100% - 190px);
+}
+.calendar-info strong,.calendar-info span{text-align:center}
+@media(max-width:620px){
+ .calendar-info{max-width:calc(100% - 150px)}
+ .calendar-info strong{font-size:11px}
+ .calendar-info span{font-size:8px;line-height:1.45}
+}
+
 </style>
 </head>
 <body>
