@@ -250,6 +250,28 @@ button:focus-visible,a:focus-visible{outline:2px solid #b5cce2;outline-offset:3p
 }
 
 
+/* Центрирование сводки выбранного дня */
+.day-summary{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
+ text-align:center;
+}
+.day-summary>div:first-child{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ width:100%;
+ text-align:center;
+}
+.day-date,.day-title{text-align:center}
+.lesson-count{align-self:center}
+@media(max-width:620px){
+ .day-summary{flex-direction:column;gap:9px}
+}
+
 /* Финальное выравнивание блока расписания */
 .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
 .section-head,.section-head>div{width:100%;align-items:center;text-align:center}
