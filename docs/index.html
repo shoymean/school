@@ -111,7 +111,6 @@ h2{margin:8px 0 0;font-size:clamp(28px,4vw,42px);line-height:1.05;letter-spacing
 .lesson-list{padding:0 12px 13px}
 .lesson{min-height:67px;padding:11px 10px;border-top:1px solid #273029;border-radius:8px;transition:background .18s}
 .lesson:hover{background:#9aafc508}
-.lesson.first{background:linear-gradient(90deg,#9aafc512,transparent 75%)}
 .lesson-no{color:var(--accent);font:10px var(--mono)}
 .subject{font-size:13px;font-weight:750;overflow-wrap:anywhere}
 .time,.room{color:var(--muted);font:10px var(--mono);white-space:nowrap}
@@ -186,7 +185,6 @@ h2{font-size:clamp(32px,4.2vw,46px);line-height:1.12}
 .lesson-list{padding:0 14px 16px}
 .lesson{border-color:#263545;min-height:72px}
 .lesson:hover{background:#a9bfd50b}
-.lesson.first{background:linear-gradient(90deg,#a9bfd51a,transparent 85%);border-left:2px solid #91aac3}
 .lesson-no{color:#b6c9dc;font-size:11px}
 .subject{font-size:15px;color:#edf2f7}
 .time,.room{font-size:11px;color:#b0bdca}
@@ -609,7 +607,7 @@ function render(){
  if(lessons.length){
   html+='<div class="table-head"><span>УРОК</span><span>ДИСЦИПЛИНА</span><span>НАЧАЛО / КОНЕЦ</span><span>АУДИТОРИЯ</span></div><div class="lesson-list">'+lessons.map((l,i)=>{
    const time=isWeekend?"":(l.start&&l.end?esc(l.start)+" — "+esc(l.end):"Время не указано");
-   return '<article class="lesson '+(i===0?"first":"")+'" data-start="'+esc(l.start||"")+'" data-end="'+esc(l.end||"")+'"><span class="lesson-no">0'+esc(l.number)+'</span><span class="subject-wrap"><span class="subject">'+esc(fullName(l.subject))+'</span></span><span class="time">'+(time||"—")+'</span><span class="room">'+esc(l.room||"Не указан")+'</span></article>';
+   return '<article class="lesson '+""+'" data-start="'+esc(l.start||"")+'" data-end="'+esc(l.end||"")+'"><span class="lesson-no">0'+esc(l.number)+'</span><span class="subject-wrap"><span class="subject">'+esc(fullName(l.subject))+'</span></span><span class="time">'+(time||"—")+'</span><span class="room">'+esc(l.room||"Не указан")+'</span></article>';
   }).join("")+'</div>';
  }else html+='<div class="empty">На выбранный день занятий нет.</div>';
  box.innerHTML=html;
