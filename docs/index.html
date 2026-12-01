@@ -451,6 +451,139 @@ body{overscroll-behavior-y:none}
  .calendar-info span{font-size:8px;line-height:1.45}
 }
 
+
+/* Финальная геометрия календаря и заголовков */
+.panel-top{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:7px;
+ padding:20px 16px;
+ text-align:center;
+}
+.panel-name{display:flex;align-items:center;justify-content:center;gap:10px;text-align:center}
+.panel-code{display:block;text-align:center}
+.calendar-bar{
+ display:grid;
+ grid-template-columns:42px minmax(0,1fr) 42px;
+ grid-template-areas:
+  "prev info next"
+  "notify notify notify";
+ align-items:center;
+ justify-items:stretch;
+ gap:10px 12px;
+ width:100%;
+ padding:16px 18px 8px;
+}
+#week-prev{grid-area:prev}
+#week-next{grid-area:next}
+.calendar-info{
+ position:static;
+ grid-area:info;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:4px;
+ width:100%;
+ max-width:none;
+ min-width:0;
+ transform:none;
+ text-align:center;
+}
+.calendar-info strong{
+ display:block;
+ width:100%;
+ font-size:14px;
+ line-height:1.35;
+ text-align:center;
+ overflow-wrap:anywhere;
+}
+.calendar-info span{
+ display:block;
+ width:100%;
+ font:10px/1.5 var(--mono);
+ color:var(--muted-2);
+ text-align:center;
+}
+.notify-toggle{
+ grid-area:notify;
+ justify-self:center;
+ min-height:38px;
+ max-width:100%;
+ padding:0 16px;
+ white-space:normal;
+ text-align:center;
+}
+.daynav{
+ display:grid!important;
+ grid-template-columns:repeat(7,minmax(0,1fr))!important;
+ align-items:stretch;
+ justify-items:stretch;
+ gap:8px;
+ width:100%;
+ padding:15px 18px 17px;
+ overflow:visible;
+}
+.daynav button{
+ display:flex!important;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:5px;
+ width:100%;
+ min-width:0!important;
+ max-width:none;
+ min-height:62px;
+ margin:0;
+ padding:8px 2px;
+ text-align:center;
+}
+.daynav button span,.daynav button small{
+ display:block;
+ width:100%;
+ text-align:center;
+ white-space:nowrap;
+}
+.daynav button span{font:10px/1.2 var(--mono)}
+.daynav button small{font:800 14px/1.2 var(--sans)}
+.day-summary{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:9px;
+ width:100%;
+ padding:20px 14px 15px;
+ text-align:center;
+}
+.day-summary>div:first-child{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ width:100%;
+ text-align:center;
+}
+.day-date,.day-title,.lesson-count{text-align:center}
+@media(max-width:620px){
+ .panel-top{padding:17px 12px}
+ .calendar-bar{
+  grid-template-columns:34px minmax(0,1fr) 34px;
+  gap:8px;
+  padding:13px 10px 7px;
+ }
+ .calendar-info{max-width:none}
+ .calendar-info strong{font-size:12px}
+ .calendar-info span{font-size:8px;line-height:1.5}
+ .calendar-arrow{min-height:36px}
+ .notify-toggle{min-height:36px;padding:0 12px;font-size:9px}
+ .daynav{gap:5px;padding:12px 10px 14px}
+ .daynav button{min-height:56px;padding:7px 1px}
+ .daynav button span{font-size:8px}
+ .daynav button small{font-size:12px}
+}
+
 </style>
 </head>
 <body>
