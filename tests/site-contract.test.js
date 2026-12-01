@@ -10,6 +10,11 @@ const exists = file => fs.existsSync(path.join(root, file));
 test("site entry point references its required app assets", () => {
   const html = read("docs/index.html");
   for (const fragment of [
+    'let payload=null,selected=0,weekIndex=0,loadSequence=0,activeLoadController=null;',
+    'const requestId=++loadSequence;',
+    'signal:controller.signal',
+    'requestId!==loadSequence',
+    'const esc=s=>String(s??"-").replace(/[&<>"\']/g',
     '<html lang="ru">',
     '<link rel="manifest" href="./manifest.webmanifest">',
     'const API="./schedule.json";',
