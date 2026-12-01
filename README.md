@@ -8,10 +8,6 @@
 
 <p>
   <a href="https://shoymean.github.io/school-timetable/"><strong>ОТКРЫТЬ РАСПИСАНИЕ</strong></a>
-  &nbsp;·&nbsp;
-  <a href="https://github.com/shoymean/school-timetable/actions/workflows/update-schedule.yml">ОБНОВЛЕНИЕ ДАННЫХ</a>
-  &nbsp;·&nbsp;
-  <a href="https://github.com/shoymean/school-timetable/actions/workflows/test.yml">ПРОВЕРКИ ПРОЕКТА</a>
 </p>
 
 <img src="docs/preview.svg" alt="Тёмное оформление приложения расписания 9Г" width="100%">
@@ -33,6 +29,12 @@
 - Установка как PWA и офлайн-доступ.
 - Автоматическое выделение текущего урока по времени.
 - Автоматические проверки Python, JavaScript и Service Worker.
+
+---
+
+## Обратная связь
+
+Нашли ошибку или есть предложение? Напишите в Telegram: [@ozafi](https://t.me/ozafi).
 
 ---
 
