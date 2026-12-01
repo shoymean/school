@@ -1,4 +1,4 @@
-const CACHE = "timetable-9g-v24";
+const CACHE = "timetable-9g-v25";
 const GOOD_CACHE = "timetable-9g-last-good-v1";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./hero.svg", "./preview.svg"];
 const SCHEDULE_URL = new URL("./schedule.json", self.registration.scope).href;
