@@ -594,10 +594,21 @@ function moscowClock(){
  const get=type=>parts.find(part=>part.type===type)?.value||"00";
  return get("hour")+":"+get("minute");
 }
+function timeToMinutes(value){
+ const match=String(value||"").match(/^(\\d{1,2}):(\\d{2})$/);
+ if(!match)return null;
+ const hours=Number(match[1]),minutes=Number(match[2]);
+ return hours<=23&&minutes<=59?hours*60+minutes:null;
+}
 function updateCurrentLesson(){
- const today=todayMsk(),now=moscowClock(),day=payload?.days?.[selected];
+ const today=todayMsk(),parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Moscow",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
+ const now=timeToMinutes((parts.find(part=>part.type==="hour")?.value||"00")+":"+(parts.find(part=>part.type==="minute")?.value||"00"));
+ const day=payload?.days?.[selected],lessons=day?.lessons||[];
+ const lastEnd=Math.max(-1,...lessons.map(lesson=>timeToMinutes(lesson.end)).filter(value=>value!==null));
+ const schoolDayIsOver=lastEnd>=0&&now>=lastEnd;
  document.querySelectorAll("#schedule .lesson").forEach(el=>{
-  const active=!!day&&day.date===today&&el.dataset.start&&el.dataset.end&&now>=el.dataset.start&&now<el.dataset.end;
+  const start=timeToMinutes(el.dataset.start),end=timeToMinutes(el.dataset.end);
+  const active=!!day&&day.date===today&&!schoolDayIsOver&&start!==null&&end!==null&&now>=start&&now<end;
   el.classList.toggle("current",!!active);
   const wrap=el.querySelector(".subject-wrap");
   let badge=wrap?.querySelector(".current-badge");
