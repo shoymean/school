@@ -3,6 +3,20 @@ const GOOD_CACHE = "timetable-9g-last-good-v1";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./hero.svg", "./preview.svg"];
 const SCHEDULE_URL = new URL("./schedule.json", self.registration.scope).href;
 const MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+const MAX_FUTURE_SKEW_MS = 5 * 60 * 1000;
+
+function hasScheduleShape(data) {
+  return !!data && typeof data === "object" && Array.isArray(data.days) &&
+    data.days.length > 0 && data.days.every(day => day && Array.isArray(day.lessons) &&
+      day.lessons.every(lesson => lesson && Number.isInteger(Number(lesson.number)) &&
+        typeof lesson.subject === "string"));
+}
+
+function isFreshTimestamp(value) {
+  const updated = Date.parse(value || "");
+  const age = Date.now() - updated;
+  return Number.isFinite(updated) && age >= -MAX_FUTURE_SKEW_MS && age <= MAX_AGE_MS;
+}
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -16,8 +30,7 @@ self.addEventListener("activate", event => {
       if (saved) {
         const data = await saved.clone().json();
         const updated = Date.parse(data.updatedAt || "");
-        if (data.status === "ok" && Array.isArray(data.days) && data.days.length &&
-            Number.isFinite(updated) && Date.now() - updated <= MAX_AGE_MS) {
+        if (data.status === "ok" && hasScheduleShape(data) && isFreshTimestamp(data.updatedAt)) {
           const good = await caches.open(GOOD_CACHE);
           await good.put(SCHEDULE_URL, saved);
         }
@@ -42,9 +55,7 @@ async function lastGoodResponse(source, message) {
   if (!saved) return null;
   try {
     const data = await saved.clone().json();
-    const updated = Date.parse(data.updatedAt || "");
-    if (data.status !== "ok" || !Array.isArray(data.days) || !data.days.length ||
-        !Number.isFinite(updated) || Date.now() - updated > MAX_AGE_MS) {
+    if (data.status !== "ok" || !hasScheduleShape(data) || !isFreshTimestamp(data.updatedAt)) {
       await cache.delete(SCHEDULE_URL);
       return null;
     }
@@ -68,12 +79,11 @@ self.addEventListener("fetch", event => {
         if (response.ok) {
           let data;
           try { data = await response.clone().json(); } catch { data = null; }
-          if (data && data.status === "ok" && Array.isArray(data.days) && data.days.length &&
-              data.days.every(day => Array.isArray(day.lessons))) {
+          if (data && data.status === "ok" && hasScheduleShape(data) && isFreshTimestamp(data.updatedAt)) {
             await goodCache.put(SCHEDULE_URL, response.clone());
             return response;
           }
-          if (data && data.status === "stale" && Array.isArray(data.days) && data.days.length) return response;
+          if (data && data.status === "stale" && hasScheduleShape(data) && isFreshTimestamp(data.updatedAt)) return response;
           const fallback = await lastGoodResponse("last-good-cache", "Обновление не удалось. Показана последняя успешная копия.");
           return fallback || response;
         }
