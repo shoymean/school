@@ -125,6 +125,27 @@ h2{margin:8px 0 0;font-size:clamp(28px,4vw,42px);line-height:1.05;letter-spacing
 .footer-links{display:flex;align-items:center;gap:16px}
 .footer a{color:var(--muted);text-decoration:none}
 .footer a:hover{color:var(--accent)}
+.footer-contact{
+ display:flex;flex-direction:column;align-items:center;gap:9px;
+ width:min(680px,100%);margin:34px auto 0;padding:22px 24px;
+ border:1px solid #526b84;border-radius:15px;
+ background:linear-gradient(145deg,#142131,#0b111a);
+ box-shadow:0 16px 42px #0005,0 0 0 1px #a9bfd50b inset;
+ text-align:center;
+}
+.footer-contact strong{font-size:clamp(15px,2vw,18px);font-weight:800;letter-spacing:-.025em;color:var(--ink)}
+.footer-contact p{margin:0;color:#b8c5d3;font-size:13px;line-height:1.7}
+.footer-contact a{color:#d6e5f3;font-weight:850;text-decoration:underline;text-decoration-color:#829db8;text-underline-offset:4px}
+.owner-refresh{display:flex;flex-direction:column;align-items:center;gap:8px;margin:18px auto 0}
+.owner-refresh .btn{border-color:#718ba5;background:#172536;color:#e7f0f8}
+.owner-refresh .btn:hover{border-color:#b5cce2;background:#21344a}
+.owner-refresh small{max-width:420px;color:var(--muted-2);font:9px/1.6 var(--mono);text-align:center}
+@media(max-width:620px){
+ .footer-contact{margin-top:25px;padding:19px 15px}
+ .footer-contact p{font-size:12px}
+ .owner-refresh{width:100%}
+ .owner-refresh .btn{width:100%;max-width:360px}
+}
 @media(max-width:800px){.hero{grid-template-columns:1fr;gap:36px;padding:58px 0 52px}.hero-copy{max-width:550px}.hero-art{max-width:610px;width:100%;margin:0 auto}.metrics{margin-bottom:55px}}
 @media(max-width:620px){
  body{padding:0 14px 30px}.topbar{height:68px}.nav{gap:12px}.nav a{font-size:10px}.nav .nav-cta{padding:8px 9px}
@@ -642,11 +663,18 @@ body{overscroll-behavior-y:none}
  <div class="statusline" id="status" role="status" aria-live="polite">Проверяем актуальность данных…</div>
 </section>
 </main>
+<section class="footer-contact" aria-label="Обратная связь">
+ <strong>Нашли ошибку или есть предложение?</strong>
+ <p>Напишите в Telegram: <a href="https://t.me/ozafi" target="_blank" rel="noopener noreferrer">@ozafi</a>.</p>
+</section>
+<div class="owner-refresh">
+ <a class="btn" href="https://github.com/shoymean/school-timetable/actions/workflows/update-schedule.yml" target="_blank" rel="noopener noreferrer" aria-label="Открыть ручное обновление расписания в GitHub Actions">↻ Ручное обновление · для владельца</a>
+ <small>Запуск обновления доступен только пользователям с правами на репозиторий GitHub.</small>
+</div>
 <footer class="footer">
  <span>9Г · УЧЕБНАЯ НЕДЕЛЯ</span>
  <div class="footer-links">
   <a href="https://github.com/shoymean/school-timetable" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
-  <a href="https://t.me/ozafi" target="_blank" rel="noopener noreferrer">СВЯЗЬ / TELEGRAM @OZAFI ↗</a>
  </div>
 </footer>
 </div>
