@@ -33,7 +33,7 @@
 
 ## Как работает проект
 
-\`\`\`text
+```text
 Школьный PDF
     |
     v
@@ -50,7 +50,7 @@ GitHub Pages
     |
     v
 Веб-приложение
-\`\`\`
+```
 
 ## Технологии
 
@@ -68,21 +68,21 @@ GitHub Pages
 
 | Путь | Назначение |
 |---|---|
-| \`backend/app.py\` | Загрузка PDF и формирование расписания |
-| \`backend/test_app.py\` | Тесты backend |
-| \`docs/index.html\` | Страница приложения |
-| \`docs/schedule.json\` | Актуальные данные расписания |
-| \`docs/sw.js\` | Кэширование и офлайн-режим |
-| \`docs/manifest.webmanifest\` | Настройки PWA |
-| \`docs/icon.svg\` | Иконка приложения |
-| \`docs/hero.svg\` | Иллюстрация главной страницы |
-| \`docs/preview.svg\` | Обложка репозитория |
+| `backend/app.py` | Загрузка PDF и формирование расписания |
+| `backend/test_app.py` | Тесты backend |
+| `docs/index.html` | Страница приложения |
+| `docs/schedule.json` | Актуальные данные расписания |
+| `docs/sw.js` | Кэширование и офлайн-режим |
+| `docs/manifest.webmanifest` | Настройки PWA |
+| `docs/icon.svg` | Иконка приложения |
+| `docs/hero.svg` | Иллюстрация главной страницы |
+| `docs/preview.svg` | Обложка репозитория |
 
 ## Обновление и проверки
 
 - Автоматическое обновление расписания — ежедневно в 18:00 по московскому времени.
 - [Запустить обновление вручную](https://github.com/shoymean/school-timetable/actions/workflows/update-schedule.yml).
-- Проверки запускаются при каждом push в \`main\`, Pull Request и вручную.
+- Проверки запускаются при каждом push в `main`, Pull Request и вручную.
 
 ## Ссылки
 
