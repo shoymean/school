@@ -128,3 +128,36 @@ test("last-known-good data older than seven days is rejected", async () => {
   assert.equal(data.status, "unavailable");
   assert.deepEqual(data.days, []);
 });
+
+test("future-dated schedules are not stored as last-known-good data", async () => {
+  let calls = 0;
+  const future = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
+  const worker = createWorker(async () => {
+    calls++;
+    if (calls === 1) return new Response(JSON.stringify(goodSchedule(future)), {status: 200});
+    throw new Error("offline");
+  });
+  await worker.request();
+  const response = await worker.request("/schedule.json?v=2");
+  const data = await response.json();
+  assert.equal(data.status, "unavailable");
+  assert.deepEqual(data.days, []);
+});
+
+test("malformed lesson data is not stored as last-known-good data", async () => {
+  let calls = 0;
+  const worker = createWorker(async () => {
+    calls++;
+    if (calls === 1) {
+      const malformed = goodSchedule();
+      malformed.days[0].lessons[0].subject = null;
+      return new Response(JSON.stringify(malformed), {status: 200});
+    }
+    throw new Error("offline");
+  });
+  await worker.request();
+  const response = await worker.request("/schedule.json?v=2");
+  const data = await response.json();
+  assert.equal(data.status, "unavailable");
+  assert.deepEqual(data.days, []);
+});
