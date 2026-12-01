@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0a0d0c">
+<meta name="theme-color" content="#050609">
 <meta name="description" content="Расписание 9Г — уроки, время и кабинеты в одном месте.">
 <meta property="og:title" content="9Г — расписание">
 <meta property="og:description" content="Твоё расписание. Без лишнего.">
@@ -11,7 +11,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icon.svg">
 <meta name="mobile-web-app-capable" content="yes">
@@ -21,11 +21,11 @@
 <style>
 :root{
  color-scheme:dark;
- --bg:#090c0b;--surface:#0e1311;--surface-2:#131a17;--surface-3:#1a231e;
- --ink:#f2f5ef;--muted:#a1aaa2;--muted-2:#6f7a71;--line:#28332c;
- --accent:#c8f36a;--accent-strong:#a9d94b;--accent-dim:#c8f36a18;
- --good:#b9e9a0;--warn:#f1cf79;--warn-bg:#272215;
- --mono:"Space Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+ --bg:#050609;--surface:#090c10;--surface-2:#0d1117;--surface-3:#121821;
+ --ink:#e7edf3;--muted:#a2acb9;--muted-2:#687483;--line:#202833;
+ --accent:#9aafc5;--accent-strong:#718aa5;--accent-dim:#9aafc518;
+ --good:#b7c6d6;--warn:#c0a985;--warn-bg:#171716;
+ --mono:"IBM Plex Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
  --sans:Manrope,Inter,"Segoe UI",Arial,sans-serif;
  --radius:18px;--radius-sm:11px;
 }
@@ -36,7 +36,7 @@ body{
  background:
   linear-gradient(rgba(200,243,106,.025) 1px,transparent 1px),
   linear-gradient(90deg,rgba(200,243,106,.025) 1px,transparent 1px),
-  radial-gradient(ellipse at 76% 0%,#263522 0,transparent 34%),var(--bg);
+  radial-gradient(ellipse at 76% 0%,#111923 0,transparent 34%),var(--bg);
  background-size:48px 48px,48px 48px,auto,auto;
  font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;
 }
@@ -45,7 +45,7 @@ button{font:inherit}
 .shell{width:min(1120px,100%);margin:0 auto}
 .topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand-mark{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:var(--accent);color:#10150c;font-size:14px;font-weight:950;letter-spacing:-.08em;box-shadow:0 0 28px #c8f36a24}
+.brand-mark{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:var(--accent);color:#080b10;font-size:14px;font-weight:950;letter-spacing:-.08em;box-shadow:0 0 24px #9aafc512}
 .brand-name{font-size:14px;font-weight:850;letter-spacing:-.035em}
 .brand-sub{display:block;margin-top:1px;color:var(--muted-2);font:9px/1.4 var(--mono);letter-spacing:.15em}
 .nav{display:flex;align-items:center;gap:22px}
@@ -61,16 +61,16 @@ h1 span{color:var(--accent)}
 .hero-copy{max-width:440px;margin:0;color:var(--muted);font-size:15px;line-height:1.8}
 .hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:29px}
 .btn{min-height:45px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0 17px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--ink);font-size:12px;font-weight:750;text-decoration:none;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
-.btn:hover{transform:translateY(-1px);border-color:#71805d}
-.btn-primary{background:var(--accent);border-color:var(--accent);color:#10150c}
-.btn-primary:hover{background:#d7ff83;border-color:#d7ff83}
+.btn:hover{transform:translateY(-1px);border-color:#61758a}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#080b10}
+.btn-primary:hover{background:#c4d2df;border-color:#c4d2df}
 .btn svg{width:15px;height:15px}
 .hero-art{position:relative;min-width:0}
-.hero-art-frame{position:relative;padding:18px;border:1px solid #354236;border-radius:22px;background:linear-gradient(145deg,#151d17,#0d120f);box-shadow:0 24px 70px #0008;transform:rotate(1.5deg)}
-.hero-art-frame:before{content:"";position:absolute;inset:8px;border:1px solid #c8f36a16;border-radius:15px;pointer-events:none}
+.hero-art-frame{position:relative;padding:18px;border:1px solid #273341;border-radius:22px;background:linear-gradient(145deg,rgba(9,12,17,.82),rgba(5,6,9,.96)),url("./hero.svg") center/cover;box-shadow:0 28px 80px #000b;transform:rotate(0deg)}
+.hero-art-frame:before{content:"";position:absolute;inset:8px;border:1px solid #9aafc516;border-radius:15px;pointer-events:none}
 .art-top{display:flex;align-items:center;justify-content:space-between;padding:3px 4px 17px;border-bottom:1px solid var(--line);font:9px var(--mono);letter-spacing:.12em;color:var(--muted-2)}
 .art-lights{display:flex;gap:5px}
-.art-lights i{width:6px;height:6px;border-radius:50%;background:#49564b}
+.art-lights i{width:6px;height:6px;border-radius:50%;background:#465363}
 .art-lights i:first-child{background:var(--accent)}
 .art-content{padding:23px 6px 5px}
 .art-label{color:var(--muted-2);font:9px var(--mono);letter-spacing:.16em}
@@ -80,28 +80,28 @@ h1 span{color:var(--accent)}
 .art-day{min-height:83px;padding:10px 5px;border:1px solid var(--line);border-radius:9px;background:#ffffff03;text-align:center}
 .art-day b{display:block;color:var(--muted-2);font:9px var(--mono)}
 .art-day strong{display:block;margin-top:10px;font-size:20px;letter-spacing:-.06em}
-.art-day.active{background:var(--accent-dim);border-color:#c8f36a66}
+.art-day.active{background:var(--accent-dim);border-color:#9aafc566}
 .art-day.active b,.art-day.active strong{color:var(--accent)}
 .art-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font:9px var(--mono);color:var(--muted-2)}
 .art-status{display:flex;align-items:center;gap:7px;color:var(--good)}
-.art-status:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 9px #c8f36a88}
+.art-status:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 9px #9aafc588}
 .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 70px}
-.metric{min-height:86px;padding:17px 19px;border:1px solid var(--line);border-radius:13px;background:#0e1311c9}
+.metric{min-height:86px;padding:17px 19px;border:1px solid var(--line);border-radius:13px;background:#090c10c9}
 .metric-label{color:var(--muted-2);font:9px var(--mono);letter-spacing:.13em;text-transform:uppercase}
 .metric-value{margin-top:8px;font-size:17px;font-weight:800;letter-spacing:-.04em}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:20px}
 .section-kicker{color:var(--accent);font:9px var(--mono);letter-spacing:.2em;text-transform:uppercase}
 h2{margin:8px 0 0;font-size:clamp(28px,4vw,42px);line-height:1.05;letter-spacing:-.06em}
 .section-caption{margin:0 0 3px;color:var(--muted-2);font-size:11px}
-.schedule-panel{overflow:hidden;border:1px solid #344035;border-radius:18px;background:linear-gradient(145deg,#111713,#0c100e);box-shadow:0 22px 70px #0006}
+.schedule-panel{overflow:hidden;border:1px solid #293644;border-radius:18px;background:linear-gradient(145deg,#111713,#0c100e);box-shadow:0 22px 70px #0006}
 .panel-top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:19px 21px;border-bottom:1px solid var(--line)}
 .panel-name{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800}
-.panel-mark{width:24px;height:24px;display:grid;place-items:center;border-radius:7px;background:var(--accent);color:#10150c;font:900 10px var(--mono)}
+.panel-mark{width:24px;height:24px;display:grid;place-items:center;border-radius:7px;background:var(--accent);color:#080b10;font:900 10px var(--mono)}
 .panel-code{color:var(--muted-2);font:9px var(--mono);letter-spacing:.12em}
 .daynav{display:flex;gap:7px;overflow-x:auto;padding:17px 20px 15px;border-bottom:1px solid var(--line);scrollbar-width:thin}
 .daynav button{flex:0 0 auto;min-width:83px;padding:10px 12px;border:1px solid transparent;border-radius:9px;background:#ffffff04;color:var(--muted-2);font:10px var(--mono);cursor:pointer;transition:.18s}
-.daynav button:hover{border-color:#526049;color:var(--ink)}
-.daynav button.active{border-color:#c8f36a66;background:var(--accent-dim);color:var(--accent)}
+.daynav button:hover{border-color:#46576b;color:var(--ink)}
+.daynav button.active{border-color:#9aafc566;background:var(--accent-dim);color:var(--accent)}
 .day-summary{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:20px 22px 15px}
 .day-date{color:var(--muted-2);font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase}
 .day-title{margin-top:5px;font-size:20px;font-weight:820;letter-spacing:-.045em}
@@ -110,18 +110,18 @@ h2{margin:8px 0 0;font-size:clamp(28px,4vw,42px);line-height:1.05;letter-spacing
 .table-head{padding:9px 22px;color:var(--muted-2);font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}
 .lesson-list{padding:0 12px 13px}
 .lesson{min-height:67px;padding:11px 10px;border-top:1px solid #273029;border-radius:8px;transition:background .18s}
-.lesson:hover{background:#c8f36a08}
-.lesson.first{background:linear-gradient(90deg,#c8f36a12,transparent 75%)}
+.lesson:hover{background:#9aafc508}
+.lesson.first{background:linear-gradient(90deg,#9aafc512,transparent 75%)}
 .lesson-no{color:var(--accent);font:10px var(--mono)}
 .subject{font-size:13px;font-weight:750;overflow-wrap:anywhere}
 .time,.room{color:var(--muted);font:10px var(--mono);white-space:nowrap}
 .room{color:var(--muted-2)}
-.notice{display:flex;align-items:flex-start;gap:9px;margin:0 20px 10px;padding:11px 12px;border:1px solid #8e753c55;border-radius:9px;background:var(--warn-bg);color:var(--warn);font-size:11px}
-.notice:before{content:"!";display:grid;place-items:center;flex:0 0 17px;height:17px;border:1px solid #f1cf7977;border-radius:50%;font:10px var(--mono)}
+.notice{display:flex;align-items:flex-start;gap:9px;margin:0 20px 10px;padding:11px 12px;border:1px solid #6d625155;border-radius:9px;background:var(--warn-bg);color:var(--warn);font-size:11px}
+.notice:before{content:"!";display:grid;place-items:center;flex:0 0 17px;height:17px;border:1px solid #c0a98577;border-radius:50%;font:10px var(--mono)}
 .empty{padding:35px 15px;text-align:center;color:var(--muted);font-size:12px}
 .statusline{display:flex;align-items:center;justify-content:center;gap:8px;min-height:45px;color:var(--muted-2);font:9px var(--mono);letter-spacing:.04em;text-align:center}
-.statusline:before{content:"";width:6px;height:6px;border-radius:50%;background:#75816e}
-.statusline.ok:before{background:var(--accent);box-shadow:0 0 8px #c8f36a77}
+.statusline:before{content:"";width:6px;height:6px;border-radius:50%;background:#68788b}
+.statusline.ok:before{background:var(--accent);box-shadow:0 0 8px #9aafc577}
 .footer{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:56px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted-2);font:9px var(--mono);letter-spacing:.06em}
 .footer-links{display:flex;align-items:center;gap:16px}
 .footer a{color:var(--muted);text-decoration:none}
@@ -148,7 +148,7 @@ h2{margin:8px 0 0;font-size:clamp(28px,4vw,42px);line-height:1.05;letter-spacing
 <header class="topbar">
  <a class="brand" href="./" aria-label="9Г — главная">
   <span class="brand-mark">9Г</span>
-  <span><span class="brand-name">SCHEDULE / 9G</span><span class="brand-sub">SCHOOL TIMETABLE SYSTEM</span></span>
+  <span><span class="brand-name">РАСПИСАНИЕ / 9Г</span><span class="brand-sub">ШКОЛЬНОЕ РАСПИСАНИЕ</span></span>
  </a>
  <nav class="nav" aria-label="Основная навигация">
   <a href="#schedule-section">Расписание</a>
@@ -159,58 +159,58 @@ h2{margin:8px 0 0;font-size:clamp(28px,4vw,42px);line-height:1.05;letter-spacing
 <main>
 <section class="hero">
  <div>
-  <div class="eyebrow">SCHOOL / 9G / TIMETABLE</div>
-  <h1>Твоё расписание.<br><span>Без лишнего.</span></h1>
-  <p class="hero-copy">Все уроки на неделю — в одном месте. Предметы, время и кабинеты. Данные обновляются автоматически.</p>
+  <div class="eyebrow">РАСПИСАНИЕ / 9Г</div>
+  <h1>Расписание на неделю.<br><span>Всё по порядку.</span></h1>
+  <p class="hero-copy">Предметы, время начала и кабинеты собраны на одной странице. Актуальная версия расписания загружается автоматически.</p>
   <div class="hero-actions">
-   <a class="btn btn-primary" href="#schedule-section">Открыть расписание <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-   <a class="btn" href="https://github.com/shoymean/school-timetable" target="_blank" rel="noopener noreferrer">Исходный код ↗</a>
+   <a class="btn btn-primary" href="#schedule-section">Посмотреть расписание <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+   <a class="btn" href="https://github.com/shoymean/school-timetable" target="_blank" rel="noopener noreferrer">Репозиторий проекта ↗</a>
   </div>
  </div>
  <div class="hero-art" aria-hidden="true">
   <div class="hero-art-frame">
-   <div class="art-top"><span class="art-lights"><i></i><i></i><i></i></span><span>WEEKLY OVERVIEW / 09G</span><span>01—05</span></div>
+   <div class="art-top"><span class="art-lights"><i></i><i></i><i></i></span><span>НЕДЕЛЯ / КЛАСС 9Г</span><span>01—05</span></div>
    <div class="art-content">
-    <div class="art-label">YOUR WEEK AT A GLANCE</div>
-    <div class="art-title">План на <span>неделю.</span></div>
+    <div class="art-label">РАСПИСАНИЕ НА НЕДЕЛЮ</div>
+    <div class="art-title">Учебная <span>неделя.</span></div>
     <div class="art-week">
-     <div class="art-day active"><b>MON</b><strong>01</strong></div>
-     <div class="art-day"><b>TUE</b><strong>02</strong></div>
-     <div class="art-day"><b>WED</b><strong>03</strong></div>
-     <div class="art-day"><b>THU</b><strong>04</strong></div>
-     <div class="art-day"><b>FRI</b><strong>05</strong></div>
+     <div class="art-day active"><b>ПН</b><strong>01</strong></div>
+     <div class="art-day"><b>ВТ</b><strong>02</strong></div>
+     <div class="art-day"><b>СР</b><strong>03</strong></div>
+     <div class="art-day"><b>ЧТ</b><strong>04</strong></div>
+     <div class="art-day"><b>ПТ</b><strong>05</strong></div>
     </div>
-    <div class="art-bottom"><span>CLASS / 9Г</span><span class="art-status">SYNC READY</span></div>
+    <div class="art-bottom"><span>КЛАСС / 9Г</span><span class="art-status">СИНХРОНИЗАЦИЯ</span></div>
    </div>
   </div>
  </div>
 </section>
 <section class="metrics" aria-label="О проекте">
- <div class="metric"><div class="metric-label">Формат</div><div class="metric-value">На неделю</div></div>
- <div class="metric"><div class="metric-label">Доступ</div><div class="metric-value">24 / 7</div></div>
- <div class="metric"><div class="metric-label">Обновление</div><div class="metric-value">Автоматическое</div></div>
+ <div class="metric"><div class="metric-label">Период</div><div class="metric-value">Пять учебных дней</div></div>
+ <div class="metric"><div class="metric-label">Доступ</div><div class="metric-value">В любое время</div></div>
+ <div class="metric"><div class="metric-label">Актуальность</div><div class="metric-value">Автообновление</div></div>
 </section>
 <section class="schedule-section" id="schedule-section">
  <div class="section-head">
-  <div><div class="section-kicker">01 / WEEKLY PLAN</div><h2>Расписание уроков</h2></div>
-  <p class="section-caption">Выбери день, чтобы посмотреть занятия.</p>
+  <div><div class="section-kicker">01 / РАСПИСАНИЕ</div><h2>Расписание уроков</h2></div>
+  <p class="section-caption">Выберите день недели — список занятий обновится автоматически.</p>
  </div>
  <div class="schedule-panel">
   <div class="panel-top">
    <div class="panel-name"><span class="panel-mark">9Г</span> Расписание класса</div>
-   <div class="panel-code">TIMETABLE / LIVE DATA</div>
+   <div class="panel-code">РАСПИСАНИЕ / АКТУАЛЬНЫЕ ДАННЫЕ</div>
   </div>
   <nav class="daynav" id="days" aria-label="Дни расписания"></nav>
-  <div id="schedule"><div class="empty">Загружаем расписание…</div></div>
+  <div id="schedule"><div class="empty">Получаем актуальное расписание…</div></div>
  </div>
- <div class="statusline" id="status" role="status" aria-live="polite">Подключаемся к расписанию…</div>
+ <div class="statusline" id="status" role="status" aria-live="polite">Проверяем актуальность данных…</div>
 </section>
 </main>
 <footer class="footer">
- <span>© 9Г / SCHOOL TIMETABLE</span>
+ <span>© 9Г · РАСПИСАНИЕ УРОКОВ</span>
  <div class="footer-links">
   <a href="https://github.com/shoymean/school-timetable" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
-  <a href="https://github.com/shoymean/school-timetable/actions/workflows/update-schedule.yml" target="_blank" rel="noopener noreferrer">OWNER / UPDATE ↗</a>
+  <a href="https://github.com/shoymean/school-timetable/actions/workflows/update-schedule.yml" target="_blank" rel="noopener noreferrer">УПРАВЛЕНИЕ / ОБНОВЛЕНИЕ ↗</a>
  </div>
 </footer>
 </div>
@@ -251,23 +251,23 @@ function render(){
  });
  const day=payload.days[selected]||payload.days[0],lessons=day.lessons||[];
  const isWeekend=day.isSchoolDay===false||["Суббота","Воскресенье"].includes(day.weekday);
- let html='<div class="day-summary"><div><div class="day-date">'+esc(day.weekday||"День не указан")+' / '+esc(fmtDate(day.date))+'</div><div class="day-title">'+(isWeekend?"Выходной день":"Учебный день")+'</div></div><div class="lesson-count">'+(lessons.length?lessons.length+" "+plural(lessons.length,["урок","урока","уроков"]):"НЕТ ЗАНЯТИЙ")+'</div></div>';
+ let html='<div class="day-summary"><div><div class="day-date">'+esc(day.weekday||"День не указан")+' / '+esc(fmtDate(day.date))+'</div><div class="day-title">'+(isWeekend?"Выходной":"Занятия")+'</div></div><div class="lesson-count">'+(lessons.length?lessons.length+" "+plural(lessons.length,["урок","урока","уроков"]):"НЕТ УРОКОВ")+'</div></div>';
  const notices=[];
  if(payload.status==="stale")notices.push(payload.message||"Показано последнее успешное расписание.");
  if(Array.isArray(payload.warnings))notices.push(...payload.warnings);
  if(Array.isArray(day.warnings))notices.push(...day.warnings);
- if(day.date&&day.date<todayMsk())notices.push("В PDF указана прошедшая дата расписания.");
+ if(day.date&&day.date<todayMsk())notices.push("В источнике указана прошедшая дата расписания.");
  [...new Set(notices)].forEach(note=>html+='<div class="notice">'+esc(note)+'</div>');
  if(lessons.length){
   html+='<div class="table-head"><span>№</span><span>Предмет</span><span>Время</span><span>Кабинет</span></div><div class="lesson-list">'+lessons.map((l,i)=>{
-   const time=isWeekend?"":(l.start&&l.end?esc(l.start)+" — "+esc(l.end):"Уточняется");
+   const time=isWeekend?"":(l.start&&l.end?esc(l.start)+" — "+esc(l.end):"Время не указано");
    return '<article class="lesson '+(i===0?"first":"")+'"><span class="lesson-no">0'+esc(l.number)+'</span><span class="subject">'+esc(fullName(l.subject))+'</span><span class="time">'+(time||"—")+'</span><span class="room">'+esc(l.room||"Не указан")+'</span></article>';
   }).join("")+'</div>';
- }else html+='<div class="empty">Уроки на этот день не опубликованы.</div>';
+ }else html+='<div class="empty">На выбранный день занятий нет.</div>';
  box.innerHTML=html;
 }
 async function load(){
- $("status").textContent="ОБНОВЛЯЕМ РАСПИСАНИЕ…";
+ $("status").textContent="ОБНОВЛЯЕМ ДАННЫЕ…";
  $("status").classList.remove("ok");
  try{
   const r=await fetch(API+"?v="+Date.now(),{cache:"no-store"});
@@ -282,18 +282,18 @@ async function load(){
   }else selected=Math.min(selected,Math.max(0,payload.days.length-1));
   render();
   const source=r.headers.get("X-Schedule-Source");
-  if(source==="offline-cache")$("status").textContent="ОФЛАЙН · ПОКАЗАНА СОХРАНЁННАЯ КОПИЯ";
-  else if(payload.status==="stale")$("status").textContent=payload.message||"ПОКАЗАНО ПОСЛЕДНЕЕ УСПЕШНОЕ РАСПИСАНИЕ";
-  else if(payload.status==="unavailable")$("status").textContent=payload.message||"РАСПИСАНИЕ НЕДОСТУПНО";
+  if(source==="offline-cache")$("status").textContent="НЕТ СЕТИ · ПОКАЗАНА СОХРАНЁННАЯ ВЕРСИЯ";
+  else if(payload.status==="stale")$("status").textContent=payload.message||"ПОКАЗАНА ПОСЛЕДНЯЯ УСПЕШНАЯ ВЕРСИЯ";
+  else if(payload.status==="unavailable")$("status").textContent=payload.message||"ДАННЫЕ ВРЕМЕННО НЕДОСТУПНЫ";
   else{
    const updated=payload.updatedAt?new Date(payload.updatedAt):null;
    const stamp=updated&&!Number.isNaN(updated.getTime())?updated.toLocaleString("ru-RU",{timeZone:"Europe/Moscow"}):null;
-   $("status").textContent=stamp?"ДАННЫЕ ОБНОВЛЕНЫ · "+stamp:"РАСПИСАНИЕ ЗАГРУЖЕНО";
+   $("status").textContent=stamp?"ОБНОВЛЕНО · "+stamp:"РАСПИСАНИЕ ЗАГРУЖЕНО";
    $("status").classList.add("ok");
   }
  }catch(e){
-  $("status").textContent="НЕ УДАЛОСЬ ПОЛУЧИТЬ РАСПИСАНИЕ";
-  if(!payload)$("schedule").innerHTML='<div class="empty">Расписание временно недоступно.</div>';
+  $("status").textContent="НЕ УДАЛОСЬ ЗАГРУЗИТЬ ДАННЫЕ";
+  if(!payload)$("schedule").innerHTML='<div class="empty">Не удалось загрузить расписание. Проверьте подключение и повторите попытку.</div>';
  }
 }
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
