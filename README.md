@@ -2,6 +2,8 @@
 
 <img src="docs/preview.svg" alt="Интерфейс сайта 9Г — расписание учебной недели" width="100%">
 
+<a href="https://shoymean.github.io/school-timetable/"><strong>ОТКРЫТЬ РАСПИСАНИЕ ↗</strong></a>
+
 # Учебная неделя.
 
 # План каждого дня.
@@ -33,9 +35,5 @@
 **Нашли ошибку или есть предложение?**
 
 Напишите в Telegram: **[@ozafi](https://t.me/ozafi)**.
-
-<br>
-
-<a href="https://shoymean.github.io/school-timetable/"><strong>ОТКРЫТЬ РАСПИСАНИЕ ↗</strong></a>
 
 </div>
