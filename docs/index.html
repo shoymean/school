@@ -391,6 +391,50 @@ body{overscroll-behavior-y:none}
 }
 @media(prefers-reduced-motion:reduce){.skeleton-line:after,.skeleton-row i:after{animation:none}}
 
+
+/* Ровная сетка дат календаря */
+.daynav{
+ display:grid!important;
+ grid-template-columns:repeat(7,minmax(0,1fr))!important;
+ align-items:stretch;
+ justify-items:stretch;
+ gap:8px;
+ width:100%;
+ padding:16px 18px;
+ box-sizing:border-box;
+ overflow:visible;
+}
+.daynav button{
+ box-sizing:border-box;
+ display:flex!important;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ justify-self:stretch;
+ width:100%;
+ min-width:0!important;
+ max-width:none;
+ min-height:64px;
+ margin:0;
+ padding:9px 3px;
+ text-align:center;
+ line-height:1.2;
+}
+.daynav button span,.daynav button small{
+ display:block;
+ width:100%;
+ text-align:center;
+ white-space:nowrap;
+}
+.daynav button span{font-size:10px;letter-spacing:.04em}
+.daynav button small{font-size:13px;font-weight:800}
+@media(max-width:620px){
+ .daynav{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:5px;padding:13px 10px}
+ .daynav button{min-height:58px;padding:8px 1px}
+ .daynav button span{font-size:8px}
+ .daynav button small{font-size:12px}
+}
+
 </style>
 </head>
 <body>
