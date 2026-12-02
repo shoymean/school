@@ -1,0 +1,301 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const test = require("node:test");
+
+const root = path.join(__dirname, "..");
+const read = file => fs.readFileSync(path.join(root, file), "utf8");
+const exists = file => fs.existsSync(path.join(root, file));
+
+test("site entry point references its required app assets", () => {
+  const html = read("docs/index.html");
+  for (const fragment of [
+    'let payload=null,selected=0,weekIndex=0,loadSequence=0,activeLoadController=null,userSelectedDay=false,lastEkaterinburgDate=null;',
+    'const requestId=++loadSequence;',
+    "function todayEkaterinburg(){",
+    'timeZone:"Asia/Yekaterinburg",year:"numeric",month:"2-digit",day:"2-digit"',
+    'function ekaterinburgClock(){',
+    'timeZone:"Asia/Yekaterinburg"',
+    'lastEkaterinburgDate',
+    'signal:controller.signal',
+    'requestId!==loadSequence',
+    'data.class!=="9Г"',
+    'Number.isInteger(lesson.number)',
+    'http-equiv="Content-Security-Policy"',
+    'const esc=s=>String(s??"-").replace(/[&<>"\']/g',
+    '<html lang="ru">',
+    '<link rel="manifest" href="./manifest.webmanifest">',
+    'const API="./schedule.json";',
+    'navigator.serviceWorker.register("./sw.js"',
+    'id="week-prev"',
+    'id="week-next"',
+    'id="days"',
+    'id="schedule"',
+    'typeof l.room==="string"&&l.room.trim()?l.room.trim():"-"',
+    'id="status"',
+    'function preferredDayIndex(days,today){',
+    'if(lastEkaterinburgDate!==today){userSelectedDay=false;lastEkaterinburgDate=today}',
+    'if(index>=0)b.onclick=()=>selectDay(index);',
+    '<span class="room-label">Кабинет</span>',
+    '<span>КАБИНЕТ</span>',
+    'id="widget-count"',
+    'id="widget-break"',
+    'id="widget-next"',
+    'id="widget-next-room"',
+    'id="widget-timer"',
+    'function updateDashboardWidgets(){',
+    'function updateBreakWidget(day,now){',
+    'function updateLessonTimer(day,now,state=getLessonState(day,now)){',
+    'function activateDashboardWidgets(){',
+    'button.addEventListener("click"',
+  ]) {
+    assert.ok(html.includes(fragment), `Missing site contract: ${fragment}`);
+  }
+
+  for (const asset of [
+    "docs/manifest.webmanifest",
+    "docs/sw.js",
+    "docs/icon.svg",
+    "docs/hero.svg",
+    "docs/preview.svg",
+    "docs/schedule.json"
+  ]) {
+    assert.ok(exists(asset), `Required asset is missing: ${asset}`);
+  }
+});
+
+test("web app manifest has a valid local start path and existing icons", () => {
+  const manifest = JSON.parse(read("docs/manifest.webmanifest"));
+  assert.equal(manifest.start_url, "./");
+  assert.equal(manifest.scope, "./");
+  assert.ok(Array.isArray(manifest.icons) && manifest.icons.length > 0);
+
+  for (const icon of manifest.icons) {
+    assert.ok(icon.src && !/^https?:/i.test(icon.src));
+    assert.ok(exists(path.join("docs", icon.src)), `Missing manifest icon: ${icon.src}`);
+  }
+});
+
+test("subject abbreviations expand РМГ to its full programme name", () => {
+  const html = read("docs/index.html");
+  assert.ok(html.includes('"рмг":"Россия: мои горизонты"'));
+  assert.ok(html.includes("const fullName=s=>String(s??\"\").split(/\\s*\\/\\s*/).map(x=>SUBJECTS[x.toLowerCase().replace(/[\\s.]/g,\"\")]||x).join(\" / \");"));
+});
+
+test("published schedule follows the frontend data contract", () => {
+  const data = JSON.parse(read("docs/schedule.json"));
+  assert.equal(data.class, "9Г");
+  assert.ok(["ok", "stale", "unavailable"].includes(data.status));
+  assert.ok(Array.isArray(data.days));
+
+  if (data.status === "ok" || data.status === "stale") {
+    assert.ok(Number.isFinite(Date.parse(data.updatedAt)), "A usable schedule needs updatedAt");
+    assert.ok(data.days.length > 0, "A usable schedule needs at least one day");
+  }
+
+  for (const day of data.days) {
+    assert.ok(day && typeof day === "object");
+    assert.ok(day.date === null || /^\d{4}-\d{2}-\d{2}$/.test(day.date));
+    assert.ok(Array.isArray(day.lessons));
+    for (const lesson of day.lessons) {
+      assert.ok(Number.isInteger(lesson.number) && lesson.number > 0);
+      assert.ok(typeof lesson.subject === "string" && lesson.subject.trim().length > 0);
+      for (const key of ["start", "end"]) {
+        assert.ok(
+          lesson[key] === null || lesson[key] === undefined || /^\d{2}:\d{2}$/.test(lesson[key]),
+          `Invalid lesson ${key}: ${lesson[key]}`
+        );
+      }
+      assert.ok(lesson.room === null || lesson.room === undefined || typeof lesson.room === "string");
+    }
+  }
+});
+
+
+test("timetable refresh workflow is manual-only", () => {
+  const workflow = read(".github/workflows/update-schedule.yml");
+  assert.ok(workflow.includes("workflow_dispatch:"));
+  assert.ok(!workflow.includes("\n  schedule:"));
+  assert.ok(!workflow.includes("cron:"));
+  assert.ok(!workflow.includes("schedule_guard"));
+  assert.ok(!workflow.includes("backup_guard"));
+  assert.ok(workflow.includes("python backend/app.py"));
+  assert.ok(workflow.includes("git push"));
+});
+
+test("website does not fetch schedule data automatically after initial load", () => {
+  const html = read("docs/index.html");
+  assert.ok(html.includes("load();"));
+  assert.ok(!html.includes("setInterval(()=>{if(!document.hidden)load()},5*60*1000)"));
+  assert.ok(!html.includes('document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()})'));
+  assert.ok(!html.includes('window.addEventListener("online",load)'));
+});
+
+test("date selection advances after the last lesson only when the user has not chosen a date", () => {
+  const html = read("docs/index.html");
+  assert.ok(html.includes('if(!userSelectedDay&&day?.date===today&&schoolDayIsOver){'));
+  assert.ok(html.includes('entry.item.date>today'));
+  assert.ok(html.includes('selected=next.index;'));
+  assert.ok(html.includes('if(!userSelectedDay)selected=preferredDayIndex(payload.days,today);'));
+  assert.ok(html.includes('const retained=payload.days.findIndex(day=>day.date===previousSelectedDate);'));
+  assert.ok(html.includes('if(retained>=0)selected=retained;'));
+  assert.ok(html.includes('setInterval(updateCurrentLesson,30*1000);'));
+});
+
+test("static schedule cadence is not exposed in the page metrics", () => {
+  const html = read("docs/index.html");
+  assert.ok(!html.includes("Каждый час · 12:17-23:17 МСК"));
+  assert.ok(!html.includes("Понедельник - пятница"));
+  assert.ok(html.includes('aria-label="Информация на сегодня"'));
+});
+
+test("dashboard widgets use the requested order and stack on mobile", () => {
+  const html = read("docs/index.html");
+  const positions = ["widget-next", "widget-timer", "widget-count", "widget-break"]
+    .map(id => html.indexOf('id="' + id + '"'));
+  assert.ok(positions.every(position => position >= 0));
+  assert.deepEqual(positions, [...positions].sort((a, b) => a - b));
+  assert.ok(!html.includes('id="widget-date"'));
+  assert.ok(html.includes(".metrics{grid-template-columns:repeat(2,minmax(0,1fr))}"));
+  assert.ok(html.includes(".metrics{grid-template-columns:1fr}"));
+  assert.ok(html.includes(".metrics>#widget-count,.metrics>#widget-break"));
+  assert.ok(html.includes("grid-template-columns:repeat(2,minmax(0,1fr))!important"));
+  assert.ok(html.includes("grid-column:auto!important"));
+  assert.ok(html.includes("width:100%!important"));
+  assert.ok(html.includes("grid-template-columns:repeat(2,minmax(0,1fr))!important"));
+  assert.ok(html.includes("grid-template-columns:minmax(0,1fr)!important"));
+  assert.ok(html.includes("grid-template-columns:minmax(0,1fr)!important"));
+  assert.ok(html.includes("grid-column:1!important"));
+  assert.ok(!html.includes("function fmtDate("));
+  assert.ok(!html.includes("DAYS_SHORT"));
+  assert.ok(!html.includes("\\n.scroll-progress"));
+});
+
+test("date picker uses the same compact bold labels on desktop and mobile", () => {
+  const html = read("docs/index.html");
+  assert.ok(html.includes('function fmtCompactDate(s){'));
+  assert.ok(html.includes('month:"short"'));
+  assert.ok(html.includes('const shortNames=["Пн.","Вт.","Ср.","Чт.","Пт.","Сб.","Вс."];'));
+  assert.ok(html.includes("b.innerHTML='<span class=\"daynav-name\">'+shortNames[i]+'</span><small>'+esc(fmtCompactDate(iso))+'</small>';"));
+  assert.ok(!html.includes('class="daynav-name-full"'));
+  assert.ok(!html.includes('class="daynav-date-full"'));
+  assert.ok(html.includes("grid-template-columns:repeat(7,minmax(0,1fr))!important"));
+  assert.ok(html.includes("font:800 9px/1.1 var(--mono)!important"));
+  assert.ok(html.includes("font:800 12px/1.1 var(--sans)!important"));
+});;
+
+
+test("mobile dashboard widgets follow the requested vertical order", () => {
+  const html = read("docs/index.html");
+  const order = [
+    html.indexOf("#widget-next{order:1}"),
+    html.indexOf("#widget-timer{order:2}"),
+    html.indexOf("#widget-break{order:3}"),
+    html.indexOf("#widget-count{order:4}")
+  ];
+  assert.ok(order.every(index => index >= 0), "All four mobile widget order rules must exist.");
+  assert.deepEqual(order, [...order].sort((a, b) => a - b));
+});
+
+test("dashboard separates current and next lessons, both timers, and remaining count", () => {
+  const html = read("docs/index.html");
+  for (const fragment of [
+    'id="widget-current-value"', 'id="widget-current-room"',
+    'id="widget-next-value"', 'id="widget-next-room"',
+    'id="widget-timer-end"', 'id="widget-timer-next"',
+    'id="widget-count-value"', 'id="widget-count-remaining"',
+    'function getLessonState(day,now){',
+    'item.start<=now&&now<item.end',
+    'item.start>now',
+    'function formatRemainingMinutes(minutes){',
+    'active.end-now',
+    'next.start-now',
+    'end!==null?end>now:start!==null&&start>now',
+    'Каб. "+roomText(item.lesson)'
+  ]) assert.ok(html.includes(fragment), `Missing dashboard behavior: ${fragment}`);
+});
+test("cafeteria appears once after the ordinal lesson and other gaps show a break", () => {
+  const html = read("docs/index.html");
+  assert.ok(html.includes('const cafeteriaAfterIndex={"Понедельник":1,"Вторник":1,"Четверг":1,"Среда":2,"Пятница":2};'));
+  assert.ok(html.includes('lessons.indexOf(previous)===targetIndex'));
+  assert.ok(html.includes('const breakInProgress=!!(!active&&previous&&next&&previous.end<=now&&now<next.start);'));
+  assert.ok(html.includes('else if(state.cafeteria){'));
+  assert.ok(html.includes('currentValue.textContent="Столовая";'));
+  assert.ok(html.includes('else if(state.breakInProgress){'));
+  assert.ok(html.includes('currentValue.textContent="Перемена идет";'));
+  assert.ok(html.includes('return {lessons,active,next,previous,cafeteria,breakInProgress};'));
+
+  const start = html.indexOf("function getLessonState(day,now){");
+  const end = html.indexOf("\nfunction updateDashboardWidgets", start);
+  const source = html.slice(start, end);
+  const getLessonState = require("node:vm").runInNewContext(
+    'const timeToMinutes=value=>typeof value==="string"&&/^\\d{2}:\\d{2}$/.test(value)?Number(value.slice(0,2))*60+Number(value.slice(3)):null;\n' +
+    source + "\ngetLessonState"
+  );
+  const lessons = [
+    {number: 2, start: "09:00", end: "09:40"},
+    {number: 4, start: "09:50", end: "10:30"},
+    {number: 5, start: "10:40", end: "11:20"},
+    {number: 6, start: "11:30", end: "12:10"}
+  ];
+  const state = (weekday, now) => getLessonState({weekday, lessons}, now);
+  assert.equal(state("Вторник", 9 * 60 + 45).cafeteria, null);
+  assert.equal(state("Вторник", 9 * 60 + 45).breakInProgress, true);
+  assert.ok(state("Вторник", 10 * 60 + 35).cafeteria);
+  assert.equal(state("Среда", 10 * 60 + 35).cafeteria, null);
+  assert.ok(state("Среда", 11 * 60 + 25).cafeteria);
+  assert.ok(state("Пятница", 11 * 60 + 25).cafeteria);
+  assert.ok(state("Понедельник", 10 * 60 + 35).cafeteria);
+  assert.ok(state("Четверг", 10 * 60 + 35).cafeteria);
+  assert.equal(state("Суббота", 9 * 60 + 45).cafeteria, null);
+  assert.equal(state("Вторник", 12 * 60 + 15).breakInProgress, false);
+});
+test("lesson count is calculated directly from today's raw schedule before lesson-state widgets", () => {
+  const html = read("docs/index.html");
+  const start = html.indexOf("function updateDashboardWidgets(){");
+  const end = html.indexOf("\nfunction updateLessonTimer", start);
+  const widget = html.slice(start, end);
+  assert.ok(widget.includes('const todayLessons=Array.isArray(day?.lessons)?day.lessons:[];'));
+  assert.ok(widget.includes('formatCount(todayLessons.length,["урок","урока","уроков"])'));
+  assert.ok(widget.includes('const end=timeToMinutes(item.end),start=timeToMinutes(item.start);'));
+  assert.ok(widget.indexOf('if(count)count.textContent=') < widget.indexOf('const state=getLessonState(day,now);'));
+});
+
+
+test("today timetable highlights both the active and next lesson", () => {
+  const html = read("docs/index.html");
+  assert.ok(html.includes('data-lesson-index='));
+  assert.ok(html.includes('.lesson.next{'));
+  assert.ok(html.includes('.next-badge{'));
+  assert.ok(html.includes('const nextLessonIndex=state.next?day.lessons.indexOf(state.next.lesson):-1;'));
+  assert.ok(html.includes('Number(el.dataset.lessonIndex)===nextLessonIndex'));
+  assert.ok(html.includes('nextBadge.textContent="СЛЕДУЮЩИЙ"'));
+  assert.ok(html.includes('currentBadge.textContent="СЕЙЧАС"'));
+});
+
+test("dashboard lesson counters display both the numeric count and the correct Russian noun", () => {
+  const html = read("docs/index.html");
+  assert.ok(html.includes('formatCount(todayLessons.length,["урок","урока","уроков"])'));
+  assert.ok(html.includes('formatCount(remaining,["урок","урока","уроков"])'));
+});
+
+
+test("Russian count formatting uses correct noun forms for lesson and schedule-day counts", () => {
+  const html = read("docs/index.html");
+  assert.ok(html.includes('const rules=new Intl.PluralRules("ru");'));
+  assert.ok(html.includes('const formatCount=(n,forms)=>\u0060${n} ${plural(n,forms)}\u0060;'));
+  const start = html.indexOf('const rules=new Intl.PluralRules("ru");');
+  const end = html.indexOf("\nfunction todayEkaterinburg", start);
+  const declarations = html.slice(start, end);
+  assert.ok(declarations.includes("const formatCount="), "The page must define one shared Russian count formatter.");
+  const format = require("node:vm").runInNewContext(declarations + "; formatCount");
+  const forms = ["урок", "урока", "уроков"];
+  const expected = ["0 уроков","1 урок","2 урока","3 урока","4 урока","5 уроков","6 уроков","7 уроков","8 уроков","9 уроков","10 уроков","11 уроков","12 уроков","13 уроков","14 уроков","15 уроков","16 уроков","17 уроков","18 уроков","19 уроков","20 уроков","21 урок","22 урока","23 урока","24 урока","25 уроков"];
+  expected.forEach((value, number) => assert.equal(format(number, forms), value));
+  assert.equal(format(101, forms), "101 урок");
+  assert.equal(format(104, forms), "104 урока");
+  assert.ok(html.includes('formatCount(lessons.length,["урок","урока","уроков"])'));
+  assert.ok(html.includes('formatCount(todayLessons.length,["урок","урока","уроков"])'));
+  assert.ok(html.includes('formatCount(remaining,["урок","урока","уроков"])'));
+  assert.ok(html.includes('formatCount(daysInWeek,["день с расписанием","дня с расписанием","дней с расписанием"])'));
+});
