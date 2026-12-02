@@ -1,0 +1,1322 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050609">
+<meta name="description" content="Расписание уроков 9Г, время занятий и кабинеты.">
+<meta name="author" content="@shoymean">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests">
+<meta property="og:title" content="Расписание 9Г">
+<meta property="og:description" content="Уроки на неделю, время занятий и кабинеты.">
+<meta property="og:image" content="./preview.svg">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="9Г">
+<title>Расписание 9Г</title>
+<style>
+:root{
+ color-scheme:dark;
+ --bg:#050609;--surface:#090c10;--surface-2:#0d1117;--surface-3:#121821;
+ --ink:#e7edf3;--muted:#a2acb9;--muted-2:#687483;--line:#202833;
+ --accent:#9aafc5;--accent-strong:#718aa5;--accent-dim:#9aafc518;
+ --good:#b7c6d6;--warn:#c0a985;--warn-bg:#171716;
+ --mono:"IBM Plex Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+ --sans:Manrope,Inter,"Segoe UI",Arial,sans-serif;
+ --radius:18px;--radius-sm:11px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{
+ margin:0;min-height:100vh;padding:0 24px 42px;color:var(--ink);
+ background:
+  linear-gradient(rgba(154,175,197,.025) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(154,175,197,.025) 1px,transparent 1px),
+  radial-gradient(ellipse at 76% 0%,#111923 0,transparent 34%),var(--bg);
+ background-size:48px 48px,48px 48px,auto,auto;
+ font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+button{font:inherit}
+.shell{width:min(1120px,100%);margin:0 auto}
+.topbar{height:78px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-mark{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:var(--accent);color:#080b10;font-size:14px;font-weight:950;letter-spacing:-.08em;box-shadow:0 0 24px #9aafc512}
+.brand-name{font-size:14px;font-weight:850;letter-spacing:-.035em}
+.brand-sub{display:block;margin-top:1px;color:var(--muted-2);font:9px/1.4 var(--mono);letter-spacing:.15em}
+.nav{display:flex;align-items:center;gap:22px}
+.nav a{font-size:12px;color:var(--muted);text-decoration:none;transition:color .18s}
+.nav a:hover{color:var(--accent)}
+.nav .nav-cta{padding:9px 13px;border:1px solid var(--line);border-radius:9px;color:var(--ink)}
+.nav .nav-cta:hover{border-color:var(--accent);color:var(--accent)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:45px;padding:78px 0 68px;text-align:center}.hero>div:first-child{display:flex;flex-direction:column;align-items:center}.eyebrow{justify-content:center}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--accent);font:10px/1.4 var(--mono);letter-spacing:.18em;text-transform:uppercase}
+h1{max-width:650px;margin:22px 0 18px;font-size:clamp(44px,5.2vw,64px);line-height:.98;letter-spacing:-.075em;font-weight:850}
+h1 span{color:var(--accent)}
+.hero-copy{max-width:440px;margin:0;color:var(--muted);font-size:15px;line-height:1.8}
+.hero-actions{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:29px}
+.btn{min-height:45px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0 17px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--ink);font-size:12px;font-weight:750;text-decoration:none;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.btn:hover{transform:translateY(-1px);border-color:#61758a}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#080b10}
+.btn-primary:hover{background:#c4d2df;border-color:#c4d2df}
+.btn svg{width:15px;height:15px}
+.hero-art{position:relative;min-width:0}
+.hero-art-frame{position:relative;padding:18px;border:1px solid #273341;border-radius:22px;background:linear-gradient(145deg,rgba(9,12,17,.48),rgba(5,6,9,.72)),url("./hero.svg") center/cover;box-shadow:0 28px 80px #000b;transform:rotate(0deg)}
+.hero-art-frame:before{content:"";position:absolute;inset:8px;border:1px solid #9aafc516;border-radius:15px;pointer-events:none}
+.art-top{display:flex;align-items:center;justify-content:space-between;padding:3px 4px 17px;border-bottom:1px solid var(--line);font:9px var(--mono);letter-spacing:.12em;color:var(--muted-2)}
+.art-lights{display:flex;gap:5px}
+.art-lights i{width:6px;height:6px;border-radius:50%;background:#465363}
+.art-lights i:first-child{background:var(--accent)}
+.art-content{padding:23px 6px 5px}
+.art-label{color:var(--muted-2);font:9px var(--mono);letter-spacing:.16em}
+.art-title{margin:8px 0 20px;font-size:28px;font-weight:800;letter-spacing:-.055em;text-align:center}
+.art-title span{color:var(--accent)}
+.art-week{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.art-day{min-height:83px;padding:10px 5px;border:1px solid var(--line);border-radius:9px;background:#ffffff03;text-align:center}
+.art-day b{display:block;color:var(--muted-2);font:9px var(--mono)}
+.art-day strong{display:block;margin-top:10px;font-size:20px;letter-spacing:-.06em}
+.art-day.active{background:var(--accent-dim);border-color:#9aafc566}
+.art-day.active b,.art-day.active strong{color:var(--accent)}
+.art-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font:9px var(--mono);color:var(--muted-2)}
+.art-status{display:flex;align-items:center;gap:7px;color:var(--good)}
+.art-status:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 9px #9aafc588}
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 70px}
+.metric{min-height:86px;padding:17px 19px;border:1px solid var(--line);border-radius:13px;background:#090c10c9;text-align:left}
+.metric-label{display:block;color:var(--muted-2);font:9px var(--mono);letter-spacing:.13em;text-transform:uppercase}
+.metric-value{display:block;margin-top:8px;font-size:17px;font-weight:800;letter-spacing:-.04em}
+.metric-action{width:100%;font:inherit;color:inherit;cursor:pointer;transition:border-color .18s,background .18s,transform .18s}
+.metric-action:hover,.metric-action:focus-visible{border-color:#718aa5;background:#111923;transform:translateY(-2px);outline:none}
+.metric-action:focus-visible{box-shadow:0 0 0 2px var(--accent-dim)}
+.metric-detail{display:block;margin-top:6px;color:var(--muted-2);font:9px var(--mono)}
+.metric-next .metric-value{margin-top:10px;font-size:clamp(19px,2.1vw,25px);line-height:1.25;color:#e5f0fa;overflow-wrap:anywhere}
+.metric-next .metric-detail{margin-top:9px;color:#b9c9d9;font-size:10px;line-height:1.5}
+.metric-room{display:none;width:max-content;max-width:100%;margin-top:10px;padding:6px 10px;border:1px solid #829db888;border-radius:8px;background:#26384b;color:#e3eff9;font:700 10px/1.3 var(--mono);letter-spacing:.04em}
+.metric-room.is-visible{display:block}
+.metric-next{display:flex;flex-direction:column;gap:8px}
+.metric-next .metric-label{margin-bottom:2px}
+.metric-row{display:grid;grid-template-columns:68px minmax(0,1fr);align-items:center;gap:3px 8px;padding:7px 9px;border:1px solid #34465a;border-radius:9px;background:#111b27}
+.metric-row-label{grid-column:1/-1;color:#9eafc1;font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.metric-row-value{min-width:0;color:#edf4fb;font-size:clamp(14px,1.5vw,18px);font-weight:850;line-height:1.25;overflow-wrap:anywhere}
+.metric-row-room{justify-self:end;padding:4px 7px;border:1px solid #829db866;border-radius:6px;background:#26384b;color:#e3eff9;font:700 9px var(--mono);white-space:nowrap}
+.timer-line,.count-line{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;padding:8px 10px;border:1px solid #34465a;border-radius:9px;background:#111b27}
+.timer-label,.count-line>span{color:#aab8c7;font:9px var(--mono);line-height:1.4}
+.timer-value,.count-line strong{color:#edf4fb;font-size:clamp(13px,1.5vw,17px);font-weight:850;text-align:right}
+.count-line strong{font-family:var(--mono)}
+
+.section-head{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;margin-bottom:20px;text-align:center}
+.section-kicker{color:var(--accent);font:9px var(--mono);letter-spacing:.2em;text-transform:uppercase}
+h2{margin:8px 0 0;font-size:clamp(28px,4vw,42px);line-height:1.05;letter-spacing:-.06em}
+.section-caption{margin:0;color:var(--muted-2);font-size:11px;text-align:center}
+.schedule-panel{overflow:hidden;border:1px solid #293644;border-radius:18px;background:linear-gradient(145deg,#111713,#0c100e);box-shadow:0 22px 70px #0006}
+.panel-top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:19px 21px;border-bottom:1px solid var(--line)}
+.panel-name{display:flex;align-items:center;justify-content:center;gap:10px;font-size:12px;font-weight:800}
+.panel-mark{width:24px;height:24px;display:grid;place-items:center;border-radius:7px;background:var(--accent);color:#080b10;font:900 10px var(--mono)}
+.panel-code{color:var(--muted-2);font:9px var(--mono);letter-spacing:.12em}
+.daynav{display:flex;justify-content:center;gap:7px;overflow-x:auto;padding:17px 20px 15px;border-bottom:1px solid var(--line);scrollbar-width:thin}
+.daynav button{flex:0 0 auto;min-width:83px;padding:10px 12px;border:1px solid transparent;border-radius:9px;background:#ffffff04;color:var(--muted-2);font:10px var(--mono);cursor:pointer;transition:.18s}
+.daynav button:hover{border-color:#46576b;color:var(--ink)}
+.daynav button.active{border-color:#9aafc566;background:var(--accent-dim);color:var(--accent)}
+.day-summary{display:flex;align-items:center;justify-content:center;gap:15px;padding:20px 22px 15px;text-align:center}.day-summary>div:first-child{display:flex;flex-direction:column;align-items:center}
+.day-date{color:var(--muted-2);font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.day-title{margin-top:5px;font-size:20px;font-weight:820;letter-spacing:-.045em}
+.lesson-count{padding:7px 10px;border:1px solid var(--line);border-radius:8px;color:var(--accent);font:9px var(--mono);white-space:nowrap}
+.table-head,.lesson{display:grid;grid-template-columns:90px minmax(0,1fr) 130px 105px;align-items:center;gap:14px}
+.table-head{padding:9px 22px;color:var(--muted-2);font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.lesson-list{padding:0 12px 13px}
+.lesson{min-height:67px;padding:11px 10px;border-top:1px solid #273029;border-radius:8px;transition:background .18s}
+.lesson:hover{background:#9aafc508}
+.lesson-no{color:var(--accent);font:10px var(--mono)}
+.subject{font-size:13px;font-weight:750;overflow-wrap:anywhere}
+.time,.room{color:var(--muted);font:10px var(--mono);white-space:nowrap}
+.room{color:var(--muted-2)}
+.room-label{display:none}
+.notice{display:flex;align-items:flex-start;gap:9px;margin:0 20px 10px;padding:11px 12px;border:1px solid #6d625155;border-radius:9px;background:var(--warn-bg);color:var(--warn);font-size:11px}
+.notice:before{content:"!";display:grid;place-items:center;flex:0 0 17px;height:17px;border:1px solid #c0a98577;border-radius:50%;font:10px var(--mono)}
+.empty{padding:35px 15px;text-align:center;color:var(--muted);font-size:12px}
+.statusline{display:flex;align-items:center;justify-content:center;gap:8px;min-height:45px;color:var(--muted-2);font:9px var(--mono);letter-spacing:.04em;text-align:center}
+.statusline:before{content:"";width:6px;height:6px;border-radius:50%;background:#68788b}
+.statusline.ok:before{background:var(--accent);box-shadow:0 0 8px #9aafc577}
+.footer{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:56px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted-2);font:9px var(--mono);letter-spacing:.06em;text-align:center}
+.footer-links{display:flex;align-items:center;gap:16px}
+.owner-tag{padding:5px 9px;border:1px solid var(--line);border-radius:7px;color:var(--accent)!important}
+.footer a{color:var(--muted);text-decoration:none}
+.footer a:hover{color:var(--accent)}
+.footer-contact{
+ display:flex;flex-direction:column;align-items:center;gap:9px;
+ width:min(680px,100%);margin:34px auto 0;padding:22px 24px;
+ border:1px solid #526b84;border-radius:15px;
+ background:linear-gradient(145deg,#142131,#0b111a);
+ box-shadow:0 16px 42px #0005,0 0 0 1px #a9bfd50b inset;
+ text-align:center;
+}
+.footer-contact strong{font-size:clamp(15px,2vw,18px);font-weight:800;letter-spacing:-.025em;color:var(--ink)}
+.footer-contact p{margin:0;color:#b8c5d3;font-size:13px;line-height:1.7}
+.footer-contact a{color:#d6e5f3;font-weight:850;text-decoration:underline;text-decoration-color:#829db8;text-underline-offset:4px}
+.owner-refresh{display:flex;flex-direction:column;align-items:center;gap:4px;margin:12px auto 0;opacity:.58}
+.owner-refresh .btn{min-height:0;padding:4px 8px;border-color:transparent;background:transparent;color:var(--muted-2);font-size:10px;font-weight:550;box-shadow:none}
+.owner-refresh .btn:hover{transform:none;border-color:transparent;background:transparent;color:var(--muted);box-shadow:none}
+.owner-refresh small{max-width:420px;color:#596575;font:8px/1.5 var(--mono);text-align:center}
+@media(max-width:620px){
+ .footer-contact{margin-top:25px;padding:19px 15px}
+ .footer-contact p{font-size:12px}
+ .owner-refresh{width:100%}
+ .owner-refresh .btn{width:100%;max-width:360px}
+}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:36px;padding:58px 0 52px}.hero-copy{max-width:550px}.hero-art{max-width:610px;width:100%;margin:0 auto}.metrics{margin-bottom:55px}}
+@media(max-width:620px){
+ body{padding:0 14px 30px}.topbar{height:68px}.nav{gap:12px}.nav a{font-size:10px}.nav .nav-cta{padding:8px 9px}
+ .hero{padding:47px 0 42px;gap:31px}h1{font-size:clamp(47px,13vw,68px)}.hero-copy{font-size:13px}
+ .hero-art-frame{padding:13px}.art-content{padding-top:18px}.art-title{font-size:23px}.art-day{min-height:70px}.art-day strong{font-size:17px}
+ .metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:48px}.metric{min-height:75px;padding:13px}
+.section-head{display:flex;align-items:center;text-align:center}.section-caption{margin-top:0}.schedule-panel{border-radius:14px}
+ .panel-top{padding:15px}.panel-code{font-size:8px}.daynav{padding:13px 13px 12px}.daynav button{min-width:75px}
+ .day-summary{padding:17px 15px 12px}.day-title{font-size:18px}
+ .table-head{display:none}.lesson-list{padding:0 9px 10px}
+ .lesson{grid-template-columns:52px minmax(0,1fr);gap:5px 10px;min-height:64px;padding:12px 8px}
+ .lesson-no{grid-row:1/3;align-self:center}.subject{font-size:12px}.time{grid-column:2}.room{grid-column:2}
+ .notice{margin:0 13px 9px}.footer{flex-direction:column;text-align:center}.footer-links{flex-wrap:wrap;justify-content:center}
+}
+@keyframes schedule-arrive{from{opacity:.65;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.schedule-section:target .schedule-panel{animation:schedule-arrive .65s ease-out both}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Общие цвета и оформление */
+:root{
+ --bg:#050609;--surface:#0a0e14;--surface-2:#101722;--surface-3:#151f2b;
+ --ink:#edf2f7;--muted:#b0bac6;--muted-2:#8290a0;--line:#263342;
+ --accent:#a9bfd5;--accent-strong:#829db8;--accent-dim:#a9bfd51c;
+ --good:#a9bfd5;--warn:#d0b991;--warn-bg:#151922;
+}
+body{color:var(--ink);background-color:var(--bg)}
+.topbar{justify-content:center;gap:22px}
+.brand{flex:0 0 auto}
+.nav{justify-content:center;flex-wrap:wrap}
+.hero{grid-template-columns:minmax(0,1fr) minmax(0,.92fr);align-items:center;gap:clamp(28px,5vw,64px);text-align:center}
+.hero>div:first-child{width:100%;align-items:center}
+h1{font-size:clamp(48px,6vw,72px);line-height:1.04;letter-spacing:-.065em}
+.hero-copy{max-width:540px;font-size:clamp(15px,1.4vw,17px);line-height:1.85}
+.hero-actions{width:100%;justify-content:center;align-items:center}
+.btn{min-height:49px;padding:0 20px;font-size:13px}
+.metrics{gap:12px}
+.metric{background:linear-gradient(145deg,#101722,#0a0e14);border-color:#2a394a}
+.metric-label{font-size:10px}
+.metric-value{font-size:clamp(16px,1.6vw,19px);line-height:1.35}
+.section-head{align-items:center;text-align:center}
+.section-head>div{display:flex;flex-direction:column;align-items:center}
+h2{font-size:clamp(32px,4.2vw,46px);line-height:1.12}
+.section-caption{font-size:13px;color:var(--muted)}
+.schedule-panel{
+ border:1px solid #34465a;
+ background:linear-gradient(145deg,#111a26 0%,#0c121b 55%,#0a0e15 100%);
+ box-shadow:0 24px 75px #0008,0 0 0 1px #a9bfd50b inset;
+}
+.panel-top{border-color:#29394b}
+.panel-mark{background:var(--accent);color:#080d13}
+.daynav{justify-content:center;align-items:center;gap:9px}
+.daynav button{min-height:42px;border-color:#263545;background:#101722;color:#aab8c7;font:11px var(--mono)}
+.daynav button:hover{border-color:#718ba5;background:#172333;color:#edf2f7}
+.daynav button.active{border-color:#8fa9c4;background:#26384b;color:#e7f0f8;box-shadow:0 0 0 1px #a9bfd51a inset}
+.day-summary{justify-content:center}
+.day-date{font-size:10px;color:#9eacbb}
+.day-title{font-size:23px}
+.lesson-list{padding:0 14px 16px}
+.lesson{border-color:#263545;min-height:72px}
+.lesson:hover{background:#a9bfd50b}
+.lesson-no{color:#b6c9dc;font-size:11px}
+.subject{font-size:15px;color:#edf2f7}
+.time,.room{font-size:11px;color:#b0bdca}
+.room{color:#9cabbc}
+.notice{border-color:#65748a55;background:#151b25;color:#c5d0dc;font-size:12px}
+.statusline{font-size:10px;color:#a0adbb}
+.statusline.ok:before{background:#a9bfd5;box-shadow:0 0 9px #a9bfd588}
+.footer{font-size:10px}
+.footer-links{justify-content:center;flex-wrap:wrap}
+.art-day{background:#111a25;border-color:#2a3949}
+.art-day.active{background:#26384b;border-color:#829db8}
+.art-day.active b,.art-day.active strong{color:#c5d7e8}
+.art-status{color:#b9cadb}
+.art-status:before{background:#a9bfd5;box-shadow:0 0 9px #a9bfd588}
+a,button{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:2px solid #b5cce2;outline-offset:3px}
+.btn,.daynav button,.lesson,.nav a{transition:transform .22s ease,background-color .22s ease,border-color .22s ease,color .22s ease,box-shadow .22s ease}
+.btn:hover{transform:translateY(-3px);box-shadow:0 9px 24px #0005}
+.daynav button:active,.btn:active{transform:translateY(1px)}
+@keyframes page-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes soft-fade{from{opacity:0}to{opacity:1}}
+@keyframes art-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes lesson-enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.topbar{animation:soft-fade .55s ease both}
+.hero>div:first-child{animation:page-rise .7s .05s ease both}
+.hero-art{animation:page-rise .8s .15s ease both}
+.hero-art-frame{animation:art-float 7s 1s ease-in-out infinite}
+.metrics{animation:page-rise .7s .2s ease both}
+.section-head{animation:page-rise .65s .1s ease both}
+.schedule-panel{animation:page-rise .75s .18s ease both}
+.footer{animation:soft-fade .8s .25s ease both}
+.lesson{animation:lesson-enter .35s ease both}
+.lesson:nth-child(2){animation-delay:.04s}.lesson:nth-child(3){animation-delay:.08s}
+.lesson:nth-child(4){animation-delay:.12s}.lesson:nth-child(5){animation-delay:.16s}
+.lesson:nth-child(6){animation-delay:.2s}.lesson:nth-child(7){animation-delay:.24s}
+@media(max-width:800px){
+ .hero{grid-template-columns:minmax(0,1fr);gap:34px}
+ .hero>div:first-child{max-width:660px;margin:0 auto}
+ .hero-art{width:min(610px,100%);margin:0 auto}
+}
+@media(max-width:620px){
+ .topbar{justify-content:center}
+ .nav{justify-content:center}
+ .hero{padding:46px 0 42px}
+ h1{font-size:clamp(43px,11vw,61px)}
+ .hero-copy{font-size:15px;line-height:1.75}
+ .hero-actions{gap:10px}
+ .btn{min-height:47px;padding:0 15px;font-size:12px}
+ .metrics{grid-template-columns:1fr 1fr}
+ .metric:last-child{grid-column:1/-1}
+ .metric-value{font-size:16px}
+ .daynav{justify-content:flex-start}
+ .daynav button{min-width:82px}
+ .lesson{grid-template-columns:54px minmax(0,1fr);gap:6px 11px}
+ .subject{font-size:14px}
+ .time,.room{font-size:11px}
+ .footer{gap:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+
+/* Центрирование сводки выбранного дня */
+.day-summary{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
+ text-align:center;
+}
+.day-summary>div:first-child{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ width:100%;
+ text-align:center;
+}
+.day-date,.day-title{text-align:center}
+.lesson-count{align-self:center}
+@media(max-width:620px){
+ .day-summary{flex-direction:column;gap:9px}
+}
+
+/* Финальное выравнивание блока расписания */
+.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+.section-head,.section-head>div{width:100%;align-items:center;text-align:center}
+.section-head h2,.section-caption{text-align:center}
+.panel-top{flex-direction:column;justify-content:center;align-items:center;gap:7px;text-align:center}
+.panel-name{justify-content:center;text-align:center}
+.panel-code{text-align:center}
+.daynav{justify-content:center;flex-wrap:wrap;overflow:visible}
+.day-summary{justify-content:center;text-align:center}
+.day-summary>div,.day-title,.day-date{text-align:center}
+@media(max-width:620px){
+ .metrics{grid-template-columns:1fr}
+ .metric:last-child{grid-column:auto}
+ .panel-top{padding:17px 12px}
+ .daynav{justify-content:center;gap:7px;padding-left:10px;padding-right:10px}
+ .daynav button{min-width:76px}
+}
+
+
+
+/* Появление секций при прокрутке */
+.metrics,.section-head,.schedule-panel,.statusline,.footer{animation:none}
+
+/* Эффекты интерфейса */
+html{scroll-padding-top:22px}
+body{overscroll-behavior-y:none}
+.scroll-progress{
+ position:fixed;z-index:1000;inset:0 auto auto 0;width:100%;height:2px;
+ background:linear-gradient(90deg,#8fa9c4,#d7e5f2);
+ transform:scaleX(var(--scroll-progress,0));transform-origin:left center;
+ box-shadow:0 0 12px #a9bfd577;pointer-events:none;
+}
+.reveal-on-scroll{opacity:0;transform:translateY(28px) scale(.985);filter:blur(3px);
+ transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1),filter .75s ease;
+ transition-delay:var(--reveal-delay,0ms);will-change:opacity,transform}
+.reveal-on-scroll.is-visible{opacity:1;transform:translateY(0) scale(1);filter:blur(0);will-change:auto}
+.hero .eyebrow,.hero h1,.hero-copy,.hero-actions{animation:hero-item-in .8s cubic-bezier(.2,.75,.2,1) both}
+.hero .eyebrow{animation-delay:.08s}.hero h1{animation-delay:.16s}
+.hero-copy{animation-delay:.25s}.hero-actions{animation-delay:.34s}
+@keyframes hero-item-in{from{opacity:0;transform:translateY(20px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+.brand-mark{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease}
+.brand:hover .brand-mark{transform:rotate(-8deg) scale(1.08);box-shadow:0 0 28px #a9bfd555}
+.hero-art-frame{transition:box-shadow .45s ease,border-color .45s ease}
+.hero-art-frame:hover{border-color:#829db8;box-shadow:0 34px 90px #000c,0 0 34px #a9bfd51c}
+.metric{transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s ease,background .35s ease,box-shadow .35s ease}
+.metric:hover{transform:translateY(-6px);border-color:#718ba5;box-shadow:0 16px 38px #0006}
+.schedule-panel{transition:border-color .35s ease,box-shadow .35s ease}
+.schedule-panel:hover{border-color:#526a83;box-shadow:0 28px 85px #0009,0 0 0 1px #a9bfd51b inset}
+.daynav button{position:relative;overflow:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s ease,border-color .25s ease,color .25s ease,box-shadow .25s ease}
+.daynav button:active{transform:scale(.94)}
+.daynav button.active{animation:day-tab-select .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes day-tab-select{0%{transform:scale(.94)}65%{transform:scale(1.045)}100%{transform:scale(1)}}
+.btn{position:relative;overflow:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease,background .28s ease,border-color .28s ease}
+.btn:active{transform:scale(.96)}
+.btn-primary{box-shadow:0 8px 25px #a9bfd51c}
+.btn-primary:hover{box-shadow:0 12px 32px #a9bfd544}
+.day-enter{animation:day-content-in .55s cubic-bezier(.2,.75,.2,1) both}
+@keyframes day-content-in{from{opacity:0;transform:translateY(15px);filter:blur(4px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+.day-enter.lesson{animation:lesson-spring .48s cubic-bezier(.2,.75,.2,1) both;animation-delay:var(--lesson-delay,0ms)}
+@keyframes lesson-spring{from{opacity:0;transform:translateY(13px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+.day-summary.day-enter{animation-duration:.48s}
+.notice.day-enter{animation-duration:.42s}
+.statusline{transition:color .3s ease}
+.footer a{transition:color .2s ease,transform .2s ease}
+.footer a:hover{transform:translateY(-2px)}
+@media(max-width:620px){
+ .reveal-on-scroll{transform:translateY(20px) scale(.99);filter:none}
+ .hero-art-frame:hover,.metric:hover,.schedule-panel:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ .scroll-progress{display:none}
+ .reveal-on-scroll{opacity:1;transform:none;filter:none;transition:none}
+ .hero .eyebrow,.hero h1,.hero-copy,.hero-actions{animation:none}
+ .day-enter,.daynav button.active{animation:none}
+ .metric,.brand-mark,.hero-art-frame,.schedule-panel,.btn,.daynav button,.footer a{transition:none}
+}
+
+
+/* Календарь, текущий урок, заглушка загрузки и уведомления */
+.calendar-bar{display:grid;grid-template-columns:42px minmax(0,1fr) 42px auto;align-items:center;gap:12px;padding:14px 18px 4px}
+.calendar-info{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.calendar-info strong{font-size:12px;letter-spacing:-.02em}
+.calendar-info span{font:9px var(--mono);color:var(--muted-2)}
+.calendar-arrow{min-height:36px;border:1px solid #2b3b4d;border-radius:9px;background:#101722;color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.calendar-arrow{font-size:23px;line-height:1}
+.calendar-arrow:hover:not(:disabled){border-color:#829db8;background:#1a2939}
+.calendar-arrow:disabled{opacity:.28;cursor:not-allowed}
+.daynav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;overflow:visible}
+.daynav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:58px;padding:7px 4px}
+.daynav button span{font:10px var(--mono)}
+.daynav button small{font:12px var(--sans);font-weight:800}
+.daynav button:disabled{opacity:.26;cursor:not-allowed;border-color:transparent}
+.daynav button.today:not(.active){border-color:#829db866}
+.lesson.current{position:relative;background:linear-gradient(90deg,#a9bfd52b,#a9bfd509 82%);border-left:3px solid #c5d8e9;box-shadow:0 0 22px #a9bfd510 inset}
+.lesson.current .subject{color:#dceaf6}
+.lesson.next{position:relative;background:linear-gradient(90deg,#829db81c,#829db805 82%);border-left:3px solid #829db8}
+.lesson.next .subject{color:#c6d6e5}
+.subject-wrap{display:flex;align-items:center;gap:9px;min-width:0;flex-wrap:wrap}
+.current-badge{padding:4px 7px;border:1px solid #a9bfd566;border-radius:6px;background:#a9bfd51b;color:#d7e5f2;font:8px var(--mono);letter-spacing:.08em;white-space:nowrap}
+.next-badge{padding:4px 7px;border:1px solid #829db866;border-radius:6px;background:#829db81a;color:#c6d6e5;font:8px var(--mono);letter-spacing:.08em;white-space:nowrap}
+.schedule-skeleton{padding:21px 22px 24px;animation:soft-fade .35s ease both}
+.skeleton-line,.skeleton-row i{display:block;position:relative;overflow:hidden;border-radius:7px;background:#1b2735}
+.skeleton-line:after,.skeleton-row i:after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,#a9bfd51c,transparent);animation:skeleton-shimmer 1.35s ease-in-out infinite}
+.skeleton-date{width:125px;height:10px;margin:0 auto 12px}
+.skeleton-title{width:105px;height:22px;margin:0 auto 24px}
+.skeleton-row{display:grid;grid-template-columns:58px minmax(0,1fr) 95px;gap:14px;padding:15px 8px;border-top:1px solid #263545}
+.skeleton-row i{height:12px}
+.skeleton-row i:nth-child(2){width:72%}
+@keyframes skeleton-shimmer{to{transform:translateX(100%)}}
+@media(max-width:620px){
+ .calendar-bar{grid-template-columns:34px minmax(0,1fr) 34px;gap:7px;padding:12px 10px 4px}
+ .calendar-arrow{min-height:34px}
+  .daynav{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:12px 8px}
+ .daynav button{min-height:53px;padding:6px 2px}
+ .daynav button span{font-size:8px}.daynav button small{font-size:11px}
+ .skeleton-row{grid-template-columns:38px minmax(0,1fr) 65px;gap:9px}
+}
+@media(prefers-reduced-motion:reduce){.skeleton-line:after,.skeleton-row i:after{animation:none}}
+
+
+/* Ровная сетка дат календаря */
+.daynav{
+ display:grid!important;
+ grid-template-columns:repeat(7,minmax(0,1fr))!important;
+ align-items:stretch;
+ justify-items:stretch;
+ gap:8px;
+ width:100%;
+ padding:16px 18px;
+ box-sizing:border-box;
+ overflow:visible;
+}
+.daynav button{
+ box-sizing:border-box;
+ display:flex!important;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ justify-self:stretch;
+ width:100%;
+ min-width:0!important;
+ max-width:none;
+ min-height:64px;
+ margin:0;
+ padding:9px 3px;
+ text-align:center;
+ line-height:1.2;
+}
+.daynav button span,.daynav button small{
+ display:block;
+ width:100%;
+ text-align:center;
+ white-space:nowrap;
+}
+.daynav button span{font-size:10px;letter-spacing:.04em}
+.daynav button small{font-size:13px;font-weight:800}
+@media(max-width:620px){
+ .daynav{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:5px;padding:13px 10px}
+ .daynav button{min-height:58px;padding:8px 1px}
+ .daynav button span{font-size:8px}
+ .daynav button small{font-size:12px}
+}
+
+
+/* Центрирование диапазона недели. */
+.calendar-bar{position:relative}
+.calendar-info{
+ position:absolute;
+ left:50%;
+ top:50%;
+ transform:translate(-50%,-50%);
+ width:max-content;
+ max-width:calc(100% - 190px);
+}
+.calendar-info strong,.calendar-info span{text-align:center}
+@media(max-width:620px){
+ .calendar-info{max-width:calc(100% - 150px)}
+ .calendar-info strong{font-size:11px}
+ .calendar-info span{font-size:8px;line-height:1.45}
+}
+
+
+/* Финальная геометрия календаря и заголовков */
+.panel-top{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:7px;
+ padding:20px 16px;
+ text-align:center;
+}
+.panel-name{display:flex;align-items:center;justify-content:center;gap:10px;text-align:center}
+.panel-code{display:block;text-align:center}
+.calendar-bar{
+ display:grid;
+ grid-template-columns:42px minmax(0,1fr) 42px;
+ grid-template-areas:
+  "prev info next";
+ align-items:center;
+ justify-items:stretch;
+ gap:10px 12px;
+ width:100%;
+ padding:16px 18px 8px;
+}
+#week-prev{grid-area:prev}
+#week-next{grid-area:next}
+.calendar-info{
+ position:static;
+ grid-area:info;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:4px;
+ width:100%;
+ max-width:none;
+ min-width:0;
+ transform:none;
+ text-align:center;
+}
+.calendar-info strong{
+ display:block;
+ width:100%;
+ font-size:14px;
+ line-height:1.35;
+ text-align:center;
+ overflow-wrap:anywhere;
+}
+.calendar-info span{
+ display:block;
+ width:100%;
+ font:10px/1.5 var(--mono);
+ color:var(--muted-2);
+ text-align:center;
+}
+.daynav{
+ display:grid!important;
+ grid-template-columns:repeat(7,minmax(0,1fr))!important;
+ align-items:stretch;
+ justify-items:stretch;
+ gap:8px;
+ width:100%;
+ padding:15px 18px 17px;
+ overflow:visible;
+}
+.daynav button{
+ display:flex!important;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:5px;
+ width:100%;
+ min-width:0!important;
+ max-width:none;
+ min-height:62px;
+ margin:0;
+ padding:8px 2px;
+ text-align:center;
+}
+.daynav button span,.daynav button small{
+ display:block;
+ width:100%;
+ text-align:center;
+ white-space:nowrap;
+}
+.daynav button span{font:10px/1.2 var(--mono)}
+.daynav button small{font:800 14px/1.2 var(--sans)}
+.day-summary{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:9px;
+ width:100%;
+ padding:20px 14px 15px;
+ text-align:center;
+}
+.day-summary>div:first-child{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ width:100%;
+ text-align:center;
+}
+.day-date,.day-title,.lesson-count{text-align:center}
+@media(max-width:620px){
+ .daynav{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:10px 7px 12px}
+ .daynav button{min-width:0;width:100%;min-height:54px;padding:7px 1px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+ .daynav-name-full,.daynav-date-full{display:none}
+ .daynav-name-short,.daynav-date-short{display:inline}
+ .daynav button .daynav-name{font-size:9px;line-height:1}
+ .daynav button small{font:700 13px/1 var(--sans)}
+ .day-date{font-size:9px;letter-spacing:.035em;line-height:1.5;white-space:normal}
+ .panel-top{padding:17px 12px}
+ .calendar-bar{
+  grid-template-columns:34px minmax(0,1fr) 34px;
+  gap:8px;
+  padding:13px 10px 7px;
+ }
+ .calendar-info{max-width:none}
+ .calendar-info strong{font-size:12px}
+ .calendar-info span{font-size:8px;line-height:1.5}
+ .calendar-arrow{min-height:36px}
+  .daynav{gap:5px;padding:12px 10px 14px}
+ .daynav button{min-height:56px;padding:7px 1px}
+ .daynav button span{font-size:8px}
+ .daynav button small{font-size:12px}
+}
+
+
+/* Расписание на мобильных экранах. */
+@media(max-width:620px){
+ .section-head,
+ .section-head>div{
+  width:100%;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+ }
+ .section-head h2,
+ .section-caption{
+  width:100%;
+  text-align:center;
+ }
+ .lesson{
+  grid-template-columns:minmax(0,1fr);
+  justify-items:center;
+  gap:7px;
+  padding:15px 10px;
+  text-align:center;
+ }
+ .lesson-no{
+  grid-row:auto;
+  align-self:center;
+  text-align:center;
+ }
+ .subject-wrap{
+  width:100%;
+  justify-content:center;
+  text-align:center;
+ }
+ .subject{
+  width:100%;
+  text-align:center;
+ }
+ .time,
+ .room{
+  grid-column:auto;
+  width:100%;
+  text-align:center;
+  white-space:normal;
+ }
+ .room-label{display:inline;margin-right:6px;color:var(--muted-2);font:9px var(--mono);letter-spacing:.04em}
+}
+
+
+/* На компьютере полные подписи, на телефоне короткие. */
+.daynav-name-short,.daynav-date-short{display:none!important}
+.daynav button .daynav-name-full{font-weight:800}
+.daynav button .daynav-date-full{font-weight:800}
+
+/* Короткие подписи календаря на узких экранах. */
+@media(max-width:620px){
+ .daynav{
+  display:grid!important;
+  grid-template-columns:repeat(7,minmax(0,1fr))!important;
+  gap:4px!important;
+  width:100%;
+  padding:10px 8px!important;
+  overflow:visible!important;
+ }
+ .daynav button{
+  display:flex!important;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  width:100%;
+  min-width:0!important;
+  min-height:49px;
+  padding:5px 0!important;
+ }
+ .daynav button .daynav-name-full,
+ .daynav button .daynav-date-full{display:none!important}
+ .daynav button .daynav-name-short,
+ .daynav button .daynav-date-short{display:block!important;font-weight:800}
+ .daynav button .daynav-name{font:700 8px/1 var(--mono);letter-spacing:0}
+ .daynav button small{font:700 8px/1.1 var(--sans);white-space:nowrap}
+}
+
+/* Единый вид календаря на компьютере и телефоне. */
+.daynav{
+ display:grid!important;
+ grid-template-columns:repeat(7,minmax(0,1fr))!important;
+ gap:6px!important;
+ overflow:visible!important;
+}
+.daynav button{
+ min-width:0!important;
+ width:100%!important;
+ min-height:56px!important;
+ padding:7px 2px!important;
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ justify-content:center!important;
+ gap:5px!important;
+}
+.daynav button .daynav-name{
+ display:block!important;
+ width:100%;
+ font:800 9px/1.1 var(--mono)!important;
+ letter-spacing:0!important;
+ text-align:center;
+ white-space:nowrap;
+}
+.daynav button small{
+ display:block!important;
+ width:100%;
+ font:800 12px/1.1 var(--sans)!important;
+ text-align:center;
+ white-space:nowrap;
+}
+
+
+/* Финальная адаптация информационных виджетов */
+.metrics{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+  gap:14px;
+}
+.metric{
+  min-width:0;
+  width:100%;
+  min-height:0;
+  height:100%;
+  overflow:hidden;
+}
+.metric-next{min-width:0}
+.metrics>#widget-count{grid-column:1/-1;width:calc((100% - 14px)/2);justify-self:center}
+.metric-row{
+  min-width:0;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:start;
+  gap:5px 10px;
+}
+.metric-row-value{
+  min-width:0;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+.metric-row-room{
+  max-width:100%;
+  white-space:normal;
+  text-align:center;
+}
+.timer-line,.count-line{
+  min-width:0;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:8px;
+}
+.timer-label,.count-line>span{
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.timer-value,.count-line strong{
+  min-width:0;
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+.metric-value,.metric-detail{
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+@media(max-width:620px){
+  .metrics{grid-template-columns:minmax(0,1fr);gap:10px}
+  .metrics>#widget-count{grid-column:auto;width:100%;justify-self:stretch}
+  #widget-next{order:1}
+  #widget-timer{order:2}
+  #widget-break{order:3}
+  #widget-count{order:4}
+  .metric{padding:15px 16px}
+  .metric-next{gap:7px}
+  .metric-row{grid-template-columns:minmax(0,1fr) auto;padding:9px 10px}
+  .metric-row-value{font-size:clamp(15px,4.2vw,18px)}
+  .timer-line,.count-line{grid-template-columns:minmax(0,1fr) auto;padding:9px 10px}
+  .timer-label,.count-line>span{font-size:10px}
+  .timer-value,.count-line strong{font-size:14px}
+}
+
+/* Спокойное оформление без лишних эффектов */
+.scroll-progress{display:none}
+.reveal-on-scroll{opacity:1;transform:none;filter:none;transition:none;will-change:auto}
+.hero .eyebrow,.hero h1,.hero-copy,.hero-actions,.hero-art,.hero-art-frame,.metrics,.section-head,.schedule-panel,.footer,.lesson{animation:none}
+.hero-art-frame{box-shadow:0 12px 36px #0006}
+.metric:hover,.schedule-panel:hover,.hero-art-frame:hover{transform:none;box-shadow:none}
+.btn:hover{transform:none;box-shadow:none}
+
+/* Dashboard grid: four widgets in two columns on desktop. */
+@media(min-width:621px){
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .metrics>#widget-count,.metrics>#widget-break{
+    grid-column:auto!important;
+    width:100%!important;
+    justify-self:stretch!important;
+    margin-inline:0!important;
+  }
+}
+@media(max-width:620px){
+  .metrics{grid-template-columns:minmax(0,1fr)!important}
+  .metrics>#widget-count,.metrics>#widget-break{
+    grid-column:1!important;
+    width:100%!important;
+    justify-self:stretch!important;
+    margin-inline:0!important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="scroll-progress" aria-hidden="true"></div>
+<div class="shell">
+<header class="topbar">
+ <a class="brand" href="./" aria-label="Расписание 9Г - главная">
+  <span class="brand-mark">9Г</span>
+  <span class="brand-name">Расписание уроков<span class="brand-sub">УЧЕБНАЯ НЕДЕЛЯ / 9Г</span></span>
+ </a>
+</header>
+<main>
+<section class="hero">
+ <div>
+  <div class="eyebrow">РАСПИСАНИЕ / 9Г</div>
+  <h1>Учебная неделя.<br><span>План каждого дня.</span></h1>
+  <p class="hero-copy">Уроки, время занятий и кабинеты на каждый день. Расписание обновляет владелец вручную.</p>
+  <div class="hero-actions">
+   <a class="btn btn-primary" href="#schedule-section">К расписанию</a>
+   <a class="btn" href="https://github.com/shoymean/school-timetable" target="_blank" rel="noopener noreferrer">О проекте</a>
+  </div>
+ </div>
+ <div class="hero-art" aria-hidden="true">
+  <div class="hero-art-frame">
+   <div class="art-top"><span class="art-lights"><i></i><i></i><i></i></span><span>НЕДЕЛЯ / КЛАСС 9Г</span><span>01-05</span></div>
+   <div class="art-content">
+    <div class="art-label">ПЛАН УЧЕБНОЙ НЕДЕЛИ</div>
+    <div class="art-title">Время для <span>учёбы.</span></div>
+    <div class="art-week">
+     <div class="art-day active"><b>ПН</b><strong>01</strong></div>
+     <div class="art-day"><b>ВТ</b><strong>02</strong></div>
+     <div class="art-day"><b>СР</b><strong>03</strong></div>
+     <div class="art-day"><b>ЧТ</b><strong>04</strong></div>
+     <div class="art-day"><b>ПТ</b><strong>05</strong></div>
+    </div>
+    <div class="art-bottom"><span>КЛАСС / 9Г</span><span class="art-status">ДАННЫЕ АКТУАЛЬНЫ</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="metrics" aria-label="Информация на сегодня">
+ <button class="metric metric-action metric-next" id="widget-next" type="button" aria-label="Открыть текущий и следующий урок">
+  <span class="metric-label">СЕЙЧАС</span>
+  <span class="metric-row"><span class="metric-row-label">Сейчас</span><strong class="metric-row-value" id="widget-current-value">Проверяем…</strong><span class="metric-row-room" id="widget-current-room"></span></span>
+  <span class="metric-row"><span class="metric-row-label">Следующий</span><strong class="metric-row-value" id="widget-next-value">Проверяем…</strong><span class="metric-row-room" id="widget-next-room"></span></span>
+ </button>
+ <button class="metric metric-action" id="widget-timer" type="button" aria-label="Открыть расписание и посмотреть оба таймера">
+  <span class="metric-label">ТАЙМЕР УРОКА</span>
+  <span class="timer-line"><span class="timer-label">До начала следующего</span><strong class="timer-value" id="widget-timer-next">-</strong></span>
+  <span class="timer-line"><span class="timer-label">До конца урока</span><strong class="timer-value" id="widget-timer-end">-</strong></span>
+ </button>
+ <button class="metric metric-action" id="widget-count" type="button" aria-label="Открыть количество и остаток уроков на сегодня">
+  <span class="metric-label">УРОКИ</span>
+  <span class="count-line"><span>Сегодня</span><strong id="widget-count-value">-</strong></span>
+  <span class="count-line"><span>Осталось</span><strong id="widget-count-remaining">-</strong></span>
+ </button>
+ <button class="metric metric-action" id="widget-break" type="button" aria-label="Открыть расписание и посмотреть ближайшую перемену">
+  <span class="metric-label">БЛИЖАЙШАЯ ПЕРЕМЕНА</span>
+  <span class="count-line"><span id="widget-break-label">До перемены</span><strong id="widget-break-value">-</strong></span>
+  <span class="count-line"><span>Длительность</span><strong id="widget-break-duration">-</strong></span>
+ </button>
+</section>
+<section class="schedule-section" id="schedule-section">
+ <div class="section-head">
+  <div><div class="section-kicker">УЧЕБНАЯ НЕДЕЛЯ / 01</div><h2>План занятий</h2></div>
+  <p class="section-caption">Нажмите на день недели, чтобы открыть список уроков и кабинетов.</p>
+ </div>
+ <div class="schedule-panel">
+  <div class="panel-top">
+   <div class="panel-name"><span class="panel-mark">9Г</span> Учебный план класса</div>
+   <div class="panel-code">9Г / ДАННЫЕ НЕДЕЛИ</div>
+  </div>
+  <div class="calendar-bar">
+   <button class="calendar-arrow" id="week-prev" type="button" aria-label="Предыдущая неделя" disabled>‹</button>
+   <div class="calendar-info"><strong id="week-label">Календарь недели</strong><span id="week-hint">Загружаем доступные даты…</span></div>
+   <button class="calendar-arrow" id="week-next" type="button" aria-label="Следующая неделя" disabled>›</button>
+  </div>
+  <nav class="daynav" id="days" aria-label="Календарь расписания на неделю"></nav>
+  <div id="schedule" aria-live="polite">
+   <div class="schedule-skeleton" aria-label="Загружаем расписание">
+    <div class="skeleton-line skeleton-date"></div><div class="skeleton-line skeleton-title"></div>
+    <div class="skeleton-row"><i></i><i></i><i></i></div><div class="skeleton-row"><i></i><i></i><i></i></div>
+    <div class="skeleton-row"><i></i><i></i><i></i></div><div class="skeleton-row"><i></i><i></i><i></i></div>
+   </div>
+  </div>
+ </div>
+ <div class="statusline" id="status" role="status" aria-live="polite">Проверяем актуальность данных…</div>
+</section>
+</main>
+<section class="footer-contact" aria-label="Обратная связь">
+ <strong>Нашли ошибку или есть предложение?</strong>
+ <p>Напишите в Telegram: <a href="https://t.me/ozafi" target="_blank" rel="noopener noreferrer">@ozafi</a>.</p>
+</section>
+<div class="owner-refresh">
+ <a class="btn" href="https://github.com/shoymean/school-timetable/actions/workflows/update-schedule.yml" target="_blank" rel="noopener noreferrer" aria-label="Открыть ручное обновление расписания в GitHub Actions">Обновить расписание · владелец</a>
+ <small>Доступно владельцу и участникам с правом записи.</small>
+</div>
+<footer class="footer">
+ <span>9Г · РАСПИСАНИЕ</span>
+ <div class="footer-links">
+  <a href="https://github.com/shoymean/school-timetable" target="_blank" rel="noopener noreferrer">РЕПОЗИТОРИЙ ↗</a>
+  <a class="owner-tag" href="https://github.com/shoymean" target="_blank" rel="noopener noreferrer">@shoymean</a>
+ </div>
+</footer>
+</div>
+<script>
+const API="./schedule.json";
+let payload=null,selected=0,weekIndex=0,loadSequence=0,activeLoadController=null,userSelectedDay=false,lastEkaterinburgDate=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"-").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SUBJECTS={"рмг":"Россия: мои горизонты","рус":"Русский язык","лит":"Литература","алг":"Алгебра","геом":"Геометрия","мат":"Математика","матем":"Математика","физ":"Физика","общ":"Обществознание","биол":"Биология","ист":"История","геог":"География","иняз":"Иностранный язык","инф":"Информатика","изо":"Изобразительное искусство","муз":"Музыка","труд":"Труд (технология)","ф-ра":"Физкультура","клч":"Классный час","обзр":"Основы безопасности и защиты Родины"};
+const fullName=s=>String(s??"").split(/\s*\/\s*/).map(x=>SUBJECTS[x.toLowerCase().replace(/[\s.]/g,"")]||x).join(" / ");
+const rules=new Intl.PluralRules("ru");
+const plural=(n,[one,few,many])=>({one,few,many}[rules.select(n)]||many);
+const formatCount=(n,forms)=>`${n} ${plural(n,forms)}`;
+function todayEkaterinburg(){
+ const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Yekaterinburg",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+ const part=type=>parts.find(item=>item.type===type)?.value||"00";
+ return part("year")+"-"+part("month")+"-"+part("day");
+}
+function preferredDayIndex(days,today){
+ const exact=days.findIndex(day=>day.date===today);
+ if(exact>=0)return exact;
+ const dated=days.map((day,index)=>({index,date:day.date}))
+  .filter(item=>typeof item.date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(item.date));
+ const upcoming=dated.filter(item=>item.date>=today).sort((a,b)=>a.date.localeCompare(b.date))[0];
+ if(upcoming)return upcoming.index;
+ const previous=dated.sort((a,b)=>b.date.localeCompare(a.date))[0];
+ return previous?.index??0;
+}
+function selectDay(index){selected=index;userSelectedDay=true;render()}
+function validPayload(data){
+ if(!data||typeof data!=="object"||data.class!=="9Г"||
+    !["ok","stale","unavailable"].includes(data.status)||!Array.isArray(data.days))return false;
+ if(data.status!=="unavailable"&&(!data.days.length||!Number.isFinite(Date.parse(data.updatedAt||""))))return false;
+ return data.days.every(day=>{
+  if(!day||typeof day!=="object"||!Array.isArray(day.lessons))return false;
+  if(day.date!==null&&day.date!==undefined&&!/^\d{4}-\d{2}-\d{2}$/.test(day.date))return false;
+  return day.lessons.every(lesson=>lesson&&Number.isInteger(lesson.number)&&lesson.number>0&&
+   typeof lesson.subject==="string"&&lesson.subject.trim().length>0&&
+   ["start","end"].every(key=>lesson[key]===null||lesson[key]===undefined||/^\d{2}:\d{2}$/.test(lesson[key]))&&
+   (lesson.room===null||lesson.room===undefined||typeof lesson.room==="string"));
+ });
+}
+function fmtCompactDate(s){
+ if(!s)return "-";
+ const d=new Date(s+"T12:00:00Z");
+ if(Number.isNaN(d.getTime()))return "-";
+ return new Intl.DateTimeFormat("ru-RU",{day:"numeric",month:"short",timeZone:"UTC"}).format(d);
+}
+function fmtFullDate(s){
+ if(!s)return "Дата не указана";
+ const d=new Date(s+"T12:00:00Z");
+ if(Number.isNaN(d.getTime()))return "Дата не указана";
+ const value=new Intl.DateTimeFormat("ru-RU",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"}).format(d);
+ return value.charAt(0).toLocaleUpperCase("ru-RU")+value.slice(1);
+}
+function weekStart(dateString){
+ const d=new Date(dateString+"T00:00:00Z");
+ if(Number.isNaN(d.getTime()))return null;
+ d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));
+ return d.toISOString().slice(0,10);
+}
+function availableWeeks(){
+ return [...new Set((payload?.days||[]).map(day=>weekStart(day.date)).filter(Boolean))].sort();
+}
+function renderCalendar(){
+ const nav=$("days"),weeks=availableWeeks();
+ nav.innerHTML="";
+ if(!weeks.length){$("week-label").textContent="Календарь недели";$("week-hint").textContent="Даты пока недоступны";$("week-prev").disabled=true;$("week-next").disabled=true;return}
+ const selectedWeek=weekStart(payload.days[selected]?.date)||weeks[0];
+ weekIndex=Math.max(0,weeks.indexOf(selectedWeek));
+ const start=weeks[weekIndex],startDate=new Date(start+"T00:00:00Z");
+ const endDate=new Date(startDate);endDate.setUTCDate(endDate.getUTCDate()+6);
+ const fmt=d=>new Intl.DateTimeFormat("ru-RU",{day:"numeric",month:"long",timeZone:"UTC"}).format(d);
+ $("week-label").textContent=fmt(startDate)+" - "+fmt(endDate);
+ const daysInWeek=payload.days.filter(day=>weekStart(day.date)===start).length;
+ $("week-hint").textContent=formatCount(daysInWeek,["день с расписанием","дня с расписанием","дней с расписанием"])+" · доступны только опубликованные даты";
+ $("week-prev").disabled=weekIndex===0;
+ $("week-next").disabled=weekIndex===weeks.length-1;
+ $("week-prev").onclick=()=>{if(weekIndex>0){const target=weeks[weekIndex-1];selectDay(payload.days.findIndex(day=>weekStart(day.date)===target))}};
+ $("week-next").onclick=()=>{if(weekIndex<weeks.length-1){const target=weeks[weekIndex+1];selectDay(payload.days.findIndex(day=>weekStart(day.date)===target))}};
+ for(let i=0;i<7;i++){
+  const date=new Date(startDate);date.setUTCDate(date.getUTCDate()+i);
+  const iso=date.toISOString().slice(0,10),index=payload.days.findIndex(day=>day.date===iso);
+  const b=document.createElement("button");
+  b.type="button";b.disabled=index<0;b.className=(index===selected?"active ":"")+(iso===todayEkaterinburg()?"today":"");
+  const shortNames=["Пн.","Вт.","Ср.","Чт.","Пт.","Сб.","Вс."];
+  b.innerHTML='<span class="daynav-name">'+shortNames[i]+'</span><small>'+esc(fmtCompactDate(iso))+'</small>';
+  b.setAttribute("aria-pressed",String(index===selected));
+  if(index>=0)b.onclick=()=>selectDay(index);
+  nav.append(b);
+ }
+}
+function render(){
+ const nav=$("days"),box=$("schedule");nav.innerHTML="";
+ if(!payload||!["ok","stale"].includes(payload.status)||!payload.days?.length){
+  box.innerHTML='<div class="empty">'+esc(payload?.message||"Расписание пока недоступно.")+'</div>';renderCalendar();return;
+ }
+ renderCalendar();
+ const day=payload.days[selected]||payload.days[0],lessons=day.lessons||[];
+ const isWeekend=day.isSchoolDay===false||["Суббота","Воскресенье"].includes(day.weekday);
+ let html='<div class="day-summary"><div><div class="day-date">'+esc(day.date?fmtFullDate(day.date):(day.weekday||"День не указан"))+'</div><div class="day-title">'+(isWeekend?"Выходной":"Занятия")+'</div></div><div class="lesson-count">'+(lessons.length?formatCount(lessons.length,["урок","урока","уроков"]):"НЕТ УРОКОВ")+'</div></div>';
+ const notices=[];
+ if(payload.status==="stale")notices.push(payload.message||"Показано последнее успешное расписание.");
+ if(Array.isArray(payload.warnings))notices.push(...payload.warnings);
+ if(Array.isArray(day.warnings))notices.push(...day.warnings);
+ if(day.date&&day.date<todayEkaterinburg())notices.push("В источнике указана прошедшая дата расписания.");
+ [...new Set(notices)].forEach(note=>html+='<div class="notice">'+esc(note)+'</div>');
+ if(lessons.length){
+  html+='<div class="table-head"><span>УРОК</span><span>ДИСЦИПЛИНА</span><span>НАЧАЛО / КОНЕЦ</span><span>КАБИНЕТ</span></div><div class="lesson-list">'+lessons.map((l,i)=>{
+   const time=isWeekend?"":(l.start&&l.end?esc(l.start)+" - "+esc(l.end):"Время не указано");
+   return '<article class="lesson" data-lesson-index="'+i+'" data-start="'+esc(l.start||"")+'" data-end="'+esc(l.end||"")+'"><span class="lesson-no">0'+esc(l.number)+'</span><span class="subject-wrap"><span class="subject">'+esc(fullName(l.subject))+'</span></span><span class="time">'+(time||"-")+'</span><span class="room"><span class="room-label">Кабинет</span><span class="room-value">'+esc(typeof l.room==="string"&&l.room.trim()?l.room.trim():"-")+'</span></span></article>';
+  }).join("")+'</div>';
+ }else html+='<div class="empty">На выбранный день занятий нет.</div>';
+ box.innerHTML=html;
+ animateScheduleContent();
+ updateCurrentLesson();
+ updateDashboardWidgets();
+}
+async function load(){
+ const requestId=++loadSequence;
+ if(activeLoadController)activeLoadController.abort();
+ const controller=new AbortController();
+ activeLoadController=controller;
+ $("status").textContent="ОБНОВЛЯЕМ ДАННЫЕ…";
+ $("status").classList.remove("ok");
+ try{
+  const r=await fetch(API+"?v="+Date.now(),{cache:"no-store",signal:controller.signal});
+  if(!r.ok)throw Error("HTTP "+r.status);
+  const next=await r.json();
+  if(requestId!==loadSequence)return;
+  if(!validPayload(next))throw Error("Некорректная структура расписания");
+  const previousSelectedDate=payload?.days?.[selected]?.date;
+  payload=next;
+  const today=todayEkaterinburg();
+  if(lastEkaterinburgDate!==today){userSelectedDay=false;lastEkaterinburgDate=today}
+  if(!userSelectedDay)selected=preferredDayIndex(payload.days,today);
+  else{
+   const retained=payload.days.findIndex(day=>day.date===previousSelectedDate);
+   if(retained>=0)selected=retained;
+   else{userSelectedDay=false;selected=preferredDayIndex(payload.days,today)}
+  }
+  render();
+  const source=r.headers.get("X-Schedule-Source");
+  if(source==="offline-cache")$("status").textContent="НЕТ СЕТИ · ПОКАЗАНА СОХРАНЁННАЯ ВЕРСИЯ";
+  else if(payload.status==="stale")$("status").textContent=payload.message||"ПОКАЗАНА ПОСЛЕДНЯЯ УСПЕШНАЯ ВЕРСИЯ";
+  else if(payload.status==="unavailable")$("status").textContent=payload.message||"ДАННЫЕ ВРЕМЕННО НЕДОСТУПНЫ";
+  else{
+   const updated=payload.updatedAt?new Date(payload.updatedAt):null;
+   const stamp=updated&&!Number.isNaN(updated.getTime())?updated.toLocaleString("ru-RU",{timeZone:"Asia/Yekaterinburg"}):null;
+   $("status").textContent=stamp?"ОБНОВЛЕНО · "+stamp:"РАСПИСАНИЕ ЗАГРУЖЕНО";
+   $("status").classList.add("ok");
+  }
+ }catch(e){
+  if(controller.signal.aborted||requestId!==loadSequence)return;
+  $("status").textContent="НЕ УДАЛОСЬ ЗАГРУЗИТЬ ДАННЫЕ";
+  if(!payload)$("schedule").innerHTML='<div class="empty">Не получилось получить расписание. Проверьте интернет-соединение и обновите страницу.</div>';
+ }finally{
+  if(activeLoadController===controller)activeLoadController=null;
+ }
+}
+function timeToMinutes(value){
+ const match=String(value||"").match(/^(\d{1,2}):(\d{2})$/);
+ if(!match)return null;
+ const hours=Number(match[1]),minutes=Number(match[2]);
+ return hours<=23&&minutes<=59?hours*60+minutes:null;
+}
+function ekaterinburgClock(){
+ const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Yekaterinburg",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
+ return timeToMinutes((parts.find(part=>part.type==="hour")?.value||"00")+":"+(parts.find(part=>part.type==="minute")?.value||"00"));
+}
+function formatRemainingMinutes(minutes){
+ if(!Number.isFinite(minutes)||minutes<0)return "-";
+ if(minutes===0)return "Сейчас";
+ const hours=Math.floor(minutes/60),rest=minutes%60;
+ if(hours===0)return rest+" мин";
+ return rest===0?hours+" ч":hours+" ч "+String(rest).padStart(2,"0")+" мин";
+}
+function getLessonState(day,now){
+ const lessons=(day?.lessons||[]).map(lesson=>({
+  lesson,
+  start:timeToMinutes(lesson.start),
+  end:timeToMinutes(lesson.end)
+ })).sort((a,b)=>(a.start??Infinity)-(b.start??Infinity));
+ const active=lessons.filter(item=>item.start!==null&&item.end!==null&&item.start<=now&&now<item.end)
+  .sort((a,b)=>b.start-a.start)[0]||null;
+ const next=lessons.find(item=>item.start!==null&&item.start>now)||null;
+ const previous=!active&&next?lessons
+  .filter(item=>item.end!==null&&item.end<=now&&item.start!==null&&item.start<next.start)
+  .sort((a,b)=>b.end-a.end)[0]||null:null;
+ const breakInProgress=!!(!active&&previous&&next&&previous.end<=now&&now<next.start);
+ const cafeteriaAfterIndex={"Понедельник":1,"Вторник":1,"Четверг":1,"Среда":2,"Пятница":2};
+ const targetIndex=cafeteriaAfterIndex[day?.weekday];
+ const cafeteria=breakInProgress&&targetIndex!==undefined&&lessons.indexOf(previous)===targetIndex?previous:null;
+ return {lessons,active,next,previous,cafeteria,breakInProgress};
+}
+function updateDashboardWidgets(){
+ const today=todayEkaterinburg();
+ const day=payload?.days?.find(item=>item.date===today);
+ const now=ekaterinburgClock();
+ const count=$("widget-count-value"),remainingCount=$("widget-count-remaining");
+ const todayLessons=Array.isArray(day?.lessons)?day.lessons:[];
+ if(count)count.textContent=day?formatCount(todayLessons.length,["урок","урока","уроков"]):"Нет данных";
+ if(remainingCount){
+  if(!day)remainingCount.textContent="Нет данных";
+  else{
+   const remaining=todayLessons.filter(item=>{
+    const end=timeToMinutes(item.end),start=timeToMinutes(item.start);
+    return end!==null?end>now:start!==null&&start>now;
+   }).length;
+   remainingCount.textContent=formatCount(remaining,["урок","урока","уроков"]);
+  }
+ }
+ const state=getLessonState(day,now);
+ const {lessons,active,next}=state;
+ const currentValue=$("widget-current-value"),currentRoom=$("widget-current-room");
+ const nextValue=$("widget-next-value"),nextRoom=$("widget-next-room");
+ const roomText=lesson=>typeof lesson?.room==="string"&&lesson.room.trim()?lesson.room.trim():"-";
+ const setLesson=(valueEl,roomEl,item,emptyText)=>{
+  if(valueEl)valueEl.textContent=item?fullName(item.lesson.subject):emptyText;
+  if(roomEl)roomEl.textContent=item?"Каб. "+roomText(item.lesson):"-";
+ };
+ if(!day){
+  setLesson(currentValue,currentRoom,null,"Нет данных");
+  setLesson(nextValue,nextRoom,null,"Нет данных");
+ }else{
+  if(active)setLesson(currentValue,currentRoom,active,"Сейчас нет урока");
+  else if(state.cafeteria){
+   if(currentValue)currentValue.textContent="Столовая";
+   if(currentRoom)currentRoom.textContent="-";
+  }else if(state.breakInProgress){
+   if(currentValue)currentValue.textContent="Перемена идет";
+   if(currentRoom)currentRoom.textContent="-";
+  }else setLesson(currentValue,currentRoom,null,"Сейчас нет урока");
+  setLesson(nextValue,nextRoom,next,lessons.length?"Больше нет":"Сегодня уроков нет");
+ }
+ updateLessonTimer(day,now,state);
+ updateBreakWidget(day,now);
+}
+function updateBreakWidget(day,now){
+ const label=$("widget-break-label"),value=$("widget-break-value"),duration=$("widget-break-duration");
+ if(!label||!value||!duration)return;
+ const lessons=(day?.lessons||[]).map(lesson=>({
+  start:timeToMinutes(lesson.start),end:timeToMinutes(lesson.end)
+ })).filter(item=>item.start!==null&&item.end!==null&&item.end>item.start)
+  .sort((a,b)=>a.start-b.start);
+ if(!day||lessons.length<2){
+  label.textContent="До перемены";value.textContent=day?"Нет данных":"Нет данных";duration.textContent="-";return;
+ }
+ const breaks=[];
+ for(let i=0;i<lessons.length-1;i++){
+  const start=lessons[i].end,end=lessons[i+1].start;
+  if(end>start)breaks.push({start,end});
+ }
+ const current=breaks.find(item=>item.start<=now&&now<item.end);
+ const upcoming=current||breaks.find(item=>item.start>now);
+ if(!upcoming){
+  label.textContent="До перемены";value.textContent="Перемены закончились";duration.textContent="-";return;
+ }
+ if(current){
+  label.textContent="До конца перемены";
+  value.textContent=formatRemainingMinutes(current.end-now);
+ }else{
+  label.textContent="До перемены";
+  value.textContent=formatRemainingMinutes(upcoming.start-now);
+ }
+ duration.textContent=(upcoming.end-upcoming.start)+" мин";
+}
+function updateLessonTimer(day,now,state=getLessonState(day,now)){
+ const endValue=$("widget-timer-end"),nextValue=$("widget-timer-next");
+ if(!endValue||!nextValue)return;
+ if(!day){endValue.textContent="Нет данных";nextValue.textContent="Нет данных";return}
+ const {active,next}=state;
+ if(active&&active.end!==null)endValue.textContent=formatRemainingMinutes(active.end-now);
+ else endValue.textContent="Нет активного урока";
+ if(next&&next.start!==null)nextValue.textContent=formatRemainingMinutes(next.start-now);
+ else nextValue.textContent="Больше нет уроков";
+}
+function updateCurrentLesson(){
+ const today=todayEkaterinburg(),now=ekaterinburgClock();
+ const day=payload?.days?.[selected],lessons=day?.lessons||[];
+ const lastEnd=Math.max(-1,...lessons.map(lesson=>timeToMinutes(lesson.end)).filter(value=>value!==null));
+ const schoolDayIsOver=lastEnd>=0&&now>=lastEnd;
+ if(!userSelectedDay&&day?.date===today&&schoolDayIsOver){
+  const next=payload.days.map((item,index)=>({item,index}))
+   .filter(entry=>typeof entry.item.date==="string"&&entry.item.date>today)
+   .sort((a,b)=>a.item.date.localeCompare(b.item.date))[0];
+  if(next&&next.index!==selected){
+   selected=next.index;
+   render();
+   return;
+  }
+ }
+ const state=getLessonState(day,now);
+ const canMarkToday=!!day&&day.date===today&&!schoolDayIsOver;
+ const nextLessonIndex=state.next?day.lessons.indexOf(state.next.lesson):-1;
+ document.querySelectorAll("#schedule .lesson").forEach(el=>{
+  const start=timeToMinutes(el.dataset.start),end=timeToMinutes(el.dataset.end);
+  const active=canMarkToday&&start!==null&&end!==null&&now>=start&&now<end;
+  const upcoming=canMarkToday&&!active&&Number(el.dataset.lessonIndex)===nextLessonIndex;
+  el.classList.toggle("current",!!active);
+  el.classList.toggle("next",!!upcoming);
+  const wrap=el.querySelector(".subject-wrap");
+  let currentBadge=wrap?.querySelector(".current-badge");
+  let nextBadge=wrap?.querySelector(".next-badge");
+  if(active&&!currentBadge){currentBadge=document.createElement("span");currentBadge.className="current-badge";currentBadge.textContent="СЕЙЧАС";wrap.append(currentBadge)}
+  if(!active&&currentBadge)currentBadge.remove();
+  if(upcoming&&!nextBadge){nextBadge=document.createElement("span");nextBadge.className="next-badge";nextBadge.textContent="СЛЕДУЮЩИЙ";wrap.append(nextBadge)}
+  if(!upcoming&&nextBadge)nextBadge.remove();
+ });
+ updateDashboardWidgets();
+}
+function activateDashboardWidgets(){
+ ["widget-count","widget-next","widget-timer","widget-break"].forEach(id=>{
+  const button=$(id);
+  if(button)button.addEventListener("click",()=>{
+   const today=todayEkaterinburg(),index=payload?.days?.findIndex(day=>day.date===today)??-1;
+   if(index>=0)selectDay(index);
+   $("schedule-section").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+  });
+ });
+}
+function animateScheduleContent(){
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const box=$("schedule");
+ box.querySelectorAll(".day-summary,.notice,.table-head,.empty").forEach((el,i)=>{
+  el.classList.add("day-enter");
+  el.style.animationDelay=(i*45)+"ms";
+ });
+ box.querySelectorAll(".lesson").forEach((el,i)=>{
+  el.classList.add("day-enter");
+  el.style.setProperty("--lesson-delay",(i*55)+"ms");
+ });
+}
+function initMotion(){
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const revealTargets=document.querySelectorAll(".metrics,.section-head,.schedule-panel,.statusline,.footer");
+ revealTargets.forEach((el,i)=>{
+  el.classList.add("reveal-on-scroll");
+  el.style.setProperty("--reveal-delay",(i%2)*90+"ms");
+ });
+ if(!reduced&&"IntersectionObserver"in window){
+  const observer=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{
+    if(entry.isIntersecting){
+     entry.target.classList.add("is-visible");
+     observer.unobserve(entry.target);
+    }
+   });
+  },{threshold:.12,rootMargin:"0px 0px -45px 0px"});
+  revealTargets.forEach(el=>observer.observe(el));
+ }else revealTargets.forEach(el=>el.classList.add("is-visible"));
+ let ticking=false;
+ const updateProgress=()=>{
+  const max=document.documentElement.scrollHeight-window.innerHeight;
+  const value=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
+  document.documentElement.style.setProperty("--scroll-progress",value);
+  ticking=false;
+ };
+ if(!reduced){
+  window.addEventListener("scroll",()=>{
+   if(!ticking){window.requestAnimationFrame(updateProgress);ticking=true}
+  },{passive:true});
+  updateProgress();
+ }
+}
+initMotion();
+activateDashboardWidgets();
+updateDashboardWidgets();
+document.querySelectorAll('a[href="#schedule-section"]').forEach(link=>link.addEventListener("click",event=>{
+ event.preventDefault();
+ const target=$("schedule-section");
+ target.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+ history.replaceState(null,"","#schedule-section");
+}));
+setInterval(updateCurrentLesson,30*1000);
+load();
+if("serviceWorker"in navigator){
+ navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{});
+}
+</script>
+</body>
+</html>
