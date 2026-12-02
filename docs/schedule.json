@@ -1,0 +1,161 @@
+{
+  "class": "9Г",
+  "updatedAt": "2026-12-02T21:50:10.292400+03:00",
+  "lastAttemptAt": "2026-12-02T21:50:10.292400+03:00",
+  "source": "https://xn--1274-63d3dhx2g.xn--p1ai/5-11-classes/the-timetable/",
+  "days": [
+    {
+      "date": "2026-12-01",
+      "weekday": "Вторник",
+      "isSchoolDay": true,
+      "warnings": [],
+      "lessons": [
+        {
+          "number": 2,
+          "start": "09:35",
+          "end": "10:15",
+          "subject": "Ф-ра",
+          "room": null
+        },
+        {
+          "number": 3,
+          "start": "10:30",
+          "end": "11:10",
+          "subject": "Физ",
+          "room": "307"
+        },
+        {
+          "number": 4,
+          "start": "11:25",
+          "end": "12:05",
+          "subject": "Геом",
+          "room": "308"
+        },
+        {
+          "number": 5,
+          "start": "12:15",
+          "end": "12:55",
+          "subject": "Геом",
+          "room": "308"
+        },
+        {
+          "number": 6,
+          "start": "13:00",
+          "end": "13:40",
+          "subject": "Общ",
+          "room": "403"
+        },
+        {
+          "number": 7,
+          "start": "13:50",
+          "end": "14:30",
+          "subject": "Кл.ч.",
+          "room": "302"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "weekday": "Среда",
+      "isSchoolDay": true,
+      "warnings": [],
+      "lessons": [
+        {
+          "number": 1,
+          "start": "08:00",
+          "end": "08:40",
+          "subject": "Ист",
+          "room": "309"
+        },
+        {
+          "number": 2,
+          "start": "08:50",
+          "end": "09:30",
+          "subject": "Ф-ра",
+          "room": null
+        },
+        {
+          "number": 3,
+          "start": "09:45",
+          "end": "10:25",
+          "subject": "Алг",
+          "room": "308"
+        },
+        {
+          "number": 4,
+          "start": "10:35",
+          "end": "11:15",
+          "subject": "Алг",
+          "room": "308"
+        },
+        {
+          "number": 5,
+          "start": "11:30",
+          "end": "12:10",
+          "subject": "Биол",
+          "room": "211"
+        },
+        {
+          "number": 6,
+          "start": "12:20",
+          "end": "13:00",
+          "subject": "Лит",
+          "room": "405"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "weekday": "Четверг",
+      "isSchoolDay": true,
+      "warnings": [],
+      "lessons": [
+        {
+          "number": 2,
+          "start": "09:35",
+          "end": "10:15",
+          "subject": "ОБЗР",
+          "room": "407"
+        },
+        {
+          "number": 3,
+          "start": "10:30",
+          "end": "11:10",
+          "subject": "Иняз",
+          "room": "309"
+        },
+        {
+          "number": 4,
+          "start": "11:25",
+          "end": "12:05",
+          "subject": "Геог",
+          "room": "407"
+        },
+        {
+          "number": 5,
+          "start": "12:15",
+          "end": "12:55",
+          "subject": "Рус",
+          "room": "408"
+        },
+        {
+          "number": 6,
+          "start": "13:00",
+          "end": "13:40",
+          "subject": "Лит",
+          "room": "405"
+        },
+        {
+          "number": 7,
+          "start": "13:50",
+          "end": "14:30",
+          "subject": "РМГ",
+          "room": "302"
+        }
+      ]
+    }
+  ],
+  "status": "ok",
+  "warnings": [],
+  "message": null
+}
