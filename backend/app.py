@@ -19,7 +19,7 @@ OFFICIAL_PAGE = "https://xn--1274-63d3dhx2g.xn--p1ai/5-11-classes/the-timetable/
 SOURCE_DISPLAY = OFFICIAL_PAGE
 CLASS_NAME = "9Г"
 OUT = Path(__file__).resolve().parent.parent / "docs" / "schedule.json"
-MOSCOW = ZoneInfo("Europe/Moscow")
+YEKATERINBURG = ZoneInfo("Asia/Yekaterinburg")
 MAX_STALE_DAYS = 370
 HISTORY_DAYS = 370
 MAX_PDF_BYTES = 25 * 1024 * 1024
@@ -86,7 +86,7 @@ def weekday_number(value):
 
 def validate_schedule_date(schedule_date, weekday, today=None):
     """Reject contradictory or expired PDF dates; derive weekday from a valid date."""
-    today = today or datetime.now(MOSCOW).date()
+    today = today or datetime.now(YEKATERINBURG).date()
     if schedule_date and weekday:
         expected = WEEKDAYS[schedule_date.weekday()]
         if weekday != expected:
@@ -403,8 +403,8 @@ def successful_copy_is_fresh(payload, now):
     try:
         updated = datetime.fromisoformat(payload["updatedAt"])
         if updated.tzinfo is None:
-            updated = updated.replace(tzinfo=MOSCOW)
-        age = now - updated.astimezone(MOSCOW)
+            updated = updated.replace(tzinfo=YEKATERINBURG)
+        age = now - updated.astimezone(YEKATERINBURG)
         return timedelta(0) <= age <= timedelta(days=MAX_STALE_DAYS)
     except (KeyError, TypeError, ValueError):
         return False
@@ -412,7 +412,7 @@ def successful_copy_is_fresh(payload, now):
 
 def main():
     old = read_previous()
-    now = datetime.now(MOSCOW)
+    now = datetime.now(YEKATERINBURG)
     try:
         schedule = parse_schedule(fetch_pdf())
         warnings = []
