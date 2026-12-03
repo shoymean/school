@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest import mock
 
 import app
-from app import MOSCOW, is_drive_url, lesson_time, parse_schedule, successful_copy_is_fresh, validate_schedule_date
+from app import YEKATERINBURG, is_drive_url, lesson_time, parse_schedule, successful_copy_is_fresh, validate_schedule_date
 
 
 class FakeResponse:
@@ -127,14 +127,14 @@ class BellScheduleTests(unittest.TestCase):
         self.assertEqual(lesson_time("Вторник", 2), ("09:35", "10:15"))
 
     def test_successful_copy_expiry_covers_one_school_year(self):
-        now = datetime(2026, 12, 1, 12, tzinfo=MOSCOW)
+        now = datetime(2026, 12, 1, 12, tzinfo=YEKATERINBURG)
         fresh = {"status": "ok", "updatedAt": (now - timedelta(days=369)).isoformat(), "days": [{}]}
         expired = {"status": "ok", "updatedAt": (now - timedelta(days=371)).isoformat(), "days": [{}]}
         self.assertTrue(successful_copy_is_fresh(fresh, now))
         self.assertFalse(successful_copy_is_fresh(expired, now))
 
     def test_future_timestamp_is_not_accepted_as_fresh(self):
-        now = datetime(2026, 12, 1, 12, tzinfo=MOSCOW)
+        now = datetime(2026, 12, 1, 12, tzinfo=YEKATERINBURG)
         future = {"status": "ok", "updatedAt": (now + timedelta(days=1)).isoformat(), "days": [{}]}
         self.assertFalse(successful_copy_is_fresh(future, now))
 
@@ -144,7 +144,7 @@ class FallbackStateTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / "schedule.json"
             old = {
-                "class": "9Г", "updatedAt": datetime.now(MOSCOW).isoformat(),
+                "class": "9Г", "updatedAt": datetime.now(YEKATERINBURG).isoformat(),
                 "days": [{"date": "2026-12-01", "lessons": [{"number": 1, "subject": "Физ"}]}],
                 "status": "ok", "warnings": []
             }
@@ -163,7 +163,7 @@ class FallbackStateTests(unittest.TestCase):
             output = Path(tmp) / "schedule.json"
             old = {
                 "class": "9Г",
-                "updatedAt": (datetime.now(MOSCOW) - timedelta(days=371)).isoformat(),
+                "updatedAt": (datetime.now(YEKATERINBURG) - timedelta(days=371)).isoformat(),
                 "days": [{"date": "2026-11-23", "lessons": [{"number": 1, "subject": "Физ"}]}],
                 "status": "ok"
             }
