@@ -76,9 +76,10 @@ test("web app manifest has a valid local start path and existing icons", () => {
   }
 });
 
-test("subject abbreviations expand РМГ to its full programme name", () => {
+test("subject abbreviations expand РМГ and Стат to their full names", () => {
   const html = read("docs/index.html");
   assert.ok(html.includes('"рмг":"Россия: мои горизонты"'));
+  assert.ok(html.includes('"стат":"Вероятность и Статистика"'));
   assert.ok(html.includes("const fullName=s=>String(s??\"\").split(/\\s*\\/\\s*/).map(x=>SUBJECTS[x.toLowerCase().replace(/[\\s.]/g,\"\")]||x).join(\" / \");"));
 });
 
