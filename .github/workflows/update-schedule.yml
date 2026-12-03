@@ -36,6 +36,26 @@ jobs:
       - name: Download and parse the timetable
         run: python backend/app.py
 
+      - name: Verify the update
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          data = json.loads(Path("docs/schedule.json").read_text(encoding="utf-8"))
+          if data.get("status") != "ok":
+              raise SystemExit(
+                  f"Unable to retrieve current data: status={data.get('status')!r}; "
+                  f"message={data.get('message')!r}"
+              )
+          if not data.get("days") or not any(day.get("lessons") for day in data["days"]):
+              raise SystemExit("The timetable contains no lessons.")
+          print(
+              f"Verified {len(data['days'])} day(s) and "
+              f"{sum(len(day.get('lessons', [])) for day in data['days'])} lesson(s)."
+          )
+          PY
+
       - name: Publish timetable data
         run: |
           git config user.name "schedule-bot"
@@ -59,23 +79,3 @@ jobs:
           done
           echo "Unable to publish the timetable after three attempts." >&2
           exit 1
-
-      - name: Verify the update
-        run: |
-          python - <<'PY'
-          import json
-          from pathlib import Path
-
-          data = json.loads(Path("docs/schedule.json").read_text(encoding="utf-8"))
-          if data.get("status") != "ok":
-              raise SystemExit(
-                  f"Unable to retrieve current data: status={data.get('status')!r}; "
-                  f"message={data.get('message')!r}"
-              )
-          if not data.get("days") or not any(day.get("lessons") for day in data["days"]):
-              raise SystemExit("The timetable contains no lessons.")
-          print(
-              f"Verified {len(data['days'])} day(s) and "
-              f"{sum(len(day.get('lessons', [])) for day in data['days'])} lesson(s)."
-          )
-          PY
